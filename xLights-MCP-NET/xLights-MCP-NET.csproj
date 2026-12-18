@@ -34,8 +34,9 @@
     <FileVersion>$(Var-Version)</FileVersion>
     <InformationalVersion>$(Var-Version)</InformationalVersion>
 
-    <!-- Set up the MCP server to be a self-contained application that does not rely on a shared framework -->
-    <SelfContained>true</SelfContained>
+    <!-- Published as a self-contained application that does not rely on a shared framework.
+         Only publish is self-contained: a self-contained build would tie every build to this machine's
+         platform (win-x64), and the AnyCPU test project referencing it would hit MSB3270. -->
     <PublishSelfContained>true</PublishSelfContained>
 
     <!-- Set up the MCP server to be a single file executable -->
@@ -45,7 +46,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
-    <PackageReference Include="ModelContextProtocol" Version="2.1.0" />
+    <PackageReference Include="ModelContextProtocol" Version="2.5.0" />
     <PackageReference Include="NLayer" Version="3.0.1" />
     <PackageReference Include="NWaves" Version="0.9.6" />
   </ItemGroup>
