@@ -3,4 +3,5 @@
     <Project Path="tests/XLightsMcp.Audio.Tests/XLightsMcp.Audio.Tests.csproj" />
   </Folder>
   <Project Path="xLights-MCP-NET/xLights-MCP-NET.csproj" />
+  <Project Path="XLightsMcp.Soxr/XLightsMcp.Soxr.csproj" />
 </Solution>

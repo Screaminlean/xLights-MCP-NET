@@ -24,7 +24,7 @@ Publish for your platform, for example on Windows x64:
 dotnet publish xLights-MCP-NET -c Release -r win-x64
 ```
 
-The executable is written to `xLights-MCP-NET/bin/Release/net11.0/win-x64/publish/xLights-MCP-NET.exe`.
+The executable is written to `xLights-MCP-NET/bin/Release/net11.0/win-x64/publish/xLights-MCP-NET.exe`, with `XLightsMcp.Soxr.dll` and the licence files beside it. Keep the whole folder together: the server needs the DLL.
 Replace `win-x64` with another runtime identifier from the list above to build for that platform.
 
 ## Using the MCP server
@@ -110,3 +110,6 @@ In the `audio` section, `cache_dir` and `sample_rate` are used. The other audio 
 ## Testing the MCP Server
 
 Once configured, ask your AI client for the energy profile of a song, for example, `Get the energy profile of C:\Music\song.mp3`. It should use the `get_energy_profile` tool on the `xLights-MCP-NET` MCP server.
+## License
+
+MIT (see [LICENSE](LICENSE)), except the audio resampler in [XLightsMcp.Soxr](XLightsMcp.Soxr), a port of libsoxr licensed under the GNU LGPL 2.1 or later. It is published as a separate `XLightsMcp.Soxr.dll` beside the executable, together with `COPYING.LGPL`, so it can be replaced. Keep these files together when you copy the server. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the other software it includes.

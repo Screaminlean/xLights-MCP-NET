@@ -1,7 +1,5 @@
-using System.Collections.Concurrent;
-using NLayer;
-using NWaves.Operations;
-using NWaves.Signals;
+using XLightsMcp.Soxr;
+
 
 namespace XLightsMcp.Audio;
 
@@ -13,7 +11,8 @@ public sealed record AudioBuffer(float[] Samples, int SampleRate)
 
 /// <summary>
 /// Loads audio files the way <c>librosa.load(path, sr=..., mono=True)</c> does:
-/// decode, average channels to mono, then resample. Pure managed code, no native dependencies.
+/// decode, average channels to mono, then resample. Pure managed code, no native dependencies. Resampling uses
+/// XLightsMcp.Soxr, a separate LGPL library.
 /// </summary>
 public static class AudioLoader
 {
@@ -36,7 +35,7 @@ public static class AudioLoader
         var extension = Path.GetExtension(path).ToLowerInvariant();
         var (interleaved, channels, sourceRate) = extension switch
         {
-            ".mp3" => ReadMp3(path),
+            ".mp3" => Mp3Decoder.Decode(path),
             ".wav" => WavReader.Read(path),
             _ => throw new NotSupportedException(
                 $"Unsupported audio format '{extension}'. Supported formats: MP3 and WAV. " +
@@ -64,29 +63,6 @@ public static class AudioLoader
         }
     }
 
-    private static (float[] Interleaved, int Channels, int SampleRate) ReadMp3(string path)
-    {
-        using var file = new MpegFile(path);
-        var chunks = new List<float[]>();
-        var buffer = new float[64 * 1024];
-        int total = 0, read;
-        while ((read = file.ReadSamples(buffer, 0, buffer.Length)) > 0)
-        {
-            chunks.Add(buffer[..read]);
-            total += read;
-        }
-
-        var samples = new float[total];
-        int offset = 0;
-        foreach (var chunk in chunks)
-        {
-            chunk.CopyTo(samples, offset);
-            offset += chunk.Length;
-        }
-
-        return (samples, file.Channels, file.SampleRate);
-    }
-
     internal static float[] ToMono(float[] interleaved, int channels)
     {
         if (channels == 1)
@@ -109,52 +85,21 @@ public static class AudioLoader
         return mono;
     }
 
-    private static readonly ConcurrentDictionary<(int From, int To), int> FilterDelays = new();
-
+    /// <summary>
+    /// Resamples like <c>librosa.resample</c> with its default <c>soxr_hq</c>: soxr's output, then fixed to
+    /// librosa's length of <c>ceil(n * to / from)</c>.
+    /// </summary>
     internal static float[] Resample(float[] samples, int fromRate, int toRate)
     {
-        var convert = Converter(fromRate, toRate);
-        int delay = FilterDelays.GetOrAdd((fromRate, toRate), key => MeasureDelay(Converter(key.From, key.To), key.From, key.To));
-        var converted = convert(new DiscreteSignal(fromRate, samples)).Samples;
-
-        // NWaves' anti-aliasing filter delays the output; drop those leading samples so timings are
-        // unshifted, and keep the exact length librosa produces: ceil(n * to / from).
-        int expected = (int)Math.Ceiling((long)samples.Length * toRate / (double)fromRate);
-        var output = new float[expected];
-        int available = Math.Clamp(converted.Length - delay, 0, expected);
-        Array.Copy(converted, delay, output, 0, available);
-        return output;
-    }
-
-    /// <summary>
-    /// Integer ratios (44.1 kHz and 88.2 kHz to 22.05 kHz) use decimation, which is about 40 times faster
-    /// than NWaves' general resampler and filters identically. Other ratios use the general resampler.
-    /// </summary>
-    private static Func<DiscreteSignal, DiscreteSignal> Converter(int fromRate, int toRate)
-    {
-        var resampler = new Resampler();
-        return fromRate % toRate == 0
-            ? signal => resampler.Decimate(signal, fromRate / toRate)
-            : signal => resampler.Resample(signal, toRate);
-    }
-
-    /// <summary>Output samples by which the converter delays an impulse, measured once per rate pair.</summary>
-    private static int MeasureDelay(Func<DiscreteSignal, DiscreteSignal> convert, int fromRate, int toRate)
-    {
-        int position = fromRate / 2;
-        var impulse = new float[fromRate];
-        impulse[position] = 1;
-        var response = convert(new DiscreteSignal(fromRate, impulse)).Samples;
-
-        int peak = 0;
-        for (int i = 1; i < response.Length; i++)
+        var converted = SoxrResampler.Resample(samples, fromRate, toRate);
+        int expected = (int)Math.Ceiling(samples.Length * ((double)toRate / fromRate));
+        if (converted.Length == expected)
         {
-            if (response[i] > response[peak])
-            {
-                peak = i;
-            }
+            return converted;
         }
 
-        return Math.Max(0, peak - (int)Math.Round((long)position * toRate / (double)fromRate));
+        var output = new float[expected];
+        Array.Copy(converted, output, Math.Min(expected, converted.Length));
+        return output;
     }
 }

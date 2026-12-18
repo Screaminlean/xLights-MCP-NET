@@ -78,17 +78,30 @@ public static class SpectralFeatures
     /// <c>librosa.feature.spectral_rolloff(S=S, sr=sr, roll_percent=0.85)</c>: the lowest bin
     /// frequency at which the cumulative magnitude reaches 85% of the frame total.
     /// </summary>
+    /// <remarks>
+    /// Mirrors librosa's float32 arithmetic exactly, because frames that sit on the threshold flip
+    /// a whole bin otherwise: librosa's magnitudes are float32, <c>np.cumsum</c> accumulates them
+    /// sequentially in float32, the total is the last cumulative value, and the threshold
+    /// <c>roll_percent * total</c> stays float32 (NumPy 2 casts the Python float to float32).
+    /// </remarks>
     public static double[] Rolloff(Spectrogram s, double rollPercent = 0.85)
     {
         var freqs = s.Frequencies();
+        float percent = (float)rollPercent;
         return Map(s, frame =>
         {
-            double threshold = rollPercent * frame.Sum();
-            double cumulative = 0;
+            var cumulative = new float[frame.Length];
+            float running = 0f;
             for (int k = 0; k < frame.Length; k++)
             {
-                cumulative += frame[k];
-                if (cumulative >= threshold)
+                running += (float)frame[k];
+                cumulative[k] = running;
+            }
+
+            float threshold = percent * running;
+            for (int k = 0; k < frame.Length; k++)
+            {
+                if (!(cumulative[k] < threshold))
                 {
                     return freqs[k];
                 }

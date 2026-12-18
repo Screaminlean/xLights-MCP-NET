@@ -48,11 +48,29 @@
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
     <PackageReference Include="ModelContextProtocol" Version="2.5.0" />
     <PackageReference Include="NLayer" Version="3.0.1" />
-    <PackageReference Include="NWaves" Version="0.9.6" />
   </ItemGroup>
 
   <ItemGroup>
     <InternalsVisibleTo Include="XLightsMcp.Audio.Tests" />
   </ItemGroup>
+
+  <!-- The resampler is LGPL (a libsoxr port); everything else is MIT. -->
+  <ItemGroup>
+    <ProjectReference Include="..\XLightsMcp.Soxr\XLightsMcp.Soxr.csproj" />
+    <None Include="..\LICENSE;..\THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- The LGPL lets users swap in their own build of the library, so publish keeps XLightsMcp.Soxr.dll as a
+       separate file beside the executable instead of bundling it into the single file. Licence texts stay
+       beside it too. -->
+  <Target Name="KeepLgplLibraryOutsideSingleFile" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Condition="'%(Filename)%(Extension)' == 'XLightsMcp.Soxr.dll' Or '%(Extension)' == '.LGPL' Or '%(Filename)' == 'LICENSE' Or '%(Filename)' == 'THIRD-PARTY-NOTICES'">
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      </ResolvedFileToPublish>
+      <!-- Referenced projects' symbols would otherwise land in the publish folder. -->
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
 
 </Project>

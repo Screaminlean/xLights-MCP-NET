@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A port of libsoxr, so this library is LGPL 2.1 or later (see COPYING.LGPL), unlike the rest of
+       the project (MIT). The app ships it as a separate DLL that users can replace, as the LGPL requires. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>XLightsMcp.Soxr</AssemblyName>
+    <RootNamespace>XLightsMcp.Soxr</RootNamespace>
+    <Description>Managed port of the SoX Resampler Library (libsoxr) at soxr_hq quality.</Description>
+    <Copyright>Copyright © 2007-2018 robs@users.sourceforge.net; C# port Copyright © 2026 Screaminlean</Copyright>
+    <PackageLicenseExpression>LGPL-2.1-or-later</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="COPYING.LGPL" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -149,4 +149,35 @@ public class LibrosaParityTests
         var expected = Ints(Expected.Value.GetProperty("percussive_onset_frames")).Select(f => f * 512.0 / 22050).ToArray();
         Assert.Equal(expected, features.OnsetTimes(6.0));
     }
+
+    [Fact]
+    public void Spectral_rolloff_matches_bin_for_bin()
+    {
+        var expected = Doubles(Expected.Value.GetProperty("spectral_rolloff"));
+        var actual = SpectralFeatures.Rolloff(Magnitude.Value);
+        Assert.Equal(expected.Length, actual.Length);
+        for (int t = 0; t < expected.Length; t++)
+        {
+            Assert.True(Math.Abs(expected[t] - actual[t]) < 1e-6, $"Frame {t}: expected {expected[t]}, got {actual[t]}");
+        }
+    }
+
+    [Fact]
+    public void Spectral_rolloff_matches_on_frames_at_the_threshold()
+    {
+        // Columns where float64 accumulation picks a different bin than librosa's float32 cumsum.
+        var cases = Expected.Value.GetProperty("rolloff");
+        Assert.True(cases.GetProperty("edge_count").GetInt32() > 0);
+        var columns = cases.GetProperty("columns").EnumerateArray()
+            .Select(c => c.EnumerateArray().Select(v => (double)(float)v.GetDouble()).ToArray()).ToArray();
+        var expected = Doubles(cases.GetProperty("rolloff"));
+
+        var actual = SpectralFeatures.Rolloff(new Spectrogram(columns, 2048, 512, 22050));
+
+        Assert.Equal(expected.Length, actual.Length);
+        for (int t = 0; t < expected.Length; t++)
+        {
+            Assert.True(Math.Abs(expected[t] - actual[t]) < 1e-6, $"Column {t}: expected {expected[t]}, got {actual[t]}");
+        }
+    }
 }

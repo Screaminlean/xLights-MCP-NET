@@ -274,12 +274,37 @@ def analyze(y: np.ndarray, sr: int) -> dict:
             )
         ],
         "percussive_beats": beat_track(percussive_onset, sr, len(y) / sr),
+        "spectral_rolloff": floats(librosa.feature.spectral_rolloff(S=magnitude, sr=sr)[0]),
         "full_onset_envelope": floats(full_onset),
         "full_onset_frames": [
             int(f) for f in librosa.onset.onset_detect(
                 onset_envelope=full_onset, sr=sr, hop_length=HOP_LENGTH, backtrack=False
             )
         ],
+    }
+
+
+def rolloff_cases() -> dict:
+    """Spectrogram columns that sit on the 85% threshold, where float64 accumulation picks another bin.
+
+    librosa sums float32 magnitudes in float32, so these pin down that arithmetic. A few ordinary
+    columns and an all-zero one ride along.
+    """
+    rng = np.random.default_rng(85)
+    s = (rng.exponential(1.0, (FRAME_LENGTH // 2 + 1, 20000)) ** 3).astype(np.float32)
+    rolloff = librosa.feature.spectral_rolloff(S=s, sr=SR)[0]
+    freqs = librosa.fft_frequencies(sr=SR, n_fft=FRAME_LENGTH)
+    wide = s.astype(np.float64)
+    double = freqs[np.argmax(np.cumsum(wide, axis=0) >= 0.85 * wide.sum(axis=0), axis=0)]
+    flipped = np.flatnonzero(rolloff != double)[:8]
+    if len(flipped) == 0:
+        raise RuntimeError("no threshold-edge columns found; raise the column count")
+    picked = np.concatenate([flipped, [0, 1, 2]])
+    columns = np.hstack([s[:, picked], np.zeros((s.shape[0], 1), dtype=np.float32)])
+    return {
+        "columns": [floats32(c) for c in columns.T],
+        "rolloff": floats(librosa.feature.spectral_rolloff(S=columns, sr=SR)[0]),
+        "edge_count": int(len(flipped)),
     }
 
 
@@ -333,6 +358,7 @@ def main() -> None:
         y, sr = librosa.load(str(wav), sr=SR, mono=True)
         result = analyze(y, SR)
         result["small"] = small_cases()
+        result["rolloff"] = rolloff_cases()
         result["envelopes"] = envelope_cases()
         result["meters"] = meter_cases()
         result["strengths"] = strength_cases()
