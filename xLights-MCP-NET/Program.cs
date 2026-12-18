@@ -38,8 +38,10 @@ builder.Services.AddSingleton(sp =>
 builder.Services
     .AddMcpServer()
     .WithStdioServerTransport()
+    .WithRequestFilters(filters => filters.AddCallToolFilter(ToolErrors.Filter))
     .WithTools<ShowTools>()
     .WithTools<SequenceTools>()
+    .WithTools<FppTools>()
     .WithTools<AudioTools>();
 
 await builder.Build().RunAsync();

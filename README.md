@@ -85,6 +85,11 @@ Refer to the VS Code or Visual Studio documentation for more information on conf
 | `get_energy_profile` | Loudness curve, bass/mid/high energy and spectral features over time |
 | `create_sequence` | Writes a new `.xsq` sequence for a song into a show folder, with effects on every model; never overwrites an existing sequence |
 | `preview_plan` | The song's sections, tempo and duration, and the show's model and controller counts, without writing a file |
+| `fpp_status` | Whether the Falcon Pi Player (FPP) can be reached, and its current state: version, playlist, scheduler |
+| `fpp_upload_sequence` | Uploads an `.fseq` sequence, and optionally its audio file, to FPP |
+| `fpp_list_playlists` | The playlists on FPP |
+| `fpp_start_playlist` | Starts a playlist on FPP, once or repeating |
+| `fpp_stop` | Stops playback on FPP |
 
 Stem separation (vocals, drums, bass) isn't available, so `analyze_song` reports stems as unavailable.
 Lyrics aren't available either, so `create_sequence` sequences singing-face models like other props.
@@ -104,6 +109,19 @@ Set the `XLIGHTS_MCP_NET_CONFIG_DIR` environment variable to keep it in a differ
 
 On first use, the server looks for show folders in `Documents\xLights` and `~/xLights`.
 If your shows are somewhere else, ask your AI client to add one, for example, `Add my xLights show folder D:\xLights\Christmas`.
+
+The `fpp` section sets where to find your Falcon Pi Player: `host` (default `fpp.local`), `port` (default `80`) and
+`timeout` in seconds (default `10`). Uploads allow 60 seconds for each step. For example:
+
+```json
+{
+  "fpp": { "host": "192.168.1.50", "port": 80, "timeout": 10 }
+}
+```
+
+If your FPP has its UI password turned on (which also protects its API), add `username` and `password` to the `fpp`
+section; they are sent with each request. FPP's default username is `admin`. The password is stored as plain text in
+`config.json`, so keep that file private.
 
 In the `audio` section, `cache_dir` and `sample_rate` are used. The other audio settings are not used yet.
 

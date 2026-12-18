@@ -140,19 +140,43 @@ internal static partial class PythonText
         return negative ? "-" + text : text;
     }
 
-    /// <summary>Python's <c>repr</c> of a string with printable characters: <c>'a'</c>, or <c>"it's"</c>.</summary>
+    /// <summary>
+    /// Python's <c>repr</c> of a string: quoted with ' (or " when it contains ' but not "), with backslashes, the
+    /// quote, and characters Python doesn't print (controls, separators, format characters...) escaped.
+    /// </summary>
     public static string Repr(string s)
     {
-        // Python quotes with ' unless the string contains ' and no ".
         char quote = s.Contains('\'') && !s.Contains('"') ? '"' : '\'';
-        var escaped = s.Replace("\\", "\\\\");
-        if (quote == '\'')
+        var sb = new StringBuilder().Append(quote);
+        foreach (var rune in s.EnumerateRunes())
         {
-            escaped = escaped.Replace("'", "\\'");
+            int c = rune.Value;
+            if (c == quote || c == '\\')
+            {
+                sb.Append('\\').Append((char)c);
+            }
+            else if (c is '\t' or '\n' or '\r')
+            {
+                sb.Append(c == '\t' ? "\\t" : c == '\n' ? "\\n" : "\\r");
+            }
+            else if (IsPrintable(rune))
+            {
+                sb.Append(rune.ToString());
+            }
+            else
+            {
+                sb.Append(c < 0x100 ? $"\\x{c:x2}" : c < 0x10000 ? $"\\u{c:x4}" : $"\\U{c:x8}");
+            }
         }
 
-        return quote + escaped + quote;
+        return sb.Append(quote).ToString();
     }
+
+    /// <summary>Python's <c>str.isprintable()</c> for one character: everything but these categories, and space is printable.</summary>
+    private static bool IsPrintable(Rune rune) => rune.Value == ' ' || Rune.GetUnicodeCategory(rune) is not (
+        UnicodeCategory.Control or UnicodeCategory.Format or UnicodeCategory.Surrogate or UnicodeCategory.PrivateUse
+        or UnicodeCategory.OtherNotAssigned or UnicodeCategory.LineSeparator or UnicodeCategory.ParagraphSeparator
+        or UnicodeCategory.SpaceSeparator);
 
     /// <summary>Python's string order: by Unicode code point (.NET's ordinal order is by UTF-16 unit).</summary>
     public static int CompareCodePoints(string? a, string? b)

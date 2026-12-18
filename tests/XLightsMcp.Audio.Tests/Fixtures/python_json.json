@@ -1,0 +1,2489 @@
+[
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c2066616c73652c206e756c6c5d2c202263223a202278227d",
+  "value": {
+   "a": 1,
+   "b": [
+    true,
+    false,
+    null
+   ],
+   "c": "x"
+  }
+ },
+ {
+  "input": "5b312c20322e352c202d3365322c20302e31452d332c202d305d",
+  "value": [
+   1,
+   2.5,
+   -300.0,
+   0.0001,
+   0
+  ]
+ },
+ {
+  "input": "225c75303065395c75643833645c75646530305c6e5c745c225c5c5c2f22",
+  "value": "\u00e9\ud83d\ude00\n\t\"\\/"
+ },
+ {
+  "input": "7b2261223a7b2262223a7b2263223a5b5b5d5d7d7d7d",
+  "value": {
+   "a": {
+    "b": {
+     "c": [
+      []
+     ]
+    }
+   }
+  }
+ },
+ {
+  "input": "200d0a097b20226b22203a20227622202c20226b22203a2032207d20",
+  "value": {
+   "k": 2
+  }
+ },
+ {
+  "input": "4e614e",
+  "value": "NaN"
+ },
+ {
+  "input": "5b496e66696e6974792c202d496e66696e6974795d",
+  "value": [
+   "Infinity",
+   "-Infinity"
+  ]
+ },
+ {
+  "input": "313233343536373839303132333435363738393031323334353637383930",
+  "value": 123456789012345678901234567890
+ },
+ {
+  "input": "7b2278223a20225c7564383030206c6f6e65227d",
+  "value": {
+   "x": "\ud800 lone"
+  }
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766f6c756d65223a2037302c202266707064223a202272756e6e696e67227d",
+  "value": {
+   "status": "idle",
+   "volume": 70,
+   "fppd": "running"
+  }
+ },
+ {
+  "input": "5b5d",
+  "value": []
+ },
+ {
+  "input": "7b7d",
+  "value": {}
+ },
+ {
+  "input": "2222",
+  "value": ""
+ },
+ {
+  "input": "312e30652b3130",
+  "value": 10000000000.0
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031652d3430302c2031383434363734343037333730393535313631365d",
+  "value": [
+   "Infinity",
+   "-Infinity",
+   0.0,
+   18446744073709551616
+  ]
+ },
+ {
+  "input": "",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "20",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b226122",
+  "error": "Expecting ':' delimiter: line 1 column 5 (char 4)"
+ },
+ {
+  "input": "7b2261223a",
+  "error": "Expecting value: line 1 column 6 (char 5)"
+ },
+ {
+  "input": "7b2261223a31",
+  "error": "Expecting ',' delimiter: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "7b2261223a312c",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "7b2261223a312c7d",
+  "error": "Illegal trailing comma before end of object: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "5b312c5d",
+  "error": "Illegal trailing comma before end of array: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "5b3120325d",
+  "error": "Expecting ',' delimiter: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "7b22612220317d",
+  "error": "Expecting ':' delimiter: line 1 column 6 (char 5)"
+ },
+ {
+  "input": "7b613a317d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2761273a317d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2261223a317d78",
+  "error": "Extra data: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "3031",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "2d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "2d61",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "312e",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "312e6535",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "3165",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "31652b",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "2e35",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "2b31",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "6e756c",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "747275",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "66616c73",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "4e414e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "22616263",
+  "error": "Unterminated string starting at: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "22615c",
+  "error": "Unterminated string starting at: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "225c7822",
+  "error": "Invalid \\escape: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "225c75313222",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "225c753132473422",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "220122",
+  "error": "Invalid control character at: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "22610a6222",
+  "error": "Invalid control character at: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "5b312c0a322c0a2c335d",
+  "error": "Expecting value: line 3 column 1 (char 7)"
+ },
+ {
+  "input": "7b2261223a317d0a0a7b",
+  "error": "Extra data: line 3 column 1 (char 9)"
+ },
+ {
+  "input": "3c68746d6c3e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "efbbbf7b7d",
+  "value": {}
+ },
+ {
+  "input": "7b2261223a31202c207d",
+  "error": "Illegal trailing comma before end of object: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "5b2c5d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2c7d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2261223a312c2262227d",
+  "error": "Expecting ':' delimiter: line 1 column 11 (char 10)"
+ },
+ {
+  "input": "5b226122202262225d",
+  "error": "Expecting ',' delimiter: line 1 column 6 (char 5)"
+ },
+ {
+  "input": "5b312c20205d",
+  "error": "Illegal trailing comma before end of array: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "7b2261223a5b7d",
+  "error": "Expecting value: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "747275652066616c7365",
+  "error": "Extra data: line 1 column 6 (char 5)"
+ },
+ {
+  "input": "225c75643830305c75313222",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "225c75643830305c7564633022",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "efbbbf7b2261223a20317d",
+  "value": {
+   "a": 1
+  }
+ },
+ {
+  "input": "ff",
+  "error": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+ },
+ {
+  "input": "80616263",
+  "error": "'utf-8' codec can't decode byte 0x80 in position 0: invalid start byte"
+ },
+ {
+  "input": "7b2261223a2022c3227d",
+  "error": "'utf-8' codec can't decode byte 0xc3 in position 7: invalid continuation byte"
+ },
+ {
+  "input": "7b2261223a2022c328227d",
+  "error": "'utf-8' codec can't decode byte 0xc3 in position 7: invalid continuation byte"
+ },
+ {
+  "input": "22e28222",
+  "error": "'utf-8' codec can't decode bytes in position 1-2: invalid continuation byte"
+ },
+ {
+  "input": "22e228a122",
+  "error": "'utf-8' codec can't decode byte 0xe2 in position 1: invalid continuation byte"
+ },
+ {
+  "input": "22e2822822",
+  "error": "'utf-8' codec can't decode bytes in position 1-2: invalid continuation byte"
+ },
+ {
+  "input": "22eda08022",
+  "value": "\ud800"
+ },
+ {
+  "input": "22eda022",
+  "error": "'utf-8' codec can't decode byte 0xed in position 1: invalid continuation byte"
+ },
+ {
+  "input": "22e0808022",
+  "error": "'utf-8' codec can't decode byte 0xe0 in position 1: invalid continuation byte"
+ },
+ {
+  "input": "22f09f988022",
+  "value": "\ud83d\ude00"
+ },
+ {
+  "input": "22f09f9822",
+  "error": "'utf-8' codec can't decode bytes in position 1-3: invalid continuation byte"
+ },
+ {
+  "input": "22f09f288022",
+  "error": "'utf-8' codec can't decode bytes in position 1-2: invalid continuation byte"
+ },
+ {
+  "input": "22f080808022",
+  "error": "'utf-8' codec can't decode byte 0xf0 in position 1: invalid continuation byte"
+ },
+ {
+  "input": "22f490808022",
+  "error": "'utf-8' codec can't decode byte 0xf4 in position 1: invalid continuation byte"
+ },
+ {
+  "input": "22f580808022",
+  "error": "'utf-8' codec can't decode byte 0xf5 in position 1: invalid start byte"
+ },
+ {
+  "input": "c0af",
+  "error": "'utf-8' codec can't decode byte 0xc0 in position 0: invalid start byte"
+ },
+ {
+  "input": "22e282ac22",
+  "value": "\u20ac"
+ },
+ {
+  "input": "7b002200610022003a0020002200e90022007d00",
+  "value": {
+   "a": "\u00e9"
+  }
+ },
+ {
+  "input": "007b002200610022003a00200031007d",
+  "value": {
+   "a": 1
+  }
+ },
+ {
+  "input": "fffe7b002200610022003a00200031007d00",
+  "value": {
+   "a": 1
+  }
+ },
+ {
+  "input": "fffe00007b0000002200000061000000220000003a00000020000000310000007d000000",
+  "value": {
+   "a": 1
+  }
+ },
+ {
+  "input": "5b000000310000005d000000",
+  "value": [
+   1
+  ]
+ },
+ {
+  "input": "220078002200",
+  "value": "x"
+ },
+ {
+  "input": "efbbbfefbbbf7b7d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b22e282ac223a20317dff",
+  "error": "'utf-8' codec can't decode byte 0xff in position 10: invalid start byte"
+ },
+ {
+  "input": "614e2c",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031652d3430302c20313834343637343430373730393535313631365d",
+  "value": [
+   "Infinity",
+   "-Infinity",
+   0.0,
+   1844674407709551616
+  ]
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031652d3430302c203138343436373434303733373035353136315d",
+  "value": [
+   "Infinity",
+   "-Infinity",
+   0.0,
+   184467440737055161
+  ]
+ },
+ {
+  "input": "7b22613022",
+  "error": "Expecting ':' delimiter: line 1 column 6 (char 5)"
+ },
+ {
+  "input": "200d0a097b202e226b22203a20227622202c20226b22203a2032207d20",
+  "error": "Expecting property name enclosed in double quotes: line 2 column 4 (char 6)"
+ },
+ {
+  "input": "5b31653430302c202d653430302c2031652d3430302c2031383434363734345b303733373039353531366531365d",
+  "error": "Expecting value: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "225c75303065395c75643833645c756530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "225c75307b3065395c75643833645c75646530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031652d3430302c2031383434367d373434302c37333730393535313631365d",
+  "error": "Expecting ',' delimiter: line 1 column 30 (char 29)"
+ },
+ {
+  "input": "5b3a496e66696e69742c202d496e66696e6974795d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "312e30652b31307d",
+  "error": "Extra data: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766f6c756d65223a202b3730752c202266707064223a202272756e6e696e67227d",
+  "error": "Expecting value: line 1 column 30 (char 29)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c2066616c73652c20",
+  "error": "Expecting value: line 1 column 29 (char 28)"
+ },
+ {
+  "input": "61",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b312c20322e352c202d3365322c20302e31452d22332c202d30",
+  "error": "Expecting ',' delimiter: line 1 column 19 (char 18)"
+ },
+ {
+  "input": "4e74614e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b31653430302c202d3165343030492c2031652d34",
+  "error": "Expecting ',' delimiter: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "5b2c20322e352c202d3365322c20302e31452d332c202d305d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b0031653430302c202d3165343030",
+  "error": "'utf-16-le' codec can't decode byte 0x30 in position 14: truncated data"
+ },
+ {
+  "input": "4e5b31",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b496e66696e74792c202d496e66696e6974795d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b227d3a",
+  "error": "Unterminated string starting at: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766f756d65223a2037302c202266707064223a202272756e6e696e67227d",
+  "value": {
+   "status": "idle",
+   "voume": 70,
+   "fppd": "running"
+  }
+ },
+ {
+  "input": "7b2278223a20225c7564383030206c6f6e2b65227d",
+  "value": {
+   "x": "\ud800 lon+e"
+  }
+ },
+ {
+  "input": "4e4e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b316534",
+  "error": "Expecting ',' delimiter: line 1 column 5 (char 4)"
+ },
+ {
+  "input": "317b",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b496e66696e1f696274792c202d496e66696e6974795d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "22",
+  "error": "Unterminated string starting at: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2278223a20225c227564383030206c6f6e65227d",
+  "value": {
+   "x": "\"ud800 lone"
+  }
+ },
+ {
+  "input": "200d0a097b2022203a20",
+  "error": "Unterminated string starting at: line 2 column 4 (char 6)"
+ },
+ {
+  "input": "225c303065395c75642d3833645c75646530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\escape: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "313a",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5d007b",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031655c2d343030203138343436373434303733373075393535313631365d",
+  "error": "Expecting ',' delimiter: line 1 column 18 (char 17)"
+ },
+ {
+  "input": "7b2273746261747573223a202269646c65222c2022766f6c756d65223a2037302c1f202266707064223a202272756e6e696e67227d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 34 (char 33)"
+ },
+ {
+  "input": "31",
+  "value": 1
+ },
+ {
+  "input": "22781f223a20225c75643030206c6f6e65227d",
+  "error": "Invalid control character at: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "5b22496e66696e6974792c202d496e66696e6974795d",
+  "error": "Unterminated string starting at: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "200d097b20226b22203a20227622202c2020226b22203a20327b207d20",
+  "error": "Expecting ',' delimiter: line 1 column 26 (char 25)"
+ },
+ {
+  "input": "62",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b22737461747573223a20221f69646c",
+  "error": "Invalid control character at: line 1 column 13 (char 12)"
+ },
+ {
+  "input": "4e614e7d",
+  "error": "Extra data: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "5b3165347530302c202d31653430302c2031652d3430302c2031383434363734343037333730393535313631365d",
+  "error": "Expecting ',' delimiter: line 1 column 5 (char 4)"
+ },
+ {
+  "input": "7b2261223a7b742262",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "3132333435363738393031323334353637383930313233343537383930",
+  "value": 12345678901234567890123457890
+ },
+ {
+  "input": "5b312c20322e352c202d2c3365322c20302e31452d332c206e2d305d",
+  "error": "Expecting value: line 1 column 10 (char 9)"
+ },
+ {
+  "input": "3a",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b312c20322e352c202d3365322c20302e3145332c202d2c5d",
+  "error": "Expecting value: line 1 column 23 (char 22)"
+ },
+ {
+  "input": "7b2278223a20225c6e7564383030206c6f6e65227d",
+  "value": {
+   "x": "\nud800 lone"
+  }
+ },
+ {
+  "input": "31323334353637383930315c323334353637383930313234353637383930",
+  "error": "Extra data: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "7b2261223a7b22625d223a2263223a5b5b5d5d7d7d7d",
+  "error": "Expecting ',' delimiter: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "7b2278223a205c7564385c3030206c6f6e6522307d",
+  "error": "Expecting value: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "4e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031652d3430302c2031383434363734343037",
+  "error": "Expecting ',' delimiter: line 1 column 35 (char 34)"
+ },
+ {
+  "input": "4e614e616174",
+  "error": "Extra data: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "31323334353600373839303132333435363738393031323330341f353637383930",
+  "error": "Extra data: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "31323334353637383930313233343536373930313233343537383930",
+  "value": 1234567890123456790123457890
+ },
+ {
+  "input": "200d",
+  "error": "Expecting value: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "724e61",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "3132333435363738393031323334613536373839303132333436373839",
+  "error": "Extra data: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "3132333435373839303132333435363738393031323334353637383930",
+  "value": 12345789012345678901234567890
+ },
+ {
+  "input": "7b22737461747573223a20220a69646c65222022766f6c756d65223a2037302c202266707064223a202272756e6e696e67227d",
+  "error": "Invalid control character at: line 1 column 13 (char 12)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c",
+  "error": "Expecting value: line 1 column 21 (char 20)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766f6c756d65223a2037302c202266707064223a202272756e6e696e6722",
+  "error": "Expecting ',' delimiter: line 1 column 51 (char 50)"
+ },
+ {
+  "input": "5b5c5d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b31653430302c202d316534302c2031652d3430302c203138343436373434303733373039352e313631365d",
+  "value": [
+   "Infinity",
+   -1e+40,
+   0.0,
+   184467440737095.16
+  ]
+ },
+ {
+  "input": "5b496e66696e6974792c202d4966",
+  "error": "Expecting value: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "225c753030653975643833645c7564653030305c6e5c745c225c5c5c2f22",
+  "value": "\u00e9ud83d\ude000\n\t\"\\/"
+ },
+ {
+  "input": "312e30652b31",
+  "value": 10.0
+ },
+ {
+  "input": "7d1f",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "2c",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "225c75303065",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "313233343536373839303132333536",
+  "value": 123456789012356
+ },
+ {
+  "input": "200d0a097b20226b22203a2022762022202c20226b22203a20327d20",
+  "value": {
+   "k": 2
+  }
+ },
+ {
+  "input": "617b2278223a205c7564383030206c6f6e6522",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b4e614e",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "2d5b31653430302c202d31653430302c",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b496e66696e6974792c202d496e66696e69317479745d",
+  "error": "Expecting value: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "7b5c22737461742e7573223a202269646c65222c202b22766f6c756d65223a2037302c202266707064223a202272756e6e696e67227d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b22737461747573223a2022696c65222c2022766f6c756d65223a2037302c202266707064223a202272756e6e696e67227d",
+  "value": {
+   "status": "ile",
+   "volume": 70,
+   "fppd": "running"
+  }
+ },
+ {
+  "input": "7b2261223a20312c2022623a205b747275652c2066616c7365206e756c6c5d2c202263223a202278227d",
+  "error": "Expecting ':' delimiter: line 1 column 35 (char 34)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766f6c756d65223a2037302c202266707064223a202272756e6e",
+  "error": "Unterminated string starting at: line 1 column 42 (char 41)"
+ },
+ {
+  "input": "4e00614e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b312c202e352c202d3365322c20302e2d332c202d305d",
+  "error": "Expecting value: line 1 column 5 (char 4)"
+ },
+ {
+  "input": "7b7d2261223a20312c202262223a205b747275652c2066616c73652c206e7b756c6c5d2c202263223a202278227d",
+  "error": "Extra data: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c",
+  "error": "Unterminated string starting at: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "31323334353738393031323334353637383930313233345c353637383930",
+  "error": "Extra data: line 1 column 24 (char 23)"
+ },
+ {
+  "input": "4e4e4e7b",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b496e66696e6974792c72202d496e66696e6974795d",
+  "error": "Expecting value: line 1 column 11 (char 10)"
+ },
+ {
+  "input": "66312e30652b61",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2278223a20225c7564383030206c6f6e6165227d",
+  "value": {
+   "x": "\ud800 lonae"
+  }
+ },
+ {
+  "input": "4e6e615b",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "22495c",
+  "error": "Unterminated string starting at: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "200d0a097b20226b22203a20227622202c202222203a2032207d20",
+  "value": {
+   "k": "v",
+   "": 2
+  }
+ },
+ {
+  "input": "313233343536373839",
+  "value": 123456789
+ },
+ {
+  "input": "3132333435363738393031323334353637383930313233343537383974",
+  "error": "Extra data: line 1 column 29 (char 28)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766f6c756d65223a2037302c202266707064223a20752272756e6e696e67227d",
+  "error": "Expecting value: line 1 column 42 (char 41)"
+ },
+ {
+  "input": "2e302b31",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2278223a20225c756438302e30206c6f6e6522",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "5b312c20322e352c202d3365322c20302e31452d2c202d305d",
+  "error": "Expecting ',' delimiter: line 1 column 19 (char 18)"
+ },
+ {
+  "input": "313233345d35363738393132333435363738393031323334353637383930",
+  "error": "Extra data: line 1 column 5 (char 4)"
+ },
+ {
+  "input": "7b2261223a6120312c202262223a205b747275652c2066616c7365662c206e756c6c5d2c202263223a2278227d",
+  "error": "Expecting value: line 1 column 6 (char 5)"
+ },
+ {
+  "input": "4e61224e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2278223a20225c7564383030206c6f6e6520227d",
+  "value": {
+   "x": "\ud800 lone "
+  }
+ },
+ {
+  "input": "657b",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2278223a20225c643830206c6f6e6565227d",
+  "error": "Invalid \\escape: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "225c75303065395c75643833645c755c646530305c6e5c745c220a5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "7b226130223a20312c202262223a205b747275652c2066616c73652c206e756c6c5d2c202263223a202278227d00",
+  "error": "Extra data: line 1 column 46 (char 45)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c2066616c",
+  "error": "Expecting value: line 1 column 22 (char 21)"
+ },
+ {
+  "input": "5b755d6e",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022",
+  "error": "Unterminated string starting at: line 1 column 20 (char 19)"
+ },
+ {
+  "input": "5b312c20322e352c202d332d65322c20302e31452d332c202d30",
+  "error": "Expecting ',' delimiter: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "5b496e66696e6974792c202d496e6669695d",
+  "error": "Expecting value: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "313234",
+  "value": 124
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031652d3430302c20313834343637343430373330390a3535313631365d",
+  "error": "Expecting ',' delimiter: line 2 column 1 (char 38)"
+ },
+ {
+  "input": "31493233",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "312e6130652b310a",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "225b2c5d",
+  "error": "Unterminated string starting at: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "225c75303065395c753833645c756465305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "5b496e66696e69792c202d496e6669656e6974795d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b312c202e352c202d3365322c20302e31452d332c202d305d",
+  "error": "Expecting value: line 1 column 5 (char 4)"
+ },
+ {
+  "input": "5b312c20322e352c202d33652c20302e31452d332c202d305d",
+  "error": "Expecting ',' delimiter: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "200d0a097b2022206b22203a205c22",
+  "error": "Expecting value: line 2 column 11 (char 13)"
+ },
+ {
+  "input": "5b312c20322e352c202d3365322c20302e31452d332c2d5d",
+  "error": "Expecting value: line 1 column 23 (char 22)"
+ },
+ {
+  "input": "5b496e66696e6974790a2c202d496e66696e697479",
+  "error": "Expecting ',' delimiter: line 2 column 12 (char 21)"
+ },
+ {
+  "input": "5c75303065395c75643833645c75646530305c6e5c745c225c5c5c2f22",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2261223a2031202262223a205b747275652c207266616c73652c206e756c6c5d2c202263223a202278227d",
+  "error": "Expecting ',' delimiter: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "5b496e66696e6974796e2c202d496e66696e6974795d",
+  "error": "Expecting ',' delimiter: line 1 column 10 (char 9)"
+ },
+ {
+  "input": "496e66696e74792c",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "6e5b496e66696e6974792c202d496e66696e6974795d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b227461223a7b2262223a2263223a5b5b5d625d7d7d7d",
+  "error": "Expecting ',' delimiter: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "66",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "31323334353622373839303132333475",
+  "error": "Extra data: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "6e7b7d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b31653430302c202d31653430302c20312d652d3430302c2031383434363734343037333730393535317b3631365d",
+  "error": "Expecting ',' delimiter: line 1 column 18 (char 17)"
+ },
+ {
+  "input": "312e30652b312d30",
+  "error": "Extra data: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "225c7530306539745c75643833645c75646530305c6e5c745c225c5c5c2f22",
+  "value": "\u00e9t\ud83d\ude00\n\t\"\\/"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747b7275652c2066616c73652c206e756c6c5d2c202263223a202278227d",
+  "error": "Expecting value: line 1 column 16 (char 15)"
+ },
+ {
+  "input": "7b22613a7b6e2262223a7b220063223a5b5b5d5d7d7d7d",
+  "error": "Expecting ':' delimiter: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "7b2261223a7b492262223a7b2263223a5b5b5d7d7d7d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "312e3066652b31",
+  "error": "Extra data: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "7b2261223a7b2262223a7b612263223a5b5b5d5d7d7d2e7d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "5d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "3132",
+  "value": 12
+ },
+ {
+  "input": "225c75303065395c75643833645c75646530305c6e5c745c225c5c2f22",
+  "value": "\u00e9\ud83d\ude00\n\t\"\\/"
+ },
+ {
+  "input": "200d0a097b20226b22203a20227622202c0a226b22203a2032207d20",
+  "value": {
+   "k": 2
+  }
+ },
+ {
+  "input": "7b2273207461747573223a20226964616c65222c2022766f6c756d65223a2037",
+  "error": "Expecting ',' delimiter: line 1 column 33 (char 32)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c2066616c732c206e756c6c5d2c202263223a202278227d",
+  "error": "Expecting value: line 1 column 22 (char 21)"
+ },
+ {
+  "input": "7b222d61223a202c202262223a205b747275653a2c2066616c73652c206e756c6c5d2c202263223a202278227d",
+  "error": "Expecting value: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "200d0a097b20226b22203a202276222c20226b22203a203272",
+  "error": "Expecting ',' delimiter: line 2 column 22 (char 24)"
+ },
+ {
+  "input": "1f2222",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2261223a7b2262223a7b226322743a5b5b5d5d7d7d",
+  "error": "Expecting ':' delimiter: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "313233343536373839303132333435363738393031323334355c37383930",
+  "error": "Extra data: line 1 column 26 (char 25)"
+ },
+ {
+  "input": "7b2261223a7b2262223a7b2263223a5b5c5b5d5d7d7d7d",
+  "error": "Expecting value: line 1 column 17 (char 16)"
+ },
+ {
+  "input": "5b4e5d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b6530302c202d31653430302c",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b312c20322e352c202d33655c322c20302e31452d33202d5d",
+  "error": "Expecting ',' delimiter: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "7b22613a7b2262223a7b2263223a5b5b5d5d7d7d7d",
+  "error": "Expecting ':' delimiter: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "7b617d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2261223a7b2262223a7b2263223a5b5b5d5d7d7d",
+  "error": "Expecting ',' delimiter: line 1 column 22 (char 21)"
+ },
+ {
+  "input": "200d0a097b3120226b22203a202276202c20226b22203a2032207d20",
+  "error": "Expecting property name enclosed in double quotes: line 2 column 3 (char 5)"
+ },
+ {
+  "input": "225c7530306539756433645c75",
+  "error": "Invalid \\uXXXX escape: line 1 column 13 (char 12)"
+ },
+ {
+  "input": "200d0a097b20226b22203a20227622202c202222203a20327d205c",
+  "error": "Extra data: line 2 column 24 (char 26)"
+ },
+ {
+  "input": "7b2278223a20225c7564383020206c6f6e65227d",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "7b61223a",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b496e696e6974792c202d496e",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b496e66696e6974792c2d496e66696e697479",
+  "error": "Expecting ',' delimiter: line 1 column 20 (char 19)"
+ },
+ {
+  "input": "200d0a7b20226b22203a20227622202c20226b22203a2032207d20",
+  "value": {
+   "k": 2
+  }
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766f6c756d6522",
+  "error": "Expecting ':' delimiter: line 1 column 28 (char 27)"
+ },
+ {
+  "input": "31323334353637383930313233344935363738393031323334353637383930",
+  "error": "Extra data: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "007b2278223a20225c7564383030206c",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "2c2222",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "005b75305d",
+  "error": "'utf-16-be' codec can't decode byte 0x5d in position 4: truncated data"
+ },
+ {
+  "input": "5b312c20322e352c202d33",
+  "error": "Expecting ',' delimiter: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "5b496e66696e69792c202d496e66696e6974795d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "72312e30652b3130",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "225c75303065395c75643833645c75646530305c2e6e5c745c225c5c5c2f22",
+  "error": "Invalid \\escape: line 1 column 20 (char 19)"
+ },
+ {
+  "input": "5b496e66696e6974792c202d496e66696e693a74795d",
+  "error": "Expecting value: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "5b312c20322e352c202d3365322c2030",
+  "error": "Expecting ',' delimiter: line 1 column 17 (char 16)"
+ },
+ {
+  "input": "312e3049652b31",
+  "error": "Extra data: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "7b2261223a7b2262",
+  "error": "Unterminated string starting at: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "200d0a097b20226b22203a20227622202c20226b22203a2032207d",
+  "value": {
+   "k": 2
+  }
+ },
+ {
+  "input": "5b3165343030202d31653430302c2031652d3430302c20313834343637343037333730393535313631365d",
+  "error": "Expecting ',' delimiter: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "72",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "200d0a097b20226b22203a20227622202c2022306b22203a1f2032207d20",
+  "error": "Expecting value: line 2 column 22 (char 24)"
+ },
+ {
+  "input": "7b22",
+  "error": "Unterminated string starting at: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "313233343536373839303132333435363738",
+  "value": 123456789012345678
+ },
+ {
+  "input": "4e61304e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2278223a20225c7564383030206c6f6e22",
+  "error": "Expecting ',' delimiter: line 1 column 19 (char 18)"
+ },
+ {
+  "input": "4e61",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2278223a20225c756461383030206c6f6e6522",
+  "error": "Expecting ',' delimiter: line 1 column 21 (char 20)"
+ },
+ {
+  "input": "200d0a097b3120226b22203a20227622",
+  "error": "Expecting property name enclosed in double quotes: line 2 column 3 (char 5)"
+ },
+ {
+  "input": "225c75753065395c75643833645c75646530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "5d4e1f61",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "31333435363738393031323335363738393031323334353637383930",
+  "value": 1345678901235678901234567890
+ },
+ {
+  "input": "5b496e66696e697479202d496e66696e6974795d",
+  "error": "Expecting ',' delimiter: line 1 column 11 (char 10)"
+ },
+ {
+  "input": "5b496e66696e6974792c202d496e66696e",
+  "error": "Expecting value: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "2e3130652b30",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2261223a20315d2c2062223a205b747275652c20",
+  "error": "Expecting ',' delimiter: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "5b496e6672692d6e7d6974792c202d496e66696e6974795d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "32333435",
+  "value": 2345
+ },
+ {
+  "input": "7b2261223a7b2262223a7b2263223a5b5d5d7d7d7d",
+  "error": "Expecting ',' delimiter: line 1 column 18 (char 17)"
+ },
+ {
+  "input": "200d0a097b20226b22203a20227622202c61226b22",
+  "error": "Expecting property name enclosed in double quotes: line 2 column 15 (char 17)"
+ },
+ {
+  "input": "225c750a303065395c75643833645c756465305c6e5c745c225c5c5c2c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "5b312c20322e35202d3365322c20302e31452d332c202d305d",
+  "error": "Expecting ',' delimiter: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "225c75303065395c756438623364756430305c6e5c745c225c5c5c2f22",
+  "value": "\u00e9\ud8b3dud00\n\t\"\\/"
+ },
+ {
+  "input": "0a",
+  "error": "Expecting value: line 2 column 1 (char 1)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c2066616c0a73652c206e756c6c5d2c202263223a20202278227d",
+  "error": "Expecting value: line 1 column 22 (char 21)"
+ },
+ {
+  "input": "74",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2273746174757573223a202269646c65222c2022766f6c756d65223a2037302c202266707064223a202272756e6e696e67227d",
+  "value": {
+   "statuus": "idle",
+   "volume": 70,
+   "fppd": "running"
+  }
+ },
+ {
+  "input": "312e30653031",
+  "value": 10.0
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031652d3430302c203138343436373434303733370030393535313631365d",
+  "error": "Expecting ',' delimiter: line 1 column 37 (char 36)"
+ },
+ {
+  "input": "3a755b",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2278223a20225c64382b3030206c6f226e65227d",
+  "error": "Invalid \\escape: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "2b7b2278223a20225c7564383030206c6f6e65227d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "31612e0a30652b3130",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "225c75303065395c7530640a3833645c75646530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "5b496e66696e697479612c202d496e66696e6974795d",
+  "error": "Expecting ',' delimiter: line 1 column 10 (char 9)"
+ },
+ {
+  "input": "7b2278223a20225c7564383030206c6f6e0065227d",
+  "error": "Invalid control character at: line 1 column 18 (char 17)"
+ },
+ {
+  "input": "225c753030652e395c75656438332b645c75646530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "5b312c20322e352c202d3365322c20302e312d00332c202d305d",
+  "error": "Expecting ',' delimiter: line 1 column 19 (char 18)"
+ },
+ {
+  "input": "225c75303065395c75643833645c75646530305c6e5c745c22615c5c5c2f22",
+  "value": "\u00e9\ud83d\ude00\n\t\"a\\/"
+ },
+ {
+  "input": "1f",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b22612220312c202262223a",
+  "error": "Expecting ':' delimiter: line 1 column 6 (char 5)"
+ },
+ {
+  "input": "313233343536373839303132333536373839303132333435367537383930",
+  "error": "Extra data: line 1 column 26 (char 25)"
+ },
+ {
+  "input": "201f0a096e7b20226b22203a20227622202c20226b22203a2032207d20",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222022766f6c756d65223a2037302c202266707064223a202272756e6e696e67227d",
+  "error": "Expecting ',' delimiter: line 1 column 19 (char 18)"
+ },
+ {
+  "input": "5b312c20322e352c202d3365322c20302e31452d332c202d66305d",
+  "error": "Expecting value: line 1 column 24 (char 23)"
+ },
+ {
+  "input": "313233343536373839303132333435363738303132333435363738743930",
+  "error": "Extra data: line 1 column 28 (char 27)"
+ },
+ {
+  "input": "2c312e30652b3130",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "225c75",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "5b312c20322e352c202d3365326e2c203031452d",
+  "error": "Expecting ',' delimiter: line 1 column 14 (char 13)"
+ },
+ {
+  "input": "4e5b",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "2278223a20225c75643830206c6f6e655c227d",
+  "error": "Extra data: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c2066616c73652c206e756c5d2c202263223a202278227d",
+  "error": "Expecting value: line 1 column 29 (char 28)"
+ },
+ {
+  "input": "7d5d4e61",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "226122",
+  "value": "a"
+ },
+ {
+  "input": "74225b5d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "2c5b",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "313233343536373839653031323334353637383031323334353637383930",
+  "value": "Infinity"
+ },
+ {
+  "input": "7b2273746174752d73223a20226922646c65222c",
+  "error": "Expecting ',' delimiter: line 1 column 16 (char 15)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766c756d65223a2037302c202266707064223a202272756e6e696e67227d",
+  "value": {
+   "status": "idle",
+   "vlume": 70,
+   "fppd": "running"
+  }
+ },
+ {
+  "input": "222274",
+  "error": "Extra data: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "3132333435363738393031323334353637383930313233343536373839",
+  "value": 12345678901234567890123456789
+ },
+ {
+  "input": "312e30652b303130",
+  "value": 10000000000.0
+ },
+ {
+  "input": "225c75303065395c75643833645c75646530305c5d6e5c745c22",
+  "error": "Invalid \\escape: line 1 column 20 (char 19)"
+ },
+ {
+  "input": "1f755d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "225c75303065395c7564382e33645c75646530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "4e4e61",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b31653030",
+  "error": "Expecting ',' delimiter: line 1 column 6 (char 5)"
+ },
+ {
+  "input": "225c75303065395c75643833645c75644e6530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "5c75303065395c75643833645c75646e6530305c6e5c745c225c5c5c2f22",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b3165343030202d31653430302c2031652d3430302c2031383434363734343037333730393535313631365d",
+  "error": "Expecting ',' delimiter: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "2e30652b",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2261223a20312c20226222",
+  "error": "Expecting ':' delimiter: line 1 column 13 (char 12)"
+ },
+ {
+  "input": "7b227374617475223a202269646c65222c2022766f6c756d65223a2037302c202266707064223a202272756e6e696e227d",
+  "value": {
+   "statu": "idle",
+   "volume": 70,
+   "fppd": "runnin"
+  }
+ },
+ {
+  "input": "5b312c20322e2c202d3365322c20302e45722d332c202d305d",
+  "error": "Expecting ',' delimiter: line 1 column 6 (char 5)"
+ },
+ {
+  "input": "5b496e",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2278223a20225d5c75643830206c6f6e65227d",
+  "error": "Invalid \\uXXXX escape: line 1 column 10 (char 9)"
+ },
+ {
+  "input": "7b2261223a7b226222663a7b2263223a5b5b495d7d7d7d",
+  "error": "Expecting ':' delimiter: line 1 column 10 (char 9)"
+ },
+ {
+  "input": "2d4e2d616e4e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b312c2032",
+  "error": "Expecting ',' delimiter: line 1 column 6 (char 5)"
+ },
+ {
+  "input": "312e30653130",
+  "value": 10000000000.0
+ },
+ {
+  "input": "7b7b2261223a7b2262223a7b662263223a5b5b5d5d7d7d7d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "4e7b4e75",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "225c497530306539655c75643833645c75646530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\escape: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2278223a20225c75643830306c6f6e65227d",
+  "value": {
+   "x": "\ud800lone"
+  }
+ },
+ {
+  "input": "2e2b5b5d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "312e0030652b3130",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "312e652b",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b61223a747b2262223a7b2263223a5b5b",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b226122753a7b2262223a5b7b2263223a5b5b5d7d7d7d",
+  "error": "Expecting ':' delimiter: line 1 column 5 (char 4)"
+ },
+ {
+  "input": "7b2278223a20225c757d64383030206c6f6e65227d",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "31333435363738393031323334",
+  "value": 1345678901234
+ },
+ {
+  "input": "7b2278223a20225c7564383030206c2c6f6e65227d",
+  "value": {
+   "x": "\ud800 l,one"
+  }
+ },
+ {
+  "input": "7b2261223a20311f2c202262223a205b747275652c2066616c73652c206e756c6c5d2c202263223a202278227d",
+  "error": "Expecting ',' delimiter: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "7b2261223a7b2262223a7b22633a5b5b5d5d7d7d7d",
+  "error": "Unterminated string starting at: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "7b22227b2262223a7b2263223a5b5d5d7d7d7d",
+  "error": "Expecting ':' delimiter: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "225c75303065395c756438336475646530305c6e5c745c225c5c5c2f22",
+  "value": "\u00e9\ud83dude00\n\t\"\\/"
+ },
+ {
+  "input": "5b496e66696e6974792c202d496e66696e496974795d",
+  "error": "Expecting value: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "5c",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7d5b5d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "1f2e30652b3130",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "3133343536373839303132333435363738393031323334",
+  "value": 13456789012345678901234
+ },
+ {
+  "input": "004e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c2066616c73652c206e756c6c5d2c202263",
+  "error": "Unterminated string starting at: line 1 column 36 (char 35)"
+ },
+ {
+  "input": "225c75303065395c75643833645c75646530305c6e5c74225c5c5c2f6522",
+  "error": "Extra data: line 1 column 25 (char 24)"
+ },
+ {
+  "input": "2d4e61",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2261223a7b2262223a7b63223a5b2d5b5d5d7d7d7d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "755b",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b496e66696e69742c202d496e66696e6974790a",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b3165343030",
+  "error": "Expecting ',' delimiter: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "7b226e737461747573223a202269646c65222c2022766f6c756d6522",
+  "error": "Expecting ':' delimiter: line 1 column 29 (char 28)"
+ },
+ {
+  "input": "7b7d7d",
+  "error": "Extra data: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031652d3430302c203138343436373434303733373039357435313631365d",
+  "error": "Expecting ',' delimiter: line 1 column 40 (char 39)"
+ },
+ {
+  "input": "225c75303065395c75643833645c75646530305c6e5c745c225c5c5c2f5c22",
+  "error": "Unterminated string starting at: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2278223a20225c756430",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "5b31653430302c202d2d31653430302c2031652d3430302c20313834343637343430370a33372e30393535313631365d",
+  "error": "Expecting value: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "7b2278223a20225c75642c383030206f6e65227d",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "5b312c20322e352c202d3365322c75202e31452d332c202d30",
+  "error": "Expecting value: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "7b2278223a20225c7564",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "3175323334353637383930313334353637383930313233343536373830",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7474",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "30",
+  "value": 0
+ },
+ {
+  "input": "316230652b",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b496e66696e6974792c202d4966696e6974795d",
+  "error": "Expecting value: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "7b22737461747573223a2022696c65222c20226f6c756d65222037302c202266707064223a202272756e6e696e67227d",
+  "error": "Expecting ':' delimiter: line 1 column 27 (char 26)"
+ },
+ {
+  "input": "1f22",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "225c75303065395c75643833645c75646530305c6e5c741f5c225c5c5c2f22",
+  "error": "Invalid control character at: line 1 column 24 (char 23)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766f6c756d65223a2037302c2e20226670707464223a20227272756e6e696e67227d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 33 (char 32)"
+ },
+ {
+  "input": "200d0a097b20226b22203a20227622202c20226b22203a2032",
+  "error": "Expecting ',' delimiter: line 2 column 23 (char 25)"
+ },
+ {
+  "input": "5d3a",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766f6c756d65223a2037302c202266707064223a202272756e726e696e67227d",
+  "value": {
+   "status": "idle",
+   "volume": 70,
+   "fppd": "runrning"
+  }
+ },
+ {
+  "input": "7b2261223a7b2262223a7b2263223a5b5b",
+  "error": "Expecting value: line 1 column 18 (char 17)"
+ },
+ {
+  "input": "2b",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766f6c756d223a2037302c20226672707064223a202272756e6e696e67227d",
+  "value": {
+   "status": "idle",
+   "volum": 70,
+   "frppd": "running"
+  }
+ },
+ {
+  "input": "5b496e66696e6974791f2c202d",
+  "error": "Expecting ',' delimiter: line 1 column 10 (char 9)"
+ },
+ {
+  "input": "312e30652b312e30",
+  "error": "Extra data: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "5b312c20322e352c20",
+  "error": "Expecting value: line 1 column 10 (char 9)"
+ },
+ {
+  "input": "7b2278223a20225c75643a383030206c6f6e65227d",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "2b4e614e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "200d0a097b20226b22203a20227622622c6520226b22203a2032207d20",
+  "error": "Expecting ',' delimiter: line 2 column 13 (char 15)"
+ },
+ {
+  "input": "5b31653430302c2d31653430302c2031652d3430302c2031383434363734343037333730393535313631365d",
+  "value": [
+   "Infinity",
+   "-Infinity",
+   0.0,
+   18446744073709551616
+  ]
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766f6c75666d65223a20302c2022667064223a202272756e6e696e67227d",
+  "value": {
+   "status": "idle",
+   "volufme": 0,
+   "fpd": "running"
+  }
+ },
+ {
+  "input": "7b2278223a20225c",
+  "error": "Unterminated string starting at: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "200d0a097b20226b22203a2022627622202c20226b2c22203a32207d20",
+  "value": {
+   "k": "bv",
+   "k,": 2
+  }
+ },
+ {
+  "input": "5b31653430302c202b2d31653430302c2031652d313430302c20313834343637",
+  "error": "Expecting value: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "7b7b2261223a7b62223a7b2263223a5b5b5d5d7d7d7d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "31323334353738393031323334353638393031323334353637383930",
+  "value": 1234578901234568901234567890
+ },
+ {
+  "input": "2e30652b3130",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b0a",
+  "error": "Expecting value: line 2 column 1 (char 2)"
+ },
+ {
+  "input": "7b2261223a7b62223a7b2263223a5b5b5d5d7d7d7d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "7b2261223a7b2262223a7b",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "5b496e66696e6974792c204966696e69",
+  "error": "Expecting value: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "6e5d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b312c20322e352c75202d3365322c30",
+  "error": "Expecting value: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "5b312c202e352c202d3365322c302e31452d332c202d305d",
+  "error": "Expecting value: line 1 column 5 (char 4)"
+ },
+ {
+  "input": "225c7530753065395c75643833645c756530305c6e5c74225c5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "5b31653430302c20",
+  "error": "Expecting value: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c6265222c2022766f6c756d65223a2037302c202266707064223a202272756e6e696e6722",
+  "error": "Expecting ',' delimiter: line 1 column 52 (char 51)"
+ },
+ {
+  "input": "5b317b2c20322e352c202d3365322c20302e31452d332c202d305d",
+  "error": "Expecting ',' delimiter: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "2c31612e30",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c2022766f6c756d65223a2037302c2022667064223a2022756e6e696e677d",
+  "error": "Unterminated string starting at: line 1 column 41 (char 40)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c20766f6c756d65223a2037302c202266707064223a202272756e6e696e67227d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 20 (char 19)"
+ },
+ {
+  "input": "22313022",
+  "value": "10"
+ },
+ {
+  "input": "313233343536623738393031323334353637387b393031323334353637383930",
+  "error": "Extra data: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "5b31653430302c205b2d31653430302c2031652d3430302c2031383434363734343037333730393535313631365d",
+  "error": "Expecting ',' delimiter: line 1 column 47 (char 46)"
+ },
+ {
+  "input": "4e4e30",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b5d2b",
+  "error": "Extra data: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "7b4e20",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b65313a653430302c202d31653430302c2031652d3430302c203138343436373434300a37333730393535313631365d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b312c20322e352c202d3365322c203031452d332c7b202d305d",
+  "error": "Expecting ',' delimiter: line 1 column 17 (char 16)"
+ },
+ {
+  "input": "312e3062652b00312d30",
+  "error": "Extra data: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "7b0a7d",
+  "value": {}
+ },
+ {
+  "input": "5b653430302c202d31653430302c2031652d3430302c2031383434363734343037333730393535313631365d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "31323334353637383930313233346e3637383930313334353637383930",
+  "error": "Extra data: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "7b2278223a2022",
+  "error": "Unterminated string starting at: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "225c75303065395c7564",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "7b227374747573223a202269646c65222c2022766f6c75",
+  "error": "Unterminated string starting at: line 1 column 19 (char 18)"
+ },
+ {
+  "input": "0a7b627d",
+  "error": "Expecting property name enclosed in double quotes: line 2 column 2 (char 2)"
+ },
+ {
+  "input": "200d0a097b20226b22203a20227622202c20226b22203a203249207d20",
+  "error": "Expecting ',' delimiter: line 2 column 23 (char 25)"
+ },
+ {
+  "input": "31324933343536373830313233343536373839303132337b34353637383930",
+  "error": "Extra data: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "204e61",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b227822303a20225c7564383030206c6f6e65227d",
+  "error": "Expecting ':' delimiter: line 1 column 5 (char 4)"
+ },
+ {
+  "input": "7b2278223a20225c75643038",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "200d0a097b7d20226b203a20227622202c20226b22203a2032207d20",
+  "error": "Extra data: line 2 column 5 (char 7)"
+ },
+ {
+  "input": "5b4922206e66696e6974792c20496e66696e6974795d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b22737461747573223a202269646c65222c205c22766f6c756d65223a72203731302c202266707064223a202272756e6e696e67227d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 20 (char 19)"
+ },
+ {
+  "input": "7b2273746174",
+  "error": "Unterminated string starting at: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031652d3430302c20313834343637343430333730393535313631365d",
+  "value": [
+   "Infinity",
+   "-Infinity",
+   0.0,
+   1844674403709551616
+  ]
+ },
+ {
+  "input": "2c7b",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "225c75303065395c75643833645c7564306530305c6e5c745c225c2b5c5c2f",
+  "error": "Invalid \\escape: line 1 column 27 (char 26)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c2066616c73652c206e756c6c5d2c20227563223a202278227d",
+  "value": {
+   "a": 1,
+   "b": [
+    true,
+    false,
+    null
+   ],
+   "uc": "x"
+  }
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652066616c",
+  "error": "Expecting ',' delimiter: line 1 column 21 (char 20)"
+ },
+ {
+  "input": "5b496e6669316e6974792c202d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "226622",
+  "value": "f"
+ },
+ {
+  "input": "5b312c20322e352c20652d3365322c20302e31452d332c202d305d",
+  "error": "Expecting value: line 1 column 10 (char 9)"
+ },
+ {
+  "input": "225c753030395c75643833645c75646530305c6e5c74225c5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "225c75303065395c756449382d33645c75646530305c6e5c745c225c5c5c2f2262",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "5b5b5c",
+  "error": "Expecting value: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "5b312c20322e2c202d3365322c20302e31452d33202d305d61",
+  "error": "Expecting ',' delimiter: line 1 column 6 (char 5)"
+ },
+ {
+  "input": "7b22737461747573223a20224e69646c65222c2022766f6c756d65223a2037302c2022667064223a202272756e6e696e67227d",
+  "value": {
+   "status": "Nidle",
+   "volume": 70,
+   "fpd": "running"
+  }
+ },
+ {
+  "input": "225c75303065395c75643833645c7564",
+  "error": "Invalid \\uXXXX escape: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "5b496e66696e6974792c202d2b5c495c6e66696e6974795d",
+  "error": "Expecting value: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "7b5c",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b49",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "200d0a097b203a",
+  "error": "Expecting property name enclosed in double quotes: line 2 column 4 (char 6)"
+ },
+ {
+  "input": "225c75303065395c7564723833645c75646530305c6e745c225c5c5c2f7b22",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "7b2278223a20225c75643830300a20666c6f6e65227d",
+  "error": "Invalid control character at: line 1 column 14 (char 13)"
+ },
+ {
+  "input": "7b2b",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b74727565",
+  "error": "Expecting ',' delimiter: line 1 column 20 (char 19)"
+ },
+ {
+  "input": "5b312c",
+  "error": "Expecting value: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "200d0a097b20226b22203a2d20227622202c20226b22203a2032207d20",
+  "error": "Expecting value: line 2 column 9 (char 11)"
+ },
+ {
+  "input": "614e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "727b2261223a20312c202262223a205b747275652c2066616c73652c206e756c6c5d2c2263223a2078227d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "225c75303065395c75643833645c2c75646530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\escape: line 1 column 14 (char 13)"
+ },
+ {
+  "input": "7b2b7d303a",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b7472752c2066611f6c73652c206e756c6c5d752c202263223a202278227d",
+  "error": "Expecting value: line 1 column 16 (char 15)"
+ },
+ {
+  "input": "312e30657b2b31",
+  "error": "Extra data: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "7b22737461747573223a20226169646c65222c2022766f6c756d65223a2037302c202266707064223a202272756e6e696e67227d",
+  "value": {
+   "status": "aidle",
+   "volume": 70,
+   "fppd": "running"
+  }
+ },
+ {
+  "input": "5b496e696e6974792c202d496e66696e6974795d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "225c7530",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "7b2261223a20312c3120226222205b747275652c66616c73652c206e756c6c5d2c202263223a202278227d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "7b225c78",
+  "error": "Invalid \\escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "7b2278223a20225c7564383030206c6f6e657d",
+  "error": "Unterminated string starting at: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "200d0a097b20226b22204e3a20227622202c20226b22203a2032207d20",
+  "error": "Expecting ':' delimiter: line 2 column 8 (char 10)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c20666173652c7b206e756c6c5d2c202263223a202278227d",
+  "error": "Expecting value: line 1 column 22 (char 21)"
+ },
+ {
+  "input": "5b312c202e352c202d3365322c20302e315c452d332c202d305d",
+  "error": "Expecting value: line 1 column 5 (char 4)"
+ },
+ {
+  "input": "225c75303065395c75643833645c75646530305c6e7b5c745c225c5c5c2f22",
+  "value": "\u00e9\ud83d\ude00\n{\t\"\\/"
+ },
+ {
+  "input": "7b2278223a205c75643830206c6f006e65227d",
+  "error": "Expecting value: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031652d3430302c2031383434361f3734343037333730393535313631365d",
+  "error": "Expecting ',' delimiter: line 1 column 30 (char 29)"
+ },
+ {
+  "input": "225c753065395c756433645c75646530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "225c75303075653975643833645c756465",
+  "error": "Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "200d0a097b20226b223a202276222020226b22203a2032207d206e",
+  "error": "Expecting ',' delimiter: line 2 column 14 (char 16)"
+ },
+ {
+  "input": "5b496e66696e6974792c202d496e72666e6974795d",
+  "error": "Expecting value: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "5b312c20322e352c202d3365322c20302e0a31452d332c2d305d",
+  "error": "Expecting ',' delimiter: line 1 column 17 (char 16)"
+ },
+ {
+  "input": "7b6522",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2d2031652d3430302c",
+  "error": "Expecting value: line 1 column 16 (char 15)"
+ },
+ {
+  "input": "323334353637383930313233343536373839303132333435363739",
+  "value": 234567890123456789012345679
+ },
+ {
+  "input": "225c303065395c75643833645c75646530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\escape: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "2265",
+  "error": "Unterminated string starting at: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "200d0a097b20226b22203a20227622202c20226b223a2032207d20",
+  "value": {
+   "k": 2
+  }
+ },
+ {
+  "input": "3133343536373830313233343536373839303132333435363738",
+  "value": 13456780123456789012345678
+ },
+ {
+  "input": "4e6122614e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b2261223a20312c",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "5b312c20322e352c202d65322c20302e31452d332c202d305d",
+  "error": "Expecting value: line 1 column 10 (char 9)"
+ },
+ {
+  "input": "5b312c20322e35",
+  "error": "Expecting ',' delimiter: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "5b312c20322e352c202d33322c20302e31452d332c202d30",
+  "error": "Expecting ',' delimiter: line 1 column 25 (char 24)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c2066616c73652c206e756c6c5d2c204e2263223a202278227d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 36 (char 35)"
+ },
+ {
+  "input": "2e7b2278223a20225c75643030206c6f4e6e65227d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "225c303065395c753833645c646530305c6e5c745c225c5c5c2f22",
+  "error": "Invalid \\escape: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031652d3430302c203138343436373434303733373035353136313a365d",
+  "error": "Expecting ',' delimiter: line 1 column 43 (char 42)"
+ },
+ {
+  "input": "5b653430302c202d31653430302c2031652d3430302c2031",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2278223a20225c75643830305d206c6f6e65227d",
+  "value": {
+   "x": "\ud800] lone"
+  }
+ },
+ {
+  "input": "31323334353637383930313233343536373839",
+  "value": 1234567890123456789
+ },
+ {
+  "input": "3132333435363730383930313233343637383930313233340a353637383930",
+  "error": "Extra data: line 2 column 1 (char 25)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c205d66616c73652c206e756c6c5d2c202263223a202278227d",
+  "error": "Illegal trailing comma before end of array: line 1 column 20 (char 19)"
+ },
+ {
+  "input": "2261223a2262223a7b2263225c3a5b5b5d5d7d7d7d",
+  "error": "Extra data: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "225c75303065395c75643833645c0075646530305c6e5c74225c5c5c22",
+  "error": "Invalid \\escape: line 1 column 14 (char 13)"
+ },
+ {
+  "input": "22223a",
+  "error": "Extra data: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "31742e30652b313a30",
+  "error": "Extra data: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2278223a225c64383030206c6f65227d",
+  "error": "Invalid \\escape: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "5b496e666e6974792c202d496e66696e6974795d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "225c75303065395c754e643833645c756530305c6e5c745c225c1f5c5c2f22",
+  "error": "Invalid \\uXXXX escape: line 1 column 9 (char 8)"
+ },
+ {
+  "input": "7b2261223a20312c201f2262223a205b747275652c20616c73652c206e756c6c5d2c20226322202278227d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 10 (char 9)"
+ },
+ {
+  "input": "5b1f5d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "225c75303065395c75643833642b5c75646530305c6e5c745c225c5c5c2f22",
+  "value": "\u00e9\ud83d+\ude00\n\t\"\\/"
+ },
+ {
+  "input": "7d",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "225c75303065395c75643833645c7564756530",
+  "error": "Invalid \\uXXXX escape: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b747275652c2066616c73652c206e",
+  "error": "Expecting value: line 1 column 29 (char 28)"
+ },
+ {
+  "input": "5b6e66696e6974792c202d496e66696e74",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b31653430302c202d31653430302c2031652d3430",
+  "error": "Expecting ',' delimiter: line 1 column 22 (char 21)"
+ },
+ {
+  "input": "200d0a097b20226b22203a20227622202c20226b22203a20325b207d20",
+  "error": "Expecting ',' delimiter: line 2 column 23 (char 25)"
+ },
+ {
+  "input": "7b2278226e3a20225c7564383030206c6f6e227d",
+  "error": "Expecting ':' delimiter: line 1 column 5 (char 4)"
+ },
+ {
+  "input": "225c7530303065395c75643833645c75646530305c6e5c745c225c5c5c2f22",
+  "value": "\u000e9\ud83d\ude00\n\t\"\\/"
+ },
+ {
+  "input": "5b31653430306e2c202d316534",
+  "error": "Expecting ',' delimiter: line 1 column 7 (char 6)"
+ },
+ {
+  "input": "747b",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b312c20322e352c202d3365322c20302e3145",
+  "error": "Expecting ',' delimiter: line 1 column 19 (char 18)"
+ },
+ {
+  "input": "7b22737461747573223a2022696465222c2022766f6c756d65223a2037302c202266707064223a202272756e6e696e67227d",
+  "value": {
+   "status": "ide",
+   "volume": 70,
+   "fppd": "running"
+  }
+ },
+ {
+  "input": "7b2261223a20312c202262223a205b7472",
+  "error": "Expecting value: line 1 column 16 (char 15)"
+ },
+ {
+  "input": "5b31653430302c202d31653430302c20312d3430302c2031383434363734343037333730393535313631365d",
+  "error": "Expecting ',' delimiter: line 1 column 18 (char 17)"
+ },
+ {
+  "input": "312e301f652b3130",
+  "error": "Extra data: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "312e30654e2b3130",
+  "error": "Extra data: line 1 column 4 (char 3)"
+ },
+ {
+  "input": "0d0a097b20226b22203a20227622202c20226b22203a2032",
+  "error": "Expecting ',' delimiter: line 2 column 23 (char 24)"
+ },
+ {
+  "input": "7b4e",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b496e696e6974792c202d496e66692d6e74795d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "5b3165",
+  "error": "Expecting ',' delimiter: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "0a200d0a097b20226b22203a20227622202c20226b22203a2032207d0020",
+  "error": "Extra data: line 3 column 25 (char 28)"
+ },
+ {
+  "input": "200d097b20226b22203a20227622202c20226b203a20327d20",
+  "error": "Unterminated string starting at: line 1 column 18 (char 17)"
+ },
+ {
+  "input": "225c303065395c75643833645c75646530305c6e5c745c49225c5c5c2f22",
+  "error": "Invalid \\escape: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2278223a20225c007564383030206c6f6e65227d",
+  "error": "Invalid \\escape: line 1 column 8 (char 7)"
+ },
+ {
+  "input": "5b2b5d",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "313233343536370a3839303132333435363738393031323334353637384e3930",
+  "error": "Extra data: line 2 column 1 (char 8)"
+ },
+ {
+  "input": "7b2261223a7b2262223a7b2263223a5b5b655d5d7d7d7d",
+  "error": "Expecting value: line 1 column 18 (char 17)"
+ },
+ {
+  "input": "225c75303065395c75643833645c75646530305c6e5c5c225c5c5c2f",
+  "error": "Extra data: line 1 column 25 (char 24)"
+ },
+ {
+  "input": "7b2261223a7b2262223a7b2263223a5b5b5d7d7d7d",
+  "error": "Expecting ',' delimiter: line 1 column 19 (char 18)"
+ },
+ {
+  "input": "5b5d62",
+  "error": "Extra data: line 1 column 3 (char 2)"
+ },
+ {
+  "input": "4e224e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "612222",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b5b7d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "225c75303065395c75643833645c75646530305c5c745c225d5c5c5c2f22",
+  "value": "\u00e9\ud83d\ude00\\t\"]\\/"
+ },
+ {
+  "input": "3132333536373839303132333435623637383031323334353637383930",
+  "error": "Extra data: line 1 column 15 (char 14)"
+ },
+ {
+  "input": "3132333435363738393031323334353638393031323334353637383930",
+  "value": 12345678901234568901234567890
+ },
+ {
+  "input": "5b496e66496e6974792c202d496e66696e69",
+  "error": "Expecting value: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "2e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "7b492261223a7b2262223a7b2263223a5b5b5d5d7d7d7d",
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+ },
+ {
+  "input": "7b2261223a7b22623a7b2263223a5b5b5d5d7d7d7d",
+  "error": "Expecting ':' delimiter: line 1 column 12 (char 11)"
+ },
+ {
+  "input": "7b2261223a20312c202262223a20305b747275652c2066616c73652c206e756c6c5d2c202263223a202278227d",
+  "error": "Expecting ',' delimiter: line 1 column 16 (char 15)"
+ },
+ {
+  "input": "744e",
+  "error": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "input": "5b312c20322e354e2c202d3365322c20302e315b452d332c202d305d",
+  "error": "Expecting ',' delimiter: line 1 column 8 (char 7)"
+ }
+]

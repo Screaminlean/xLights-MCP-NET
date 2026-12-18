@@ -70,4 +70,15 @@ public sealed class PythonEmulationTests
     [InlineData(7L, 3, 1)]
     [InlineData(long.MinValue, 7, 6)]
     public void FloorMod(long a, int n, int expected) => Assert.Equal(expected, PythonHash.FloorMod(a, n));
+
+    [Theory]
+    [InlineData("\t", "'\\t'")]
+    [InlineData("a\nb", "'a\\nb'")]
+    [InlineData("\u0000\u007f\u0080\u00a0\u00ad", "'\\x00\\x7f\\x80\\xa0\\xad'")]
+    [InlineData("\u00e9\u20ac\U0001F600", "'\u00e9\u20ac\U0001F600'")]
+    [InlineData("\u2028", "'\\u2028'")]
+    [InlineData("it's", "\"it's\"")]
+    [InlineData("say \"hi\" it's", "'say \"hi\" it\\'s'")]
+    [InlineData("c:\\x", "'c:\\\\x'")]
+    public void Repr(string s, string expected) => Assert.Equal(expected, PythonText.Repr(s));
 }
