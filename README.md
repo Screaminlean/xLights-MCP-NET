@@ -1,0 +1,87 @@
+# xLights MCP (.NET)
+
+An MCP server that analyzes music for xLights light show sequencing.
+
+Audio is decoded in managed code, so users install nothing extra (no FFmpeg, no Python).
+Supported audio formats: **MP3** and **WAV**.
+
+The server is published as a single self-contained executable, so the target machine doesn't need the .NET runtime either.
+It must be published separately for each platform. The project supports:
+* `win-x64`
+* `win-arm64`
+* `osx-arm64`
+* `linux-x64`
+* `linux-arm64`
+* `linux-musl-x64`
+
+To support more platforms, add them to the project's `<RuntimeIdentifiers />` element.
+
+## Building the executable
+
+Publish for your platform, for example on Windows x64:
+
+```
+dotnet publish xLights-MCP-NET -c Release -r win-x64
+```
+
+The executable is written to `xLights-MCP-NET/bin/Release/net11.0/win-x64/publish/xLights-MCP-NET.exe`.
+Replace `win-x64` with another runtime identifier from the list above to build for that platform.
+
+## Using the MCP server
+
+Point your MCP client at the published executable. For VS Code, create `<WORKSPACE DIRECTORY>/.vscode/mcp.json`; for Visual Studio, create `<SOLUTION DIRECTORY>\.mcp.json`:
+
+```json
+{
+  "servers": {
+    "xLights-MCP-NET": {
+      "type": "stdio",
+      "command": "<PATH TO>/xLights-MCP-NET.exe"
+    }
+  }
+}
+```
+
+## Developing locally
+
+To test the MCP server from source code without publishing it, configure your IDE to run the project directly using `dotnet run`.
+
+```json
+{
+  "servers": {
+    "xLights-MCP-NET": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "<PATH TO PROJECT DIRECTORY>"
+      ]
+    }
+  }
+}
+```
+
+Refer to the VS Code or Visual Studio documentation for more information on configuring and using MCP servers:
+
+- [Use MCP servers in VS Code](https://code.visualstudio.com/docs/copilot/chat/mcp-servers)
+- [Use MCP servers in Visual Studio](https://learn.microsoft.com/visualstudio/ide/mcp-servers)
+
+## Tools
+
+| Tool | Returns |
+|---|---|
+| `analyze_song` | Everything below in one result: beats, sections and the energy profile |
+| `get_beat_map` | Tempo, beat, downbeat and onset times, beats per bar, and tempo over time |
+| `get_song_structure` | Sections (intro, verse, chorus, bridge, outro) with start and end times and relative energy |
+| `get_energy_profile` | Loudness curve, bass/mid/high energy and spectral features over time |
+
+Stem separation (vocals, drums, bass) isn't available, so `analyze_song` reports stems as unavailable.
+
+Results are cached in `~/.xlights-mcp-net/audio_cache`, so asking about the same song again is instant.
+The cache is keyed by the audio file's contents, so an edited file is analyzed again.
+Set the `XLIGHTS_MCP_CACHE_DIR` environment variable to use a different folder. Delete the folder to clear the cache.
+
+## Testing the MCP Server
+
+Once configured, ask your AI client for the energy profile of a song, for example, `Get the energy profile of C:\Music\song.mp3`. It should use the `get_energy_profile` tool on the `xLights-MCP-NET` MCP server.

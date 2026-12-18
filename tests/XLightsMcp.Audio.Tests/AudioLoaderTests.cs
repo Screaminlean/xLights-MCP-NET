@@ -1,0 +1,140 @@
+using XLightsMcp.Audio.Dsp;
+
+namespace XLightsMcp.Audio.Tests;
+
+public class AudioLoaderTests
+{
+    [Theory]
+    [InlineData(16, 1, false, 1e-4)]
+    [InlineData(24, 1, false, 1e-6)]
+    [InlineData(32, 3, false, 0)]
+    [InlineData(16, 1, true, 1e-4)]
+    public void Wav_formats_decode_to_the_original_samples(int bits, ushort format, bool extensible, double tolerance)
+    {
+        var original = TestSignals.Sine(440, 22050, 0.1);
+        var path = TestSignals.WriteWav(original, 1, 22050, bits, format, extensible);
+        try
+        {
+            var audio = AudioLoader.Load(path);
+
+            Assert.Equal(22050, audio.SampleRate);
+            Assert.Equal(original.Length, audio.Samples.Length);
+            for (int i = 0; i < original.Length; i++)
+            {
+                Assert.True(Math.Abs(original[i] - audio.Samples[i]) <= tolerance, $"sample {i}");
+            }
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void Stereo_is_averaged_to_mono()
+    {
+        float[] interleaved = [0.5f, -0.5f, 0.2f, 0.4f, 1f, 0f];
+        var path = TestSignals.WriteWav(interleaved, 2, 22050, 32, format: 3);
+        try
+        {
+            var audio = AudioLoader.Load(path);
+            Assert.Equal([0f, 0.3f, 0.5f], audio.Samples, (a, b) => Math.Abs(a - b) < 1e-6);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void Resampling_keeps_length_pitch_and_level()
+    {
+        var original = TestSignals.Sine(1000, 44100, 1.0, amplitude: 0.5);
+        var path = TestSignals.WriteWav(original, 1, 44100, 32, format: 3);
+        try
+        {
+            var audio = AudioLoader.Load(path, 22050);
+
+            Assert.Equal(22050, audio.SampleRate);
+            Assert.Equal(22050, audio.Samples.Length); // ceil(44100 * 22050 / 44100)
+
+            // Ignore the edges, where the resampling filter ramps in and out.
+            var middle = audio.Samples[2048..^2048];
+            double rms = Math.Sqrt(middle.Average(s => (double)s * s));
+            Assert.InRange(rms, 0.5 / Math.Sqrt(2) * 0.98, 0.5 / Math.Sqrt(2) * 1.02);
+
+            var spectrogram = Spectrogram.Compute(middle, 22050, 2048, 512);
+            var centroid = SpectralFeatures.Centroid(spectrogram);
+            Assert.InRange(centroid[centroid.Length / 2], 950, 1050);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Theory]
+    [InlineData(44100)] // fast decimation path
+    [InlineData(88200)] // fast decimation path, factor 4
+    [InlineData(48000)] // general resampler
+    [InlineData(32000)] // general resampler, upsampling
+    public void Resampling_does_not_shift_timing(int fromRate)
+    {
+        // A click at exactly 0.5 s must still be at 0.5 s (sample 11025) after resampling.
+        var click = new float[fromRate];
+        click[fromRate / 2] = 1;
+
+        var output = AudioLoader.Resample(click, fromRate, 22050);
+
+        Assert.Equal(22050, output.Length);
+        int peak = Array.IndexOf(output, output.Max());
+        Assert.InRange(peak, 11024, 11026);
+    }
+
+    [Theory]
+    [InlineData(44100)]
+    [InlineData(48000)]
+    public void Resampling_keeps_the_passband_and_removes_what_would_alias(int fromRate)
+    {
+        static double Rms(float[] x) => Math.Sqrt(x[2048..^2048].Average(v => (double)v * v));
+        double sineRms = 0.5 / Math.Sqrt(2);
+
+        var kept = AudioLoader.Resample(TestSignals.Sine(8000, fromRate, 1.0), fromRate, 22050);
+        var removed = AudioLoader.Resample(TestSignals.Sine(15000, fromRate, 1.0), fromRate, 22050);
+
+        Assert.InRange(Rms(kept) / sineRms, 0.98, 1.02);
+        Assert.InRange(Rms(removed) / sineRms, 0, 0.01); // 15 kHz would fold to ~7 kHz without filtering
+    }
+
+    [Theory]
+    [InlineData(".ogg")]
+    [InlineData(".m4a")]
+    [InlineData(".flac")]
+    public void Unsupported_formats_say_what_is_supported(string extension)
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"xlights-mcp-test-{Guid.NewGuid():N}{extension}");
+        File.WriteAllBytes(path, [0, 1, 2, 3]);
+        try
+        {
+            var error = Assert.Throws<NotSupportedException>(() => AudioLoader.Load(path));
+            Assert.Contains("MP3 and WAV", error.Message);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void Missing_file_is_reported()
+    {
+        Assert.Throws<FileNotFoundException>(() => AudioLoader.Load(@"C:\does\not\exist.mp3"));
+    }
+
+    [Fact]
+    public void Non_finite_samples_are_rejected()
+    {
+        Assert.Throws<InvalidDataException>(() => AudioLoader.Validate(new AudioBuffer([0f, float.NaN], 22050)));
+        Assert.Throws<InvalidDataException>(() => AudioLoader.Validate(new AudioBuffer([], 22050)));
+    }
+}

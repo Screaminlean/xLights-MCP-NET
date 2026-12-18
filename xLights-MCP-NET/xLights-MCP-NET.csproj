@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64;win-arm64;osx-arm64;linux-x64;linux-arm64;linux-musl-x64</RuntimeIdentifiers>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Keep the .pdb out of the publish folder (debug builds still produce it in bin\) -->
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+
+    <!-- Variables -->
+    <!--Keep version as 3 parts: major.minor.patch, no build or revision numbers-->
+    <!--Update this version whenever the server changes-->
+    <Var-Version>0.0.4</Var-Version>
+    <Var-Title>xLights-MCP-NET</Var-Title>
+
+    <!-- Basic Assembly Metadata -->
+    <Title>$(Var-Title)</Title>
+    <Product>$(Var-Title)</Product>
+    <AssemblyName>$(Var-Title)</AssemblyName>
+    <AssemblyTitle>$(Var-Title)</AssemblyTitle>
+    <!-- Plain text only (no quotes) -->
+    <Description>MCP server for generating xLights sequences from music analysis.</Description>
+    <Company>Screaminlean</Company>
+    <Authors>Screaminlean</Authors>
+    <Copyright>Copyright © 2026 Screaminlean</Copyright>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <NeutralLanguage>en-US</NeutralLanguage>
+    <!-- Versioning -->
+    <Version>$(Var-Version)</Version>
+    <AssemblyVersion>$(Var-Version)</AssemblyVersion>
+    <FileVersion>$(Var-Version)</FileVersion>
+    <InformationalVersion>$(Var-Version)</InformationalVersion>
+
+    <!-- Set up the MCP server to be a self-contained application that does not rely on a shared framework -->
+    <SelfContained>true</SelfContained>
+    <PublishSelfContained>true</PublishSelfContained>
+
+    <!-- Set up the MCP server to be a single file executable -->
+    <PublishSingleFile>true</PublishSingleFile>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+    <PackageReference Include="ModelContextProtocol" Version="2.1.0" />
+    <PackageReference Include="NLayer" Version="3.0.1" />
+    <PackageReference Include="NWaves" Version="0.9.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="XLightsMcp.Audio.Tests" />
+  </ItemGroup>
+
+</Project>

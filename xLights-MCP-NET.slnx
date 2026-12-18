@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/XLightsMcp.Audio.Tests/XLightsMcp.Audio.Tests.csproj" />
+  </Folder>
+  <Project Path="xLights-MCP-NET/xLights-MCP-NET.csproj" />
+</Solution>
