@@ -1,7 +1,12 @@
 using System.ComponentModel;
+using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+using System.Xml;
+using ModelContextProtocol;
 using ModelContextProtocol.Server;
 using XLightsMcp.Config;
+using XLightsMcp.Show;
 
 namespace XLightsMcp.Tools;
 
@@ -132,22 +137,160 @@ internal class ShowTools(ConfigStore store)
         });
     }
 
+    [McpServerTool(Name = "list_models", ReadOnly = true, Idempotent = true)]
+    [Description(
+        "List all light models in the active xLights show. " +
+        "Returns model names, types, controller assignments, and channel info.")]
+    public JsonObject ListModels()
+    {
+        if (ActiveShowFolder() is not { } show)
+        {
+            return NoActiveShow();
+        }
+
+        var models = ReadShowFile(() => ShowReader.LoadModels(show.Path));
+        return new JsonObject
+        {
+            ["show"] = show.Name,
+            ["model_count"] = models.Count,
+            ["models"] = JsonSerializer.SerializeToNode(models, ShowJsonContext.Default.ListLightModel),
+        };
+    }
+
+    [McpServerTool(Name = "list_controllers", ReadOnly = true, Idempotent = true)]
+    [Description(
+        "List all controllers configured in the active xLights show. " +
+        "Returns controller names, IPs, protocols, and channel counts.")]
+    public JsonObject ListControllers()
+    {
+        if (ActiveShowFolder() is not { } show)
+        {
+            return NoActiveShow();
+        }
+
+        var controllers = ReadShowFile(() => ShowReader.LoadControllers(show.Path));
+        return new JsonObject
+        {
+            ["show"] = show.Name,
+            ["controller_count"] = controllers.Count,
+            ["controllers"] = JsonSerializer.SerializeToNode(controllers, ShowJsonContext.Default.ListController),
+        };
+    }
+
+    [McpServerTool(Name = "list_sequences", ReadOnly = true, Idempotent = true)]
+    [Description("List all sequences (.xsq files) in the active show folder.")]
+    public JsonObject ListSequences()
+    {
+        if (ActiveShowFolder() is not { } show)
+        {
+            return NoActiveShow();
+        }
+
+        var sequences = new JsonArray();
+        foreach (var xsq in ShowReader.FindSequences(show.Path))
+        {
+            sequences.Add(new JsonObject { ["name"] = PythonPath.Stem(xsq), ["path"] = xsq });
+        }
+
+        return new JsonObject
+        {
+            ["show"] = show.Name,
+            ["sequence_count"] = sequences.Count,
+            ["sequences"] = sequences,
+        };
+    }
+
+    [McpServerTool(Name = "inspect_sequence", ReadOnly = true, Idempotent = true)]
+    [Description(
+        "Inspect an existing xLights sequence file. " +
+        "Shows the song info, duration, models used, and effect summary.")]
+    public JsonObject InspectSequence(
+        [Description("Name of the sequence (without .xsq extension)")] string sequence_name)
+    {
+        // Unlike the other show tools, upstream only checks that a show is set here, not that its folder exists.
+        var showPath = store.Current.ActiveShowPath;
+        if (showPath is null)
+        {
+            return Error("No active show configured");
+        }
+
+        var xsqPath = PythonPath.Join(showPath, sequence_name + ".xsq");
+        if (!File.Exists(xsqPath) && !Directory.Exists(xsqPath))
+        {
+            var match = ShowReader.FindSequences(showPath).FirstOrDefault(p => PythonPath.Stem(p) == sequence_name);
+            if (match is null)
+            {
+                return Error($"Sequence not found: {sequence_name}");
+            }
+
+            xsqPath = match;
+        }
+
+        SequenceSummary summary;
+        try
+        {
+            summary = SequenceReader.ReadSummary(xsqPath);
+        }
+        catch (XmlException ex)
+        {
+            return Error($"Failed to parse {xsqPath}: {ex.Message}");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw new McpException(ex.Message, ex);
+        }
+
+        return JsonSerializer.SerializeToNode(summary, ShowJsonContext.Default.SequenceSummary)!.AsObject();
+    }
+
+    [McpServerTool(Name = "list_effects", ReadOnly = true, Idempotent = true)]
+    [Description(
+        "List all available xLights effects with descriptions. " +
+        "Returns effect names, descriptions, and which model types they work best on.")]
+    public JsonObject ListEffects() => new()
+    {
+        ["effects"] = JsonSerializer.SerializeToNode(EffectLibrary.Effects, ShowJsonContext.Default.IReadOnlyListEffectDef),
+    };
+
+    /// <summary>The active show's name and folder, when one is set and its folder exists.</summary>
+    private (string Name, string Path)? ActiveShowFolder()
+    {
+        var config = store.Current;
+        var path = config.ActiveShowPath;
+        return path is not null && (Directory.Exists(path) || File.Exists(path)) ? (config.ActiveShow, path) : null;
+    }
+
+    private static JsonObject NoActiveShow() => new()
+    {
+        ["error"] = "No active show folder configured.",
+        ["action_required"] = "Ask the user for the path to their xLights show directory and call add_show_folder.",
+    };
+
+    /// <summary>
+    /// Runs a read of the show's files. As upstream lets them propagate, a file that can't be read or parsed
+    /// fails the tool call, but with the reason in the message.
+    /// </summary>
+    private static T ReadShowFile<T>(Func<T> read)
+    {
+        try
+        {
+            return read();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or XmlException)
+        {
+            throw new McpException(ex.Message, ex);
+        }
+    }
+
     private static JsonObject Error(string message) => new() { ["error"] = message };
 
     /// <summary>Python's <c>repr</c> of a list of strings, as upstream's messages show it: <c>['a', 'b']</c>.</summary>
     internal static string PythonList(IEnumerable<string> items) =>
-        "[" + string.Join(", ", items.Select(PythonRepr)) + "]";
-
-    private static string PythonRepr(string s)
-    {
-        // Python quotes with ' unless the string contains ' and no ".
-        char quote = s.Contains('\'') && !s.Contains('"') ? '"' : '\'';
-        var escaped = s.Replace("\\", "\\\\");
-        if (quote == '\'')
-        {
-            escaped = escaped.Replace("'", "\\'");
-        }
-
-        return quote + escaped + quote;
-    }
+        "[" + string.Join(", ", items.Select(PythonText.Repr)) + "]";
 }
+
+[JsonSerializable(typeof(List<LightModel>))]
+[JsonSerializable(typeof(List<Controller>))]
+[JsonSerializable(typeof(SequenceSummary))]
+[JsonSerializable(typeof(IReadOnlyList<EffectDef>))]
+internal sealed partial class ShowJsonContext : JsonSerializerContext;

@@ -95,4 +95,73 @@ internal static class PythonPath
 
         return Path.TrimEndingDirectorySeparator(full); // keeps a bare root such as C:\
     }
+
+    /// <summary>
+    /// pathlib's <c>Path(left) / right</c>: a <paramref name="right"/> with a drive or a root replaces the left side,
+    /// except that on Windows a rooted path without a drive keeps the left side's drive.
+    /// </summary>
+    public static string Join(string left, string right, bool windows)
+    {
+        var l = Normalize(left, windows);
+        var r = Normalize(right, windows);
+        char sep = windows ? '\\' : '/';
+        if (windows)
+        {
+            if (r.StartsWith(@"\\") || (r.Length >= 2 && r[1] == ':'))
+            {
+                return r;
+            }
+
+            if (r.StartsWith('\\'))
+            {
+                var drive = l.StartsWith(@"\\") ? l[..Math.Max(0, l.IndexOf('\\', l.IndexOf('\\', 2) + 1))]
+                    : l.Length >= 2 && l[1] == ':' ? l[..2] : "";
+                return drive + r;
+            }
+        }
+        else if (r.StartsWith('/'))
+        {
+            return r;
+        }
+
+        if (r == ".")
+        {
+            return l;
+        }
+
+        return l == "." ? r : l.EndsWith(sep) ? l + r : l + sep + r;
+    }
+
+    public static string Join(string left, string right) => Join(left, right, OperatingSystem.IsWindows());
+
+    /// <summary>pathlib's <c>.stem</c>: the final component without its last suffix (a leading dot isn't one).</summary>
+    public static string Stem(string path)
+    {
+        var name = Path.GetFileName(path);
+        int dot = name.LastIndexOf('.');
+        return dot > 0 && dot < name.Length - 1 ? name[..dot] : name;
+    }
+
+    /// <summary>
+    /// pathlib's sort order: compare the components one by one, by code point, lower-cased on Windows.
+    /// </summary>
+    public static int Compare(string a, string b, bool windows)
+    {
+        char sep = windows ? '\\' : '/';
+        var x = (windows ? a.ToLowerInvariant() : a).Split(sep);
+        var y = (windows ? b.ToLowerInvariant() : b).Split(sep);
+        for (int i = 0; i < Math.Min(x.Length, y.Length); i++)
+        {
+            int c = PythonText.CompareCodePoints(x[i], y[i]);
+            if (c != 0)
+            {
+                return c;
+            }
+        }
+
+        return x.Length - y.Length;
+    }
+
+    public static readonly IComparer<string> Comparer =
+        Comparer<string>.Create((a, b) => Compare(a, b, OperatingSystem.IsWindows()));
 }

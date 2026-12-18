@@ -74,6 +74,11 @@ Refer to the VS Code or Visual Studio documentation for more information on conf
 | `list_shows` | The configured show folders and which one is active, or folders found automatically for you to confirm |
 | `add_show_folder` | Adds a show folder (one containing `xlights_rgbeffects.xml`); the first one added becomes active |
 | `switch_show` | Makes another configured show the active one |
+| `list_models` | The active show's light models: type, controller, pixel count, sub-models and faces |
+| `list_controllers` | The active show's controllers: IP address, protocol and channel count |
+| `list_sequences` | Every `.xsq` sequence in the active show folder and its subfolders (not backups or render caches) |
+| `inspect_sequence` | A sequence's song details, duration, and the effects placed on each model |
+| `list_effects` | xLights effects with descriptions, the model types they suit, and when to use them in a song |
 | `analyze_song` | Beats, sections and the energy profile in one result |
 | `get_beat_map` | Tempo, beat, downbeat and onset times, beats per bar, and tempo over time |
 | `get_song_structure` | Sections (intro, verse, chorus, bridge, outro) with start and end times and relative energy |
