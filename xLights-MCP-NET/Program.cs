@@ -39,6 +39,7 @@ builder.Services
     .AddMcpServer()
     .WithStdioServerTransport()
     .WithTools<ShowTools>()
+    .WithTools<SequenceTools>()
     .WithTools<AudioTools>();
 
 await builder.Build().RunAsync();

@@ -72,15 +72,18 @@ internal class AudioTools(AnalysisCache cache, ConfigStore config)
 
     private CoreAnalysis Core(string path)
     {
-        int sr = SampleRate;
-        return cache.GetOrCompute(path, sr, () => SongAnalyzer.AnalyzeCore(AudioLoader.Load(path, sr)));
+        return Core(cache, path, SampleRate);
     }
+
+    /// <summary>Upstream <c>full_analysis</c> without stems: beats, spectrum and sections, from the cache when it can.</summary>
+    internal static CoreAnalysis Core(AnalysisCache cache, string path, int sr) =>
+        cache.GetOrCompute(path, sr, () => SongAnalyzer.AnalyzeCore(AudioLoader.Load(path, sr)));
 
     /// <summary>config.json's <c>audio.sample_rate</c> (22,050 Hz by default), as upstream uses.</summary>
     private int SampleRate => config.Current.Audio.SampleRate;
 
     /// <summary>Runs an analysis, turning failures into messages the client sees, as upstream's error dicts do.</summary>
-    private static T Run<T>(string what, Func<T> analysis)
+    internal static T Run<T>(string what, Func<T> analysis)
     {
         try
         {

@@ -56,3 +56,8 @@ public sealed record ModelGroup(
     [property: JsonPropertyName("members")] IReadOnlyList<string> Members,
     [property: JsonPropertyName("grid_size")] string GridSize,
     [property: JsonPropertyName("layout")] string Layout);
+
+/// <summary>A show folder's parsed configuration (upstream <c>ShowConfig</c>).</summary>
+public sealed record ShowConfig(
+    string ShowPath, string ShowName, IReadOnlyList<Controller> Controllers, IReadOnlyList<LightModel> Models,
+    IReadOnlyList<ModelGroup> ModelGroups, long TotalChannels);

@@ -83,8 +83,15 @@ Refer to the VS Code or Visual Studio documentation for more information on conf
 | `get_beat_map` | Tempo, beat, downbeat and onset times, beats per bar, and tempo over time |
 | `get_song_structure` | Sections (intro, verse, chorus, bridge, outro) with start and end times and relative energy |
 | `get_energy_profile` | Loudness curve, bass/mid/high energy and spectral features over time |
+| `create_sequence` | Writes a new `.xsq` sequence for a song into a show folder, with effects on every model; never overwrites an existing sequence |
+| `preview_plan` | The song's sections, tempo and duration, and the show's model and controller counts, without writing a file |
 
 Stem separation (vocals, drums, bass) isn't available, so `analyze_song` reports stems as unavailable.
+Lyrics aren't available either, so `create_sequence` sequences singing-face models like other props.
+
+`create_sequence` builds each sequence in three layers: a background effect for each section, movement that changes
+with the bars, and accents on the beats in loud sections. Models in the same xLights group get the same effects.
+A song always produces the same sequence for the same show.
 
 Results are cached in `~/.xlights-mcp-net/audio_cache`, so asking about the same song again is instant.
 The cache is keyed by the audio file's contents, so an edited file is analyzed again.

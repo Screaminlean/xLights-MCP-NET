@@ -57,6 +57,18 @@ internal static partial class ShowReader
     public static string Get(XElement element, string name, string fallback = "") =>
         element.Attribute(name)?.Value ?? fallback;
 
+    /// <summary>
+    /// Upstream <c>load_show_config</c>: controllers, models and groups together. <paramref name="showPath"/> is
+    /// the folder as configured (expanded and normalised), and the show's name is its last component.
+    /// </summary>
+    public static ShowConfig LoadShowConfig(string showPath)
+    {
+        var controllers = LoadControllers(showPath);
+        var models = LoadModels(showPath);
+        var groups = LoadModelGroups(showPath);
+        return new ShowConfig(showPath, Path.GetFileName(showPath), controllers, models, groups, controllers.Sum(c => c.MaxChannels));
+    }
+
     /// <summary>Upstream <c>load_show_controllers</c>: the controllers in xlights_networks.xml.</summary>
     public static List<Controller> LoadControllers(string showPath)
     {

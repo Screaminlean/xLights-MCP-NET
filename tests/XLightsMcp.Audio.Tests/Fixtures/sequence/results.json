@@ -1,0 +1,155 @@
+{
+ "groups-default": {
+  "success": true,
+  "song": "Jingle Test",
+  "duration": "30.0s",
+  "tempo": "128 BPM",
+  "sections": 9,
+  "models_with_effects": 12,
+  "total_effects": 462,
+  "layers_used": 3,
+  "unique_palettes": 10,
+  "model_groups": 3,
+  "has_lyrics": false,
+  "timing_tracks": [],
+  "singing_models": [],
+  "vocal_assignments": {},
+  "message": "Sequence created: Jingle Test.xsq. Open in xLights to preview and render."
+ },
+ "groups-spooky_halloween": {
+  "success": true,
+  "song": "Jingle Test",
+  "duration": "30.0s",
+  "tempo": "128 BPM",
+  "sections": 9,
+  "models_with_effects": 12,
+  "total_effects": 462,
+  "layers_used": 3,
+  "unique_palettes": 7,
+  "model_groups": 3,
+  "has_lyrics": false,
+  "timing_tracks": [],
+  "singing_models": [],
+  "vocal_assignments": {},
+  "message": "Sequence created: Jingle Test.xsq. Open in xLights to preview and render."
+ },
+ "prefix-default": {
+  "success": true,
+  "song": "Jingle Test",
+  "duration": "30.0s",
+  "tempo": "128 BPM",
+  "sections": 9,
+  "models_with_effects": 12,
+  "total_effects": 504,
+  "layers_used": 3,
+  "unique_palettes": 10,
+  "model_groups": 2,
+  "has_lyrics": false,
+  "timing_tracks": [],
+  "singing_models": [],
+  "vocal_assignments": {},
+  "message": "Sequence created: Jingle Test.xsq. Open in xLights to preview and render."
+ },
+ "guided": {
+  "mode": "guided",
+  "message": "Here's the song analysis. Tell me which effects you want for each section.",
+  "song_info": {
+   "tempo": "128 BPM",
+   "duration": "30.0s",
+   "beat_count": 64
+  },
+  "sections": [
+   {
+    "index": 0,
+    "label": "intro",
+    "start_time": "0.0s",
+    "end_time": "4.0s",
+    "energy": "0.30"
+   },
+   {
+    "index": 1,
+    "label": "verse",
+    "start_time": "4.0s",
+    "end_time": "10.0s",
+    "energy": "0.50"
+   },
+   {
+    "index": 2,
+    "label": "chorus",
+    "start_time": "10.0s",
+    "end_time": "16.0s",
+    "energy": "0.90"
+   },
+   {
+    "index": 3,
+    "label": "verse",
+    "start_time": "16.0s",
+    "end_time": "17.0s",
+    "energy": "0.60"
+   },
+   {
+    "index": 4,
+    "label": "bridge",
+    "start_time": "17.0s",
+    "end_time": "22.0s",
+    "energy": "0.70"
+   },
+   {
+    "index": 5,
+    "label": "transition",
+    "start_time": "22.0s",
+    "end_time": "23.0s",
+    "energy": "0.50"
+   },
+   {
+    "index": 6,
+    "label": "chorus",
+    "start_time": "23.0s",
+    "end_time": "27.0s",
+    "energy": "0.70"
+   },
+   {
+    "index": 7,
+    "label": "unknown",
+    "start_time": "27.0s",
+    "end_time": "28.5s",
+    "energy": "0.40"
+   },
+   {
+    "index": 8,
+    "label": "outro",
+    "start_time": "28.5s",
+    "end_time": "30.0s",
+    "energy": "0.20"
+   }
+  ],
+  "models_by_category": {
+   "arch": [
+    "Arch 1",
+    "Arch 2",
+    "Arch 3"
+   ],
+   "single_line": [
+    "Cane-1"
+   ],
+   "custom": [
+    "Cane-2",
+    "Snowman",
+    "Flake & <Star> \"1\"",
+    "Flake & <Star> \"2\""
+   ],
+   "tree": [
+    "Mega Tree"
+   ],
+   "window": [
+    "Window 1"
+   ],
+   "poly_line": [
+    "Roof"
+   ],
+   "other": [
+    "Über Spinner"
+   ]
+  }
+ }
+}

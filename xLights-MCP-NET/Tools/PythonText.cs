@@ -101,6 +101,45 @@ internal static partial class PythonText
         return sb.ToString();
     }
 
+    /// <summary>
+    /// Python's <c>f"{x:.{digits}f}"</c> for a finite x: the exact binary value rounded half to even, keeping the sign
+    /// of a negative value that rounds to zero (<c>-0.0</c>).
+    /// </summary>
+    public static string FormatFixed(double x, int digits)
+    {
+        long bits = BitConverter.DoubleToInt64Bits(x);
+        bool negative = bits < 0;
+        int exponent = (int)((bits >> 52) & 0x7ff);
+        long fraction = bits & 0xfffffffffffffL;
+        System.Numerics.BigInteger mantissa = exponent == 0 ? fraction : fraction | (1L << 52);
+        int shift = (exponent == 0 ? 1 : exponent) - 1075; // x = mantissa × 2^shift
+
+        var scaled = mantissa * System.Numerics.BigInteger.Pow(10, digits);
+        System.Numerics.BigInteger q;
+        if (shift >= 0)
+        {
+            q = scaled << shift;
+        }
+        else
+        {
+            var den = System.Numerics.BigInteger.One << -shift;
+            q = System.Numerics.BigInteger.DivRem(scaled, den, out var r);
+            int c = (r * 2).CompareTo(den);
+            if (c > 0 || (c == 0 && !q.IsEven))
+            {
+                q += 1;
+            }
+        }
+
+        var text = q.ToString(CultureInfo.InvariantCulture).PadLeft(digits + 1, '0');
+        if (digits > 0)
+        {
+            text = text[..^digits] + "." + text[^digits..];
+        }
+
+        return negative ? "-" + text : text;
+    }
+
     /// <summary>Python's <c>repr</c> of a string with printable characters: <c>'a'</c>, or <c>"it's"</c>.</summary>
     public static string Repr(string s)
     {
