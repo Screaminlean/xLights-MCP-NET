@@ -71,7 +71,10 @@ Refer to the VS Code or Visual Studio documentation for more information on conf
 
 | Tool | Returns |
 |---|---|
-| `analyze_song` | Everything below in one result: beats, sections and the energy profile |
+| `list_shows` | The configured show folders and which one is active, or folders found automatically for you to confirm |
+| `add_show_folder` | Adds a show folder (one containing `xlights_rgbeffects.xml`); the first one added becomes active |
+| `switch_show` | Makes another configured show the active one |
+| `analyze_song` | Beats, sections and the energy profile in one result |
 | `get_beat_map` | Tempo, beat, downbeat and onset times, beats per bar, and tempo over time |
 | `get_song_structure` | Sections (intro, verse, chorus, bridge, outro) with start and end times and relative energy |
 | `get_energy_profile` | Loudness curve, bass/mid/high energy and spectral features over time |
@@ -80,7 +83,17 @@ Stem separation (vocals, drums, bass) isn't available, so `analyze_song` reports
 
 Results are cached in `~/.xlights-mcp-net/audio_cache`, so asking about the same song again is instant.
 The cache is keyed by the audio file's contents, so an edited file is analyzed again.
-Set the `XLIGHTS_MCP_CACHE_DIR` environment variable to use a different folder. Delete the folder to clear the cache.
+Set the `XLIGHTS_MCP_NET_CACHE_DIR` environment variable to use a different folder. Delete the folder to clear the cache.
+
+## Configuration
+
+Settings and show folders are saved in `~/.xlights-mcp-net/config.json`, which is created on first use.
+Set the `XLIGHTS_MCP_NET_CONFIG_DIR` environment variable to keep it in a different folder.
+
+On first use, the server looks for show folders in `Documents\xLights` and `~/xLights`.
+If your shows are somewhere else, ask your AI client to add one, for example, `Add my xLights show folder D:\xLights\Christmas`.
+
+In the `audio` section, `cache_dir` and `sample_rate` are used. The other audio settings are not used yet.
 
 ## Testing the MCP Server
 

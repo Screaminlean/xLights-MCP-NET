@@ -40,19 +40,20 @@ public sealed class AnalysisCache
     public string Directory { get; }
 
     /// <summary>
-    /// <c>~/.xlights-mcp-net/audio_cache</c>, kept apart from the Python server's <c>~/.xlights-mcp</c>.
-    /// The <c>XLIGHTS_MCP_CACHE_DIR</c> environment variable overrides it.
+    /// The cache folder: the <c>XLIGHTS_MCP_NET_CACHE_DIR</c> environment variable if set, otherwise config.json's
+    /// <c>audio.cache_dir</c> (with <c>~</c> expanded), otherwise <c>~/.xlights-mcp-net/audio_cache</c>.
     /// </summary>
-    public static string DefaultDirectory()
+    public static string ResolveDirectory(string? configured)
     {
-        var overridden = Environment.GetEnvironmentVariable("XLIGHTS_MCP_CACHE_DIR");
+        var overridden = Environment.GetEnvironmentVariable("XLIGHTS_MCP_NET_CACHE_DIR");
         if (!string.IsNullOrWhiteSpace(overridden))
         {
             return overridden;
         }
 
-        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-        return Path.Combine(home, ".xlights-mcp-net", "audio_cache");
+        return string.IsNullOrWhiteSpace(configured)
+            ? Config.ConfigStore.DefaultCacheDirectory()
+            : Tools.PythonPath.Expand(configured);
     }
 
     public BeatMap GetOrCompute(string audioPath, int sampleRate, Func<BeatMap> compute)

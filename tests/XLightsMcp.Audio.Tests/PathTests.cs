@@ -16,7 +16,7 @@ public class PathTests
     [InlineData("", ".")]
     public void Windows_paths_normalise_like_pathlib(string input, string expected)
     {
-        Assert.Equal(expected, AudioTools.NormalizePath(input, windows: true));
+        Assert.Equal(expected, PythonPath.Normalize(input, windows: true));
     }
 
     [Theory]
@@ -26,16 +26,16 @@ public class PathTests
     [InlineData("a/b/", "a/b")]
     public void Posix_paths_normalise_like_pathlib(string input, string expected)
     {
-        Assert.Equal(expected, AudioTools.NormalizePath(input, windows: false));
+        Assert.Equal(expected, PythonPath.Normalize(input, windows: false));
     }
 
     [Fact]
     public void Tilde_expands_to_the_home_folder()
     {
         var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-        var expected = AudioTools.NormalizePath(Path.Combine(home, "Music", "song.mp3"), OperatingSystem.IsWindows());
+        var expected = PythonPath.Normalize(Path.Combine(home, "Music", "song.mp3"), OperatingSystem.IsWindows());
 
-        Assert.Equal(expected, AudioTools.ExpandPath("~/Music/song.mp3"));
-        Assert.Equal(AudioTools.NormalizePath(home, OperatingSystem.IsWindows()), AudioTools.ExpandPath("~"));
+        Assert.Equal(expected, PythonPath.Expand("~/Music/song.mp3"));
+        Assert.Equal(PythonPath.Normalize(home, OperatingSystem.IsWindows()), PythonPath.Expand("~"));
     }
 }
