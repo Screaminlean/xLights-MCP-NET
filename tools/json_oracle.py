@@ -1,6 +1,6 @@
 """Writes tests/XLightsMcp.Audio.Tests/Fixtures/python_json.json: documents and what Python's json.loads makes of
 them, as bytes (the way httpx's Response.json() calls it). Each case is the input in hex and either the parsed value
-or the error message. NaN and the infinities are written as their names, which is how PythonJson keeps them.
+or the error message. NaN and the infinities are written as their names.
 
     uv run --no-project python tools/json_oracle.py
 """

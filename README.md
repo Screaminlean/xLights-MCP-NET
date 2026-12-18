@@ -123,11 +123,36 @@ If your FPP has its UI password turned on (which also protects its API), add `us
 section; they are sent with each request. FPP's default username is `admin`. The password is stored as plain text in
 `config.json`, so keep that file private.
 
+FPP answers start and stop requests with plain text (`Playlist Starting`, `Stopped`) rather than JSON.
+`fpp_start_playlist` and `fpp_stop` report that as `{"success": true, "response": "..."}`. The Python server reports
+those replies as errors.
+
 In the `audio` section, `cache_dir` and `sample_rate` are used. The other audio settings are not used yet.
 
 ## Testing the MCP Server
 
 Once configured, ask your AI client for the energy profile of a song, for example, `Get the energy profile of C:\Music\song.mp3`. It should use the `get_energy_profile` tool on the `xLights-MCP-NET` MCP server.
+## Notes for the Python server's author
+
+This server reproduces the Python xLights MCP Server's results, so porting it meant checking that server's behaviour
+closely. These are the problems found on the way, in case they are useful upstream:
+
+- **Sequences change from run to run.** `sequencer/engine.py` seeds its random choices with `hash(mp3_path.stem)` and
+  similar, commented "deterministic per song". Python randomises string hashes in each process unless
+  `PYTHONHASHSEED` is set, so the same song gives a different sequence every time the server starts. A stable hash,
+  such as one from `hashlib` or `zlib.crc32` of the encoded string, would make it deterministic. (This server
+  reproduces the Python output with `PYTHONHASHSEED=0`.)
+- **Start and stop are reported as failures.** FPP 10 answers `/api/playlist/{name}/start/...` and
+  `/api/playlists/stop` with plain text (`Playlist Starting`, `Stopped`), not JSON. `resp.json()` in `fpp/client.py`
+  then raises, and the tools return `{"error": "Expecting value: line 1 column 1 (char 0)"}` although the playlist did
+  start or stop. Falling back to `resp.text` when the reply isn't JSON avoids this.
+- **A password-protected FPP can't be used.** With FPP's UI password turned on, its API also requires HTTP Basic
+  authentication, and every call returns 401. Optional username and password settings, passed as httpx's `auth=`,
+  would cover it. This server adds them (see [Configuration](#configuration)).
+- **Some playlist names reach the wrong URL.** The playlist name is put into the URL path unescaped, so a name
+  containing `?`, `#` or `/` is cut short or changes the path (`a/../b` becomes `b`). Quoting it with
+  `urllib.parse.quote(name, safe="")` keeps it in one path segment.
+
 ## License
 
 MIT (see [LICENSE](LICENSE)), except the audio resampler in [XLightsMcp.Soxr](XLightsMcp.Soxr), a port of libsoxr licensed under the GNU LGPL 2.1 or later. It is published as a separate `XLightsMcp.Soxr.dll` beside the executable, together with `COPYING.LGPL`, so it can be replaced. Keep these files together when you copy the server. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the other software it includes.

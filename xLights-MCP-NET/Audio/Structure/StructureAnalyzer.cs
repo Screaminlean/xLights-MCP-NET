@@ -79,18 +79,19 @@ public static class StructureAnalyzer
         for (int b = 0; b + 1 < boundaries.Length; b++)
         {
             double start = boundaries[b], end = boundaries[b + 1];
-            double sum = 0;
-            int n = 0;
+            var inSection = new List<float>();
             for (int i = 0; i < rms.Length; i++)
             {
                 if (frameTimes[i] >= start && frameTimes[i] < end)
                 {
-                    sum += rms[i];
-                    n++;
+                    inSection.Add((float)rms[i]);
                 }
             }
 
-            sections.Add(new SongSection { StartTime = start, EndTime = end, EnergyLevel = n > 0 ? sum / n : 0.0 });
+            sections.Add(new SongSection
+            {
+                StartTime = start, EndTime = end, EnergyLevel = inSection.Count > 0 ? Float32Mean(inSection) : 0.0,
+            });
 
             var descriptor = new double[acoustic.Count];
             int m = 0;
@@ -405,4 +406,56 @@ public static class StructureAnalyzer
     }
 
     private static int FloorDiv(int a, int b) => (int)Math.Floor((double)a / b);
+
+    /// <summary>
+    /// <c>np.mean</c> of a float32 array, as upstream takes it on librosa's float32 RMS: summed in float32 with
+    /// numpy's pairwise summation, then divided in float32.
+    /// </summary>
+    internal static double Float32Mean(List<float> values)
+    {
+        var span = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(values);
+        return (float)(PairwiseSum(span) / values.Count);
+    }
+
+    /// <summary>numpy's <c>pairwise_sum</c> for float32: eight running sums in blocks of up to 128, halves above.</summary>
+    private static float PairwiseSum(ReadOnlySpan<float> a)
+    {
+        int n = a.Length;
+        if (n < 8)
+        {
+            float res = 0f;
+            for (int i = 0; i < n; i++)
+            {
+                res += a[i];
+            }
+
+            return res;
+        }
+
+        if (n <= 128)
+        {
+            Span<float> r = stackalloc float[8];
+            a[..8].CopyTo(r);
+            int i = 8;
+            for (; i < n - (n % 8); i += 8)
+            {
+                for (int j = 0; j < 8; j++)
+                {
+                    r[j] += a[i + j];
+                }
+            }
+
+            float res = ((r[0] + r[1]) + (r[2] + r[3])) + ((r[4] + r[5]) + (r[6] + r[7]));
+            for (; i < n; i++)
+            {
+                res += a[i];
+            }
+
+            return res;
+        }
+
+        int n2 = n / 2;
+        n2 -= n2 % 8;
+        return PairwiseSum(a[..n2]) + PairwiseSum(a[n2..]);
+    }
 }

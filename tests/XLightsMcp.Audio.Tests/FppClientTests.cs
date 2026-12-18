@@ -97,8 +97,23 @@ public sealed class FppClientTests
     public async Task MalformedJsonGivesPythonsMessage()
     {
         var handler = new FakeHandler(_ => Reply(HttpStatusCode.OK, "<html>"));
-        var result = await new FppClient(Config(), handler).StopAsync();
+        var result = await new FppClient(Config(), handler).StatusAsync();
         Assert.Equal("Expecting value: line 1 column 1 (char 0)", result!["error"]!.GetValue<string>());
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("Playlist started")]
+    public async Task StartAndStopAcceptAReplyThatIsNotJson(string body)
+    {
+        var handler = new FakeHandler(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) });
+        var client = new FppClient(Config(), handler);
+        var expected = new JsonObject { ["success"] = true, ["response"] = body }.ToJsonString();
+        Assert.Equal(expected, (await client.StartPlaylistAsync("Xmas26", false))!.ToJsonString());
+        Assert.Equal(expected, (await client.StopAsync())!.ToJsonString());
+
+        // Status and playlists still need JSON, as upstream's do.
+        Assert.StartsWith("Expecting value", (string?)(await client.StatusAsync())!["error"]);
     }
 
     [Fact]

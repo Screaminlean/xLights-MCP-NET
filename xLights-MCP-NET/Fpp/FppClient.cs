@@ -57,21 +57,41 @@ internal sealed partial class FppClient(FppConfig config, HttpMessageHandler? ha
     }
 
     /// <summary>Upstream <c>start_playlist</c>.</summary>
+    /// <remarks>
+    /// Unlike upstream, a successful reply that isn't JSON counts as success (see <see cref="GetAsync"/>): FPP 10
+    /// answers this request without JSON, so upstream reports an error for a playlist that did start.
+    /// </remarks>
     public Task<JsonNode?> StartPlaylistAsync(string name, bool repeat) =>
-        GetAsync($"/playlist/{name}/start/{(repeat ? "1" : "0")}");
+        GetAsync($"/playlist/{name}/start/{(repeat ? "1" : "0")}", acceptText: true);
 
     /// <summary>Upstream <c>stop_playback</c>.</summary>
-    public Task<JsonNode?> StopAsync() => GetAsync("/playlists/stop");
+    /// <remarks>Like <see cref="StartPlaylistAsync"/>, a successful reply that isn't JSON counts as success.</remarks>
+    public Task<JsonNode?> StopAsync() => GetAsync("/playlists/stop", acceptText: true);
 
     /// <summary>
     /// Upstream <c>_get</c>: the response's JSON, or <c>{"error": ...}</c> when FPP can't be reached or answers with
     /// an error status or something that isn't JSON.
     /// </summary>
-    private async Task<JsonNode?> GetAsync(string path)
+    /// <param name="acceptText">
+    /// Report a 2xx reply that isn't JSON as <c>{"success": true, "response": text}</c> rather than as an error.
+    /// </param>
+    private async Task<JsonNode?> GetAsync(string path, bool acceptText = false)
     {
         try
         {
             var body = await SendAsync(HttpMethod.Get, $"/api{path}", null, config.Timeout);
+            if (acceptText)
+            {
+                try
+                {
+                    return PythonJson.Loads(body);
+                }
+                catch (PythonJson.DecodeException)
+                {
+                    return new JsonObject { ["success"] = true, ["response"] = Encoding.UTF8.GetString(body) };
+                }
+            }
+
             return ParseJson(body);
         }
         catch (FppException ex) when (ex.Kind == FailureKind.Connect)
@@ -438,7 +458,8 @@ internal sealed partial class FppClient(FppConfig config, HttpMessageHandler? ha
     {
         null or JsonValueKind.Null => "NoneType",
         JsonValueKind.True or JsonValueKind.False => "bool",
-        _ => node!.ToJsonString().IndexOfAny(['.', 'e', 'E']) >= 0 ? "float" : "int",
+        _ when node!.GetValue<object>() is double => "float", // NaN or an overflowed float
+        _ => node.ToJsonString().IndexOfAny(['.', 'e', 'E']) >= 0 ? "float" : "int",
     };
 
     private static JsonObject Error(string message) => new() { ["error"] = message };

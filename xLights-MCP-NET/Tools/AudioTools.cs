@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Text.Json.Nodes;
 using ModelContextProtocol;
 using ModelContextProtocol.Server;
 using XLightsMcp.Audio;
@@ -21,11 +22,10 @@ internal class AudioTools(AnalysisCache cache, ConfigStore config)
         "Analyze a music file for light show sequencing. " +
         "Performs full audio analysis: beat detection, song structure, frequency spectrum and energy profile. " +
         "Source separation (stems) is not available in this server. Supports MP3 and WAV files.")]
-    public SongAnalysis AnalyzeSong(
+    public object AnalyzeSong(
         [Description("Path to the .mp3 or .wav file to analyze")] string mp3_path)
-        => Run("Audio analysis", () =>
+        => Analyze("Audio analysis", mp3_path, path =>
         {
-            var path = PythonPath.Expand(mp3_path);
             return SongAnalyzer.ToSongAnalysis(path, Core(path));
         });
 
@@ -33,11 +33,10 @@ internal class AudioTools(AnalysisCache cache, ConfigStore config)
     [Description(
         "Get the verse/chorus/bridge structure of a song: labelled sections with start and end times in seconds " +
         "and relative energy. Supports MP3 and WAV files.")]
-    public SongStructure GetSongStructure(
+    public object GetSongStructure(
         [Description("Path to the .mp3 or .wav file")] string mp3_path)
-        => Run("Structure analysis", () =>
+        => Analyze("Structure analysis", mp3_path, path =>
         {
-            var path = PythonPath.Expand(mp3_path);
             // Sections need beats and the spectrogram anyway, so a miss runs (and caches) the whole core analysis.
             var sections = cache.GetOrCompute(path, SampleRate, () => Core(path).Sections);
             return new SongStructure(sections);
@@ -47,11 +46,10 @@ internal class AudioTools(AnalysisCache cache, ConfigStore config)
     [Description(
         "Get energy and frequency band analysis for a song. " +
         "Returns loudness curve and bass/mid/high energy over time. Supports MP3 and WAV files.")]
-    public SpectrumAnalysis GetEnergyProfile(
+    public object GetEnergyProfile(
         [Description("Path to the .mp3 or .wav file")] string mp3_path)
-        => Run("Energy analysis", () =>
+        => Analyze("Energy analysis", mp3_path, path =>
         {
-            var path = PythonPath.Expand(mp3_path);
             int sr = SampleRate;
             return cache.GetOrCompute(path, sr, () => SpectrumAnalyzer.Analyze(path, sr));
         });
@@ -61,11 +59,10 @@ internal class AudioTools(AnalysisCache cache, ConfigStore config)
         "Get beat and downbeat timestamps for a song. " +
         "Returns tempo, beat, downbeat and onset times in seconds, beats per bar, and tempo over time. " +
         "Supports MP3 and WAV files.")]
-    public BeatMap GetBeatMap(
+    public object GetBeatMap(
         [Description("Path to the .mp3 or .wav file")] string mp3_path)
-        => Run("Beat analysis", () =>
+        => Analyze("Beat analysis", mp3_path, path =>
         {
-            var path = PythonPath.Expand(mp3_path);
             int sr = SampleRate;
             return cache.GetOrCompute(path, sr, () => BeatAnalyzer.Analyze(path, sr));
         });
@@ -82,7 +79,29 @@ internal class AudioTools(AnalysisCache cache, ConfigStore config)
     /// <summary>config.json's <c>audio.sample_rate</c> (22,050 Hz by default), as upstream uses.</summary>
     private int SampleRate => config.Current.Audio.SampleRate;
 
-    /// <summary>Runs an analysis, turning failures into messages the client sees, as upstream's error dicts do.</summary>
+    /// <summary>
+    /// Upstream's audio tools: <c>{"error": "File not found: ..."}</c> when nothing is at the path, the analysis's
+    /// result, or <c>{"error": "{what} failed: ..."}</c> when it fails.
+    /// </summary>
+    private static object Analyze(string what, string mp3Path, Func<string, object> analysis)
+    {
+        var path = PythonPath.Expand(mp3Path);
+        if (!File.Exists(path) && !Directory.Exists(path))
+        {
+            return new JsonObject { ["error"] = $"File not found: {path}" };
+        }
+
+        try
+        {
+            return analysis(path);
+        }
+        catch (Exception ex)
+        {
+            return new JsonObject { ["error"] = $"{what} failed: {ex.Message}" };
+        }
+    }
+
+    /// <summary>Runs an analysis, turning failures into messages the client sees.</summary>
     internal static T Run<T>(string what, Func<T> analysis)
     {
         try

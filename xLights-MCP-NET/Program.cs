@@ -38,10 +38,10 @@ builder.Services.AddSingleton(sp =>
 builder.Services
     .AddMcpServer()
     .WithStdioServerTransport()
-    .WithRequestFilters(filters => filters.AddCallToolFilter(ToolErrors.Filter))
-    .WithTools<ShowTools>()
-    .WithTools<SequenceTools>()
-    .WithTools<FppTools>()
-    .WithTools<AudioTools>();
+    .WithRequestFilters(filters => filters.AddCallToolFilter(ToolResults.Filter))
+    .WithTools<ShowTools>(PythonOutput.SerializerOptions)
+    .WithTools<SequenceTools>(PythonOutput.SerializerOptions)
+    .WithTools<FppTools>(PythonOutput.SerializerOptions)
+    .WithTools<AudioTools>(PythonOutput.SerializerOptions);
 
 await builder.Build().RunAsync();

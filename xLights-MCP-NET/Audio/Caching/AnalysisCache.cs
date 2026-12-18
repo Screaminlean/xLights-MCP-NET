@@ -22,7 +22,7 @@ namespace XLightsMcp.Audio.Caching;
 public sealed class AnalysisCache
 {
     /// <summary>Bump when analysis output changes without a server version change.</summary>
-    public const int CacheVersion = 1;
+    public const int CacheVersion = 2;
 
     private static readonly string ServerVersion =
         typeof(AnalysisCache).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion

@@ -151,9 +151,13 @@ internal static class PythonJson
             {
                 if (Matches(idx, constant))
                 {
-                    // Python reads these as float('nan') and float('inf'), which strict JSON can't hold; they are
-                    // kept as their names.
-                    value = JsonValue.Create(constant);
+                    // float('nan') and float('inf'), as Python reads them.
+                    value = JsonValue.Create(constant switch
+                    {
+                        "NaN" => double.NaN,
+                        "Infinity" => double.PositiveInfinity,
+                        _ => double.NegativeInfinity,
+                    });
                     end = idx + constant.Length;
                     return true;
                 }
@@ -229,7 +233,7 @@ internal static class PythonJson
             if (text.AsSpan().IndexOfAny('.', 'e', 'E') >= 0
                 && double.IsInfinity(double.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture)))
             {
-                value = JsonValue.Create(text[0] == '-' ? "-Infinity" : "Infinity"); // Python's float overflows to inf
+                value = JsonValue.Create(text[0] == '-' ? double.NegativeInfinity : double.PositiveInfinity); // overflows to inf
             }
 
             end = i;

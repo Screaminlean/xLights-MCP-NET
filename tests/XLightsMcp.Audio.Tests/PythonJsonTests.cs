@@ -40,8 +40,10 @@ public sealed class PythonJsonTests
         else
         {
             var value = PythonJson.Loads(input);
-            Assert.True(SameValue(testCase["value"], value),
-                $"expected {testCase["value"]?.ToJsonString()}, got {value?.ToJsonString()}");
+            if (!SameValue(testCase["value"], value))
+            {
+                Assert.Fail($"expected {PythonOutput.ToJson(testCase["value"])}, got {PythonOutput.ToJson(value)}");
+            }
         }
     }
 
@@ -65,6 +67,9 @@ public sealed class PythonJsonTests
                     && e.Zip(a).All(p => p.First.Key == p.Second.Key && SameValue(p.First.Value, p.Second.Value));
             case (JsonArray e, JsonArray a):
                 return e.Count == a.Count && e.Zip(a).All(p => SameValue(p.First, p.Second));
+            case (JsonValue e, JsonValue a) when a.GetValue<object>() is double d:
+                // NaN and the infinities: the fixture names them, PythonJson holds the double
+                return e.GetValueKind() == JsonValueKind.String && e.GetValue<string>() == PythonOutput.FormatFloat(d);
             case (JsonValue e, JsonValue a) when e.GetValueKind() == JsonValueKind.Number && a.GetValueKind() == JsonValueKind.Number:
                 var (et, at) = (e.ToJsonString(), a.ToJsonString());
                 bool eInt = !et.AsSpan().ContainsAny(".eE"), aInt = !at.AsSpan().ContainsAny(".eE");
