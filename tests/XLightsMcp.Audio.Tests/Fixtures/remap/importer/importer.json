@@ -1,0 +1,912 @@
+[
+  {
+    "name": "basic.xsq",
+    "input": "basic.xsq",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "basic.xsq",
+        "song_title": "Jingle Bells & Co",
+        "artist": "Bobby",
+        "media_file": "Audio/jingle.mp3",
+        "duration_ms": 62500,
+        "model_names": [
+          "Arch 1",
+          "Mega Tree",
+          " "
+        ],
+        "model_effect_counts": {
+          "Arch 1": 5,
+          "Mega Tree": 0,
+          " ": 0
+        },
+        "timing_track_names": [
+          "Beats",
+          "Lyrics"
+        ],
+        "total_effects": 6,
+        "palette_count": 3,
+        "effect_db_count": 2
+      },
+      "metadata": null,
+      "assets": []
+    },
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "duration-nan.xsq",
+    "input": "duration-nan.xsq",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "duration-nan.xsq",
+        "song_title": "Jingle Bells & Co",
+        "artist": "Bobby",
+        "media_file": "Audio/jingle.mp3",
+        "duration_ms": 0,
+        "model_names": [
+          "Arch 1",
+          "Mega Tree",
+          " "
+        ],
+        "model_effect_counts": {
+          "Arch 1": 5,
+          "Mega Tree": 0,
+          " ": 0
+        },
+        "timing_track_names": [
+          "Beats",
+          "Lyrics"
+        ],
+        "total_effects": 6,
+        "palette_count": 3,
+        "effect_db_count": 2
+      },
+      "metadata": null,
+      "assets": []
+    },
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "duration-text.xsq",
+    "input": "duration-text.xsq",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "duration-text.xsq",
+        "song_title": "Jingle Bells & Co",
+        "artist": "Bobby",
+        "media_file": "Audio/jingle.mp3",
+        "duration_ms": 0,
+        "model_names": [
+          "Arch 1",
+          "Mega Tree",
+          " "
+        ],
+        "model_effect_counts": {
+          "Arch 1": 5,
+          "Mega Tree": 0,
+          " ": 0
+        },
+        "timing_track_names": [
+          "Beats",
+          "Lyrics"
+        ],
+        "total_effects": 6,
+        "palette_count": 3,
+        "effect_db_count": 2
+      },
+      "metadata": null,
+      "assets": []
+    },
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "duration-inf.xsq",
+    "input": "duration-inf.xsq",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "error": "cannot convert float infinity to integer",
+    "error_type": "OverflowError",
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "duration-negative.xsq",
+    "input": "duration-negative.xsq",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "duration-negative.xsq",
+        "song_title": "Jingle Bells & Co",
+        "artist": "Bobby",
+        "media_file": "Audio/jingle.mp3",
+        "duration_ms": -1,
+        "model_names": [
+          "Arch 1",
+          "Mega Tree",
+          " "
+        ],
+        "model_effect_counts": {
+          "Arch 1": 5,
+          "Mega Tree": 0,
+          " ": 0
+        },
+        "timing_track_names": [
+          "Beats",
+          "Lyrics"
+        ],
+        "total_effects": 6,
+        "palette_count": 3,
+        "effect_db_count": 2
+      },
+      "metadata": null,
+      "assets": []
+    },
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "duration-underscore.xsq",
+    "input": "duration-underscore.xsq",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "duration-underscore.xsq",
+        "song_title": "Jingle Bells & Co",
+        "artist": "Bobby",
+        "media_file": "Audio/jingle.mp3",
+        "duration_ms": 1000500,
+        "model_names": [
+          "Arch 1",
+          "Mega Tree",
+          " "
+        ],
+        "model_effect_counts": {
+          "Arch 1": 5,
+          "Mega Tree": 0,
+          " ": 0
+        },
+        "timing_track_names": [
+          "Beats",
+          "Lyrics"
+        ],
+        "total_effects": 6,
+        "palette_count": 3,
+        "effect_db_count": 2
+      },
+      "metadata": null,
+      "assets": []
+    },
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "no-head.xsq",
+    "input": "no-head.xsq",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "no-head.xsq",
+        "song_title": "",
+        "artist": "",
+        "media_file": "",
+        "duration_ms": 0,
+        "model_names": [
+          "A"
+        ],
+        "model_effect_counts": {
+          "A": 0
+        },
+        "timing_track_names": [],
+        "total_effects": 0,
+        "palette_count": 0,
+        "effect_db_count": 0
+      },
+      "metadata": null,
+      "assets": []
+    },
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "media-attribute.xsq",
+    "input": "media-attribute.xsq",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "media-attribute.xsq",
+        "song_title": "",
+        "artist": "",
+        "media_file": "attr.mp3",
+        "duration_ms": 0,
+        "model_names": [],
+        "model_effect_counts": {},
+        "timing_track_names": [],
+        "total_effects": 0,
+        "palette_count": 0,
+        "effect_db_count": 0
+      },
+      "metadata": null,
+      "assets": []
+    },
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "UPPER.XSQ",
+    "input": "UPPER.XSQ",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "UPPER.XSQ",
+        "song_title": "Jingle Bells & Co",
+        "artist": "Bobby",
+        "media_file": "Audio/jingle.mp3",
+        "duration_ms": 62500,
+        "model_names": [
+          "Arch 1",
+          "Mega Tree",
+          " "
+        ],
+        "model_effect_counts": {
+          "Arch 1": 5,
+          "Mega Tree": 0,
+          " ": 0
+        },
+        "timing_track_names": [
+          "Beats",
+          "Lyrics"
+        ],
+        "total_effects": 6,
+        "palette_count": 3,
+        "effect_db_count": 2
+      },
+      "metadata": null,
+      "assets": []
+    },
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "package.zip",
+    "input": "package.zip",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "jingle.xsq",
+        "song_title": "Jingle Bells & Co",
+        "artist": "Bobby",
+        "media_file": "Audio/jingle.mp3",
+        "duration_ms": 62500,
+        "model_names": [
+          "Arch 1",
+          "Mega Tree",
+          " "
+        ],
+        "model_effect_counts": {
+          "Arch 1": 5,
+          "Mega Tree": 0,
+          " ": 0
+        },
+        "timing_track_names": [
+          "Beats",
+          "Lyrics"
+        ],
+        "total_effects": 6,
+        "palette_count": 3,
+        "effect_db_count": 2
+      },
+      "metadata": [
+        {
+          "name": "Arch 1",
+          "display_as": "Arches",
+          "pixel_count": 50,
+          "face_definitions": [],
+          "is_group": false,
+          "group_members": []
+        },
+        {
+          "name": "Singer",
+          "display_as": "Custom",
+          "pixel_count": 40,
+          "face_definitions": [
+            "Default",
+            "Alt"
+          ],
+          "is_group": false,
+          "group_members": []
+        },
+        {
+          "name": "Nested Group",
+          "display_as": "",
+          "pixel_count": 0,
+          "face_definitions": [],
+          "is_group": true,
+          "group_members": [
+            "Arch 1"
+          ]
+        },
+        {
+          "name": "Window",
+          "display_as": "Window Frame",
+          "pixel_count": 60,
+          "face_definitions": [],
+          "is_group": false,
+          "group_members": []
+        },
+        {
+          "name": "Arches",
+          "display_as": "",
+          "pixel_count": 0,
+          "face_definitions": [],
+          "is_group": true,
+          "group_members": [
+            "Arch 1",
+            "Arch 2"
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "archive_path": "Package/jingle.xsq",
+          "destination_path": "<SHOW>\\Package\\jingle.xsq",
+          "status": "extracted",
+          "file_type": ".xsq",
+          "size_bytes": 2010
+        },
+        {
+          "archive_path": "Package/xlights_rgbeffects.xml",
+          "destination_path": "<SHOW>\\Package\\xlights_rgbeffects.xml",
+          "status": "extracted",
+          "file_type": ".xml",
+          "size_bytes": 709
+        },
+        {
+          "archive_path": "Package/deeper/xlights_rgbeffects.xml",
+          "destination_path": "<SHOW>\\Package\\deeper\\xlights_rgbeffects.xml",
+          "status": "extracted",
+          "file_type": ".xml",
+          "size_bytes": 50
+        },
+        {
+          "archive_path": "Audio/jingle.mp3",
+          "destination_path": "<SHOW>\\Audio\\jingle.mp3",
+          "status": "extracted",
+          "file_type": ".mp3",
+          "size_bytes": 14
+        },
+        {
+          "archive_path": "Audio/existing.mp3",
+          "destination_path": "<SHOW>\\Audio\\existing.mp3",
+          "status": "already_exists",
+          "file_type": ".mp3",
+          "size_bytes": 6
+        },
+        {
+          "archive_path": "xlights_rgbeffects.xml",
+          "destination_path": "<SHOW>\\xlights_rgbeffects.xml",
+          "status": "already_exists",
+          "file_type": ".xml",
+          "size_bytes": 709
+        },
+        {
+          "archive_path": "Package/readme.txt",
+          "destination_path": "",
+          "status": "skipped",
+          "file_type": ".txt",
+          "size_bytes": 11
+        },
+        {
+          "archive_path": "Package/Image.PNG",
+          "destination_path": "<SHOW>\\Package\\Image.PNG",
+          "status": "extracted",
+          "file_type": ".png",
+          "size_bytes": 3
+        },
+        {
+          "archive_path": "Package/noext",
+          "destination_path": "",
+          "status": "skipped",
+          "file_type": "",
+          "size_bytes": 1
+        },
+        {
+          "archive_path": "Package/archive.tar.gz",
+          "destination_path": "",
+          "status": "skipped",
+          "file_type": ".gz",
+          "size_bytes": 1
+        },
+        {
+          "archive_path": "__MACOSX/Package/._jingle.xsq",
+          "destination_path": "",
+          "status": "skipped",
+          "file_type": "",
+          "size_bytes": 4
+        },
+        {
+          "archive_path": "Package/._hidden.png",
+          "destination_path": "",
+          "status": "skipped",
+          "file_type": "",
+          "size_bytes": 4
+        },
+        {
+          "archive_path": "Package/.DS_Store",
+          "destination_path": "",
+          "status": "skipped",
+          "file_type": "",
+          "size_bytes": 4
+        },
+        {
+          "archive_path": "../Outside/escape.png",
+          "destination_path": "<ROOT>\\Outside\\escape.png",
+          "status": "skipped",
+          "file_type": ".png",
+          "size_bytes": 1
+        },
+        {
+          "archive_path": "/rooted.png",
+          "destination_path": "<DRIVE>\\rooted.png",
+          "status": "skipped",
+          "file_type": ".png",
+          "size_bytes": 1
+        },
+        {
+          "archive_path": "<DRIVE>/drive.png",
+          "destination_path": "<DRIVE>\\drive.png",
+          "status": "skipped",
+          "file_type": ".png",
+          "size_bytes": 1
+        },
+        {
+          "archive_path": "Package/dot.",
+          "destination_path": "",
+          "status": "skipped",
+          "file_type": "",
+          "size_bytes": 1
+        },
+        {
+          "archive_path": "Package/.xsq",
+          "destination_path": "",
+          "status": "skipped",
+          "file_type": "",
+          "size_bytes": 1
+        }
+      ]
+    },
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/Audio/jingle.mp3": 14,
+      "Show/Package/deeper/xlights_rgbeffects.xml": 50,
+      "Show/Package/Image.PNG": 3,
+      "Show/Package/jingle.xsq": 2010,
+      "Show/Package/xlights_rgbeffects.xml": 709,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "metadata-only-deep.zip",
+    "input": "metadata-only-deep.zip",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "seq.xsq",
+        "song_title": "Jingle Bells & Co",
+        "artist": "Bobby",
+        "media_file": "Audio/jingle.mp3",
+        "duration_ms": 62500,
+        "model_names": [
+          "Arch 1",
+          "Mega Tree",
+          " "
+        ],
+        "model_effect_counts": {
+          "Arch 1": 5,
+          "Mega Tree": 0,
+          " ": 0
+        },
+        "timing_track_names": [
+          "Beats",
+          "Lyrics"
+        ],
+        "total_effects": 6,
+        "palette_count": 3,
+        "effect_db_count": 2
+      },
+      "metadata": [
+        {
+          "name": "Z",
+          "display_as": "",
+          "pixel_count": 0,
+          "face_definitions": [],
+          "is_group": false,
+          "group_members": []
+        }
+      ],
+      "assets": [
+        {
+          "archive_path": "a/b/xlights_rgbeffects.xml",
+          "destination_path": "<SHOW>\\a\\b\\xlights_rgbeffects.xml",
+          "status": "extracted",
+          "file_type": ".xml",
+          "size_bytes": 47
+        },
+        {
+          "archive_path": "z/xlights_rgbeffects.xml",
+          "destination_path": "<SHOW>\\z\\xlights_rgbeffects.xml",
+          "status": "extracted",
+          "file_type": ".xml",
+          "size_bytes": 47
+        },
+        {
+          "archive_path": "seq.xsq",
+          "destination_path": "<SHOW>\\seq.xsq",
+          "status": "extracted",
+          "file_type": ".xsq",
+          "size_bytes": 2010
+        }
+      ]
+    },
+    "files_after": {
+      "Show/a/b/xlights_rgbeffects.xml": 47,
+      "Show/Audio/existing.mp3": 4,
+      "Show/seq.xsq": 2010,
+      "Show/xlights_rgbeffects.xml": 83,
+      "Show/z/xlights_rgbeffects.xml": 47
+    }
+  },
+  {
+    "name": "no-sequence.zip",
+    "input": "no-sequence.zip",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "error": "No .xsq sequence file found in the zip archive.",
+    "error_type": "ValueError",
+    "files_after": {
+      "Show/Audio/a.mp3": 1,
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "two-sequences.zip",
+    "input": "two-sequences.zip",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "error": "Multiple .xsq files found in zip: ['A.xsq', 'B.xsq']. Please extract the desired .xsq and provide it directly.",
+    "error_type": "ValueError",
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/one/A.xsq": 2010,
+      "Show/two/B.xsq": 2010,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "existing-sequence.zip",
+    "input": "existing-sequence.zip",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine",
+      "Old.xsq": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" ModelBlending=\"true\">\n  <head>\n    <version>2026.21</version>\n    <author>Someone</author>\n    <song>  Jingle <![CDATA[Bells & Co]]> <!-- note --> Rock </song>\n    <artist> Already here </artist>\n    <mediaFile>Audio/jingle.mp3</mediaFile>\n    <sequenceDuration>62.5</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000</ColorPalette>\n    <!-- a comment counts too -->\n    <ColorPalette>C_BUTTON_Palette1=#00FF00</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_SLIDER_Speed=10</Effect>\n    <?xlights something?>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Beats\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Arch 1\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Beats\">\n      <EffectLayer><Effect label=\"1\" startTime=\"0\" endTime=\"500\"/></EffectLayer>\n    </Element>\n    <Element type=\"timing\" name=\"Beats\"/>\n    <Element type=\"timing\" name=\"Lyrics\"/>\n    <Element type=\"model\" name=\"Arch 1\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"1000\" palette=\"0\"/>\n        <Effect ref=\"0\" name=\"On\" startTime=\"1000\" endTime=\"2000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer><Effect ref=\"0\" name=\"Bars\" startTime=\"0\" endTime=\"500\" palette=\"0\"/></EffectLayer>\n      <SubModelEffectLayer name=\"Inner\"><Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"9\" palette=\"0\"/></SubModelEffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Mega Tree\"/>\n    <Element type=\"model\" name=\"Arch 1\"><EffectLayer><Effect ref=\"0\" name=\"On\" startTime=\"5\" endTime=\"6\"/></EffectLayer></Element>\n    <Element type=\"model\" name=\"\"><EffectLayer><Effect ref=\"0\" name=\"On\" startTime=\"5\" endTime=\"6\"/></EffectLayer></Element>\n    <Element type=\"model\" name=\" \"/>\n    <Element type=\"other\" name=\"Ignored\"/>\n  </ElementEffects>\n</xsequence>\n"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "Old.xsq",
+        "song_title": "Jingle Bells & Co",
+        "artist": "Already here",
+        "media_file": "Audio/jingle.mp3",
+        "duration_ms": 62500,
+        "model_names": [
+          "Arch 1",
+          "Mega Tree",
+          " "
+        ],
+        "model_effect_counts": {
+          "Arch 1": 5,
+          "Mega Tree": 0,
+          " ": 0
+        },
+        "timing_track_names": [
+          "Beats",
+          "Lyrics"
+        ],
+        "total_effects": 6,
+        "palette_count": 3,
+        "effect_db_count": 2
+      },
+      "metadata": null,
+      "assets": [
+        {
+          "archive_path": "Old.xsq",
+          "destination_path": "<SHOW>\\Old.xsq",
+          "status": "already_exists",
+          "file_type": ".xsq",
+          "size_bytes": 2010
+        }
+      ]
+    },
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/Old.xsq": 2017,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "names.zip",
+    "input": "names.zip",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "seq.xsq",
+        "song_title": "Jingle Bells & Co",
+        "artist": "Bobby",
+        "media_file": "Audio/jingle.mp3",
+        "duration_ms": 62500,
+        "model_names": [
+          "Arch 1",
+          "Mega Tree",
+          " "
+        ],
+        "model_effect_counts": {
+          "Arch 1": 5,
+          "Mega Tree": 0,
+          " ": 0
+        },
+        "timing_track_names": [
+          "Beats",
+          "Lyrics"
+        ],
+        "total_effects": 6,
+        "palette_count": 3,
+        "effect_db_count": 2
+      },
+      "metadata": null,
+      "assets": [
+        {
+          "archive_path": "seq.xsq",
+          "destination_path": "<SHOW>\\seq.xsq",
+          "status": "extracted",
+          "file_type": ".xsq",
+          "size_bytes": 2010
+        },
+        {
+          "archive_path": "Café.png",
+          "destination_path": "<SHOW>\\Café.png",
+          "status": "extracted",
+          "file_type": ".png",
+          "size_bytes": 5
+        },
+        {
+          "archive_path": "Ünicode.mp3",
+          "destination_path": "<SHOW>\\Ünicode.mp3",
+          "status": "extracted",
+          "file_type": ".mp3",
+          "size_bytes": 9
+        },
+        {
+          "archive_path": "Unicøde path.mp4",
+          "destination_path": "<SHOW>\\Unicøde path.mp4",
+          "status": "extracted",
+          "file_type": ".mp4",
+          "size_bytes": 18
+        },
+        {
+          "archive_path": "Audio/back.mp3",
+          "destination_path": "<SHOW>\\Audio\\back.mp3",
+          "status": "extracted",
+          "file_type": ".mp3",
+          "size_bytes": 9
+        },
+        {
+          "archive_path": "Wrong.mp4",
+          "destination_path": "<SHOW>\\Wrong.mp4",
+          "status": "extracted",
+          "file_type": ".mp4",
+          "size_bytes": 1
+        }
+      ]
+    },
+    "files_after": {
+      "Show/Audio/back.mp3": 9,
+      "Show/Audio/existing.mp3": 4,
+      "Show/Café.png": 5,
+      "Show/seq.xsq": 2010,
+      "Show/Unicøde path.mp4": 18,
+      "Show/Wrong.mp4": 1,
+      "Show/xlights_rgbeffects.xml": 83,
+      "Show/Ünicode.mp3": 9
+    }
+  },
+  {
+    "name": "bad-crc.zip",
+    "input": "bad-crc.zip",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "error": "Bad CRC-32 for file 'bad.png'",
+    "error_type": "BadZipFile",
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/bad.png": 0,
+      "Show/seq.xsq": 2010,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "oversized.zip",
+    "input": "oversized.zip",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "result": {
+      "sequence": {
+        "file_name": "seq.xsq",
+        "song_title": "Jingle Bells & Co",
+        "artist": "Bobby",
+        "media_file": "Audio/jingle.mp3",
+        "duration_ms": 62500,
+        "model_names": [
+          "Arch 1",
+          "Mega Tree",
+          " "
+        ],
+        "model_effect_counts": {
+          "Arch 1": 5,
+          "Mega Tree": 0,
+          " ": 0
+        },
+        "timing_track_names": [
+          "Beats",
+          "Lyrics"
+        ],
+        "total_effects": 6,
+        "palette_count": 3,
+        "effect_db_count": 2
+      },
+      "metadata": null,
+      "assets": [
+        {
+          "archive_path": "seq.xsq",
+          "destination_path": "<SHOW>\\seq.xsq",
+          "status": "extracted",
+          "file_type": ".xsq",
+          "size_bytes": 2010
+        },
+        {
+          "archive_path": "big.mp4",
+          "destination_path": "",
+          "status": "skipped",
+          "file_type": ".mp4",
+          "size_bytes": 629145600
+        }
+      ]
+    },
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/seq.xsq": 2010,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "too-many.zip",
+    "input": "too-many.zip",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "error": "Zip archive contains 1001 entries (max 1000)",
+    "error_type": "ValueError",
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "not-a-zip.zip",
+    "input": "not-a-zip.zip",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "error": "File is not a zip file",
+    "error_type": "BadZipFile",
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "bad-xml-metadata.zip",
+    "input": "bad-xml-metadata.zip",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "error": "Opening and ending tag mismatch: model line 1 and models, line 1, column 40 (xlights_rgbeffects.xml, line 1)",
+    "error_type": "XMLSyntaxError",
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/seq.xsq": 2010,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  },
+  {
+    "name": "unsupported.txt",
+    "input": "unsupported.txt",
+    "show": {
+      "xlights_rgbeffects.xml": "<xrgb><models><model name=\"Mine\" DisplayAs=\"Star\" PixelCount=\"9\"/></models></xrgb>\n",
+      "Audio/existing.mp3": "mine"
+    },
+    "error": "Unsupported file type: .txt",
+    "error_type": "ValueError",
+    "files_after": {
+      "Show/Audio/existing.mp3": 4,
+      "Show/xlights_rgbeffects.xml": 83
+    }
+  }
+]

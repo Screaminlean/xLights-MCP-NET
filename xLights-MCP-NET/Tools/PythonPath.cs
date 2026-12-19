@@ -143,6 +143,72 @@ internal static class PythonPath
     }
 
     /// <summary>
+    /// <c>PurePosixPath(path).parts</c>: the root (<c>/</c>, or exactly <c>//</c>) if any, then the components without
+    /// empty or <c>.</c> ones.
+    /// </summary>
+    public static List<string> PosixParts(string path)
+    {
+        var parts = new List<string>();
+        if (path.StartsWith("//") && !path.StartsWith("///"))
+        {
+            parts.Add("//");
+        }
+        else if (path.StartsWith('/'))
+        {
+            parts.Add("/");
+        }
+
+        parts.AddRange(path.Split('/').Where(p => p.Length > 0 && p != "."));
+        return parts;
+    }
+
+    /// <summary><c>PurePosixPath(path).name</c>: the last component, or empty when there is only a root or nothing.</summary>
+    public static string PosixName(string path)
+    {
+        var parts = PosixParts(path);
+        return parts.Count == 0 || parts[^1].StartsWith('/') ? "" : parts[^1];
+    }
+
+    /// <summary>
+    /// Python 3.13's <c>suffix</c> of a final component: from the last dot, unless the dot is the first or the last
+    /// character.
+    /// </summary>
+    public static string Suffix(string name)
+    {
+        int dot = name.LastIndexOf('.');
+        return dot > 0 && dot < name.Length - 1 ? name[dot..] : "";
+    }
+
+    /// <summary>
+    /// Like <c>Path(path).resolve()</c> for a path that may not exist yet: made absolute with <c>..</c> collapsed, and
+    /// every existing component that is a symbolic link or junction replaced by its final target.
+    /// </summary>
+    public static string RealPath(string path)
+    {
+        var full = Path.GetFullPath(path);
+        var root = Path.GetPathRoot(full) ?? "";
+        var current = root;
+        foreach (var part in full[root.Length..].Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
+        {
+            current = Path.Combine(current, part);
+            try
+            {
+                FileSystemInfo info = Directory.Exists(current) ? new DirectoryInfo(current) : new FileInfo(current);
+                if (info.Exists && info.LinkTarget is not null && info.ResolveLinkTarget(returnFinalTarget: true) is { } target)
+                {
+                    current = Path.GetFullPath(target.FullName);
+                }
+            }
+            catch (IOException)
+            {
+                // An unreadable link keeps the unresolved path, as pathlib's non-strict resolve does.
+            }
+        }
+
+        return Path.TrimEndingDirectorySeparator(current);
+    }
+
+    /// <summary>
     /// pathlib's sort order: compare the components one by one, by code point, lower-cased on Windows.
     /// </summary>
     public static int Compare(string a, string b, bool windows)

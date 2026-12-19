@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsequence BaseChannel="0" ChanCtrlBasic="0" ChanCtrlColor="0" FixedPointTiming="1" ModelBlending="true">
+  <head>
+    <version>2026.21</version>
+    <author>Someone</author>
+    <song>  Jingle <![CDATA[Bells & Co]]> <!-- note --> Rock </song>
+    <artist> Bobby </artist>
+    <mediaFile>Audio/jingle.mp3</mediaFile>
+    <sequenceDuration>abc</sequenceDuration>
+  </head>
+  <ColorPalettes>
+    <ColorPalette>C_BUTTON_Palette1=#FF0000</ColorPalette>
+    <!-- a comment counts too -->
+    <ColorPalette>C_BUTTON_Palette1=#00FF00</ColorPalette>
+  </ColorPalettes>
+  <EffectDB>
+    <Effect>E_SLIDER_Speed=10</Effect>
+    <?xlights something?>
+  </EffectDB>
+  <DisplayElements>
+    <Element collapsed="0" type="timing" name="Beats" visible="1"/>
+    <Element collapsed="0" type="model" name="Arch 1" visible="1"/>
+  </DisplayElements>
+  <ElementEffects>
+    <Element type="timing" name="Beats">
+      <EffectLayer><Effect label="1" startTime="0" endTime="500"/></EffectLayer>
+    </Element>
+    <Element type="timing" name="Beats"/>
+    <Element type="timing" name="Lyrics"/>
+    <Element type="model" name="Arch 1">
+      <EffectLayer>
+        <Effect ref="0" name="On" startTime="0" endTime="1000" palette="0"/>
+        <Effect ref="0" name="On" startTime="1000" endTime="2000" palette="1"/>
+      </EffectLayer>
+      <EffectLayer><Effect ref="0" name="Bars" startTime="0" endTime="500" palette="0"/></EffectLayer>
+      <SubModelEffectLayer name="Inner"><Effect ref="0" name="On" startTime="0" endTime="9" palette="0"/></SubModelEffectLayer>
+    </Element>
+    <Element type="model" name="Mega Tree"/>
+    <Element type="model" name="Arch 1"><EffectLayer><Effect ref="0" name="On" startTime="5" endTime="6"/></EffectLayer></Element>
+    <Element type="model" name=""><EffectLayer><Effect ref="0" name="On" startTime="5" endTime="6"/></EffectLayer></Element>
+    <Element type="model" name=" "/>
+    <Element type="other" name="Ignored"/>
+  </ElementEffects>
+</xsequence>
