@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- `remap_sequence`: imports a `.xsq` or a `.zip` sequence package made for another show layout, matches its models
+  to the show's (overrides, then name, shared words, model type and pixel count), and writes a remapped copy as
+  `<song> (remapped N).xsq`, with a report of the matches, what didn't match, extracted files and missing media.
 - Linux (`linux-x64`) release zip, built and checked on Linux alongside the Windows one.
 
 ### Fixed
