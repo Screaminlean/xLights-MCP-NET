@@ -43,6 +43,30 @@ This program is a port of the xLights MCP Server, a Python project, and reproduc
     DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
     OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+## librosa (ISC)
+
+The audio analysis ports algorithms from librosa 1.0.0 so that its results match the Python server's:
+onset strength, tempo estimation and beat tracking, the mel and chroma filter banks, HPSS, spectral
+features and audio loading.
+
+    ISC License
+
+    Copyright (c) 2013--2026, librosa development team.
+
+    Permission to use, copy, modify, and/or distribute this software for any
+    purpose with or without fee is hereby granted, provided that the above
+    copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+    WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+    MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+    ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+    WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+    ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+    OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+librosa: https://github.com/librosa/librosa
+
 ## NLayer (MIT)
 
 MP3 frames are decoded with NLayer, Copyright (c) Mark Heath and Andrew Ward, licensed under the MIT
@@ -65,3 +89,7 @@ MP3 gapless trimming follows the LAME tag format and the behaviour of mpg123 (th
 reaches through libsndfile), so that decoded audio has the same length and alignment. This is an
 independent C# implementation written with mpg123 as a reference for which header fields it reads and
 how it trims; no mpg123 code is included.
+
+Some numerical steps reproduce the results of NumPy and SciPy functions that librosa calls, such as
+NumPy's pairwise summation, SciPy's Hann window and its reflecting median filter. These are independent
+C# implementations of the documented behaviour; no NumPy or SciPy code is included.

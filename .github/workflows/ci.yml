@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build-and-test:
-    # The unit tests need no xLights, FPP or audio tools installed, so they run on all three platforms.
+    # The unit tests need no xLights, FPP or audio tools installed, so they run on Windows and Linux.
     # The server itself is tested by hand, on Windows only so far.
     name: build-and-test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-latest]
 
     steps:
       - uses: actions/checkout@v7

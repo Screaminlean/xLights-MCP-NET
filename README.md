@@ -8,7 +8,7 @@
 [![FPP 10](https://img.shields.io/badge/FPP-10-2E7D32)](https://github.com/FalconChristmas/fpp)
 [![Windows: tested](https://img.shields.io/badge/Windows-tested-0078D6)](#building-the-executable)
 [![Linux: CI only](https://img.shields.io/badge/Linux-CI%20only-FCC624?logo=linux&logoColor=black)](#building-the-executable)
-[![macOS: CI only](https://img.shields.io/badge/macOS-CI%20only-000000?logo=apple&logoColor=white)](#building-the-executable)
+[![macOS: untested](https://img.shields.io/badge/macOS-untested-000000?logo=apple&logoColor=white)](#building-the-executable)
 
 An MCP server that analyzes music for xLights light show sequencing.
 
@@ -146,32 +146,40 @@ Once configured, ask your AI client for the energy profile of a song, for exampl
 ## Notes for the Python server's author
 
 This server reproduces the Python xLights MCP Server's results, so porting it meant checking that server's behaviour
-closely. The problems found on the way were reported upstream as issues #23–#28.
+closely. The problems found on the way were reported upstream as issues [#23](https://github.com/JohnBreault/xlights-mcp-server/issues/23)–[#28](https://github.com/JohnBreault/xlights-mcp-server/issues/28).
 
 Fixed upstream, and followed here:
 
-- **Sub-models weren't listed** (#28, fixed in #29). `<subModel>` elements were skipped, so `list_models` always
+- **Sub-models weren't listed** ([#28](https://github.com/JohnBreault/xlights-mcp-server/issues/28), fixed in [#29](https://github.com/JohnBreault/xlights-mcp-server/pull/29)). `<subModel>` elements were skipped, so `list_models` always
   reported `submodels: []`.
-- **Arches and Window Frame models had 0 pixels** (#27, fixed in #30). xLights 2026 layouts store their size as
+- **Arches and Window Frame models had 0 pixels** ([#27](https://github.com/JohnBreault/xlights-mcp-server/issues/27), fixed in [#30](https://github.com/JohnBreault/xlights-mcp-server/pull/30)). xLights 2026 layouts store their size as
   `NumArches` × `NodesPerArch` and `TopNodes` + `BottomNodes` + 2 × `SideNodes`, which weren't read.
 
 Still open:
 
-- **Sequences change from run to run** (#26, fix in review as #31). `sequencer/engine.py` seeds its random
+- **Sequences change from run to run** ([#26](https://github.com/JohnBreault/xlights-mcp-server/issues/26), fix in review as [#31](https://github.com/JohnBreault/xlights-mcp-server/pull/31)). `sequencer/engine.py` seeds its random
   choices with `hash(mp3_path.stem)` and similar, commented "deterministic per song". Python randomises string hashes in each process unless
   `PYTHONHASHSEED` is set, so the same song gives a different sequence every time the server starts. A stable hash,
   such as one from `hashlib` or `zlib.crc32` of the encoded string, would make it deterministic. (This server
   reproduces the Python output with `PYTHONHASHSEED=0`.)
-- **Start and stop are reported as failures** (#23). FPP 10 answers `/api/playlist/{name}/start/...` and
+- **Start and stop are reported as failures** ([#23](https://github.com/JohnBreault/xlights-mcp-server/issues/23)). FPP 10 answers `/api/playlist/{name}/start/...` and
   `/api/playlists/stop` with plain text (`Playlist Starting`, `Stopped`), not JSON. `resp.json()` in `fpp/client.py`
   then raises, and the tools return `{"error": "Expecting value: line 1 column 1 (char 0)"}` although the playlist did
   start or stop. Falling back to `resp.text` when the reply isn't JSON avoids this.
-- **A password-protected FPP can't be used** (#25). With FPP's UI password turned on, its API also requires HTTP Basic
+- **A password-protected FPP can't be used** ([#25](https://github.com/JohnBreault/xlights-mcp-server/issues/25)). With FPP's UI password turned on, its API also requires HTTP Basic
   authentication, and every call returns 401. Optional username and password settings, passed as httpx's `auth=`,
   would cover it. This server adds them (see [Configuration](#configuration)).
-- **Some playlist names reach the wrong URL** (#24). The playlist name is put into the URL path unescaped, so a name
+- **Some playlist names reach the wrong URL** ([#24](https://github.com/JohnBreault/xlights-mcp-server/issues/24)). The playlist name is put into the URL path unescaped, so a name
   containing `?`, `#` or `/` is cut short or changes the path (`a/../b` becomes `b`). Quoting it with
   `urllib.parse.quote(name, safe="")` keeps it in one path segment.
+
+## Contributing, security and privacy
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): building, testing, keeping results in step with the Python server, and
+  releasing. Help is wanted to [try the server on Linux and macOS](CONTRIBUTING.md#testing-on-linux-and-macos).
+- [SECURITY.md](SECURITY.md): what an MCP client can ask the server to do, and how to report a vulnerability
+  privately.
+- [PRIVACY.md](PRIVACY.md): what the server sends to the MCP client and to FPP, and what it keeps on disk.
 
 ## License
 

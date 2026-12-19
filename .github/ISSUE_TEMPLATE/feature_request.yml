@@ -1,0 +1,50 @@
+name: Feature request
+description: Suggest a new tool, or a change to an existing one.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: The task you want the assistant to be able to do, and what stops it today.
+      placeholder: I want to ask the assistant to ..., but ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested change
+      description: A new tool, a new parameter, or a change to a result. Example prompts help.
+      placeholder: |
+        A tool ... that takes ... and returns ...
+        Example prompt: "..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Setup and show folders
+        - Show information (models, controllers, sequences)
+        - Audio analysis
+        - Sequence generation
+        - Falcon Pi Player (FPP)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: python-server
+    attributes:
+      label: The Python server
+      description: |
+        This server is a port of the Python xLights MCP Server and returns the same results. If you know whether the Python server already does this, or has an issue for it, say so.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other ways you have tried, or would accept.

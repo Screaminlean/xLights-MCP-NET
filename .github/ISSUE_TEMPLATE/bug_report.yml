@@ -1,0 +1,93 @@
+name: Bug report
+description: Something in xLights-MCP-NET does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not post security problems here: use the private advisory linked on the previous page.
+        Before posting, remove personal paths, show names, IP addresses, passwords and anything else you would not want public from logs and config files.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What went wrong, and what you expected instead.
+      placeholder: |
+        create_sequence put no effects on my arches.
+        I expected ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The prompt or tool call, and the show and song involved.
+      placeholder: |
+        1. Switch to my Christmas show.
+        2. Ask the assistant: "Create a sequence for song.mp3."
+        3. ...
+    validations:
+      required: true
+
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: The tool involved, if you know it.
+      placeholder: create_sequence
+
+  - type: input
+    id: server-version
+    attributes:
+      label: xLights-MCP-NET version
+      description: The release you downloaded, or the commit you built from.
+      placeholder: 0.0.4
+    validations:
+      required: true
+
+  - type: input
+    id: xlights-version
+    attributes:
+      label: xLights version
+      description: The version that saved the show, from xLights' Help > About. For FPP problems, give the FPP version too.
+      placeholder: 2026.21 (FPP 10.6)
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - Linux
+        - macOS (untested)
+    validations:
+      required: true
+
+  - type: input
+    id: client
+    attributes:
+      label: MCP client
+      placeholder: Claude Code 2.x, Claude Desktop, ...
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Tool result and logs
+      description: The tool's result or error, and the server's stderr log if your client shows it.
+      render: text
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration
+      description: Your `~/.xlights-mcp-net/config.json`, with personal paths and any FPP password removed.
+      render: json
+
+  - type: textarea
+    id: files
+    attributes:
+      label: Example files
+      description: |
+        If the problem depends on the show or the song, small files that show it help most: a made-up show folder, or a short audio clip you are free to share. Do not attach commercial music.
