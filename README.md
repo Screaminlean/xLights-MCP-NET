@@ -132,24 +132,34 @@ In the `audio` section, `cache_dir` and `sample_rate` are used. The other audio 
 ## Testing the MCP Server
 
 Once configured, ask your AI client for the energy profile of a song, for example, `Get the energy profile of C:\Music\song.mp3`. It should use the `get_energy_profile` tool on the `xLights-MCP-NET` MCP server.
+
 ## Notes for the Python server's author
 
 This server reproduces the Python xLights MCP Server's results, so porting it meant checking that server's behaviour
-closely. These are the problems found on the way, in case they are useful upstream:
+closely. The problems found on the way were reported upstream as issues #23–#28.
 
-- **Sequences change from run to run.** `sequencer/engine.py` seeds its random choices with `hash(mp3_path.stem)` and
-  similar, commented "deterministic per song". Python randomises string hashes in each process unless
+Fixed upstream, and followed here:
+
+- **Sub-models weren't listed** (#28, fixed in #29). `<subModel>` elements were skipped, so `list_models` always
+  reported `submodels: []`.
+- **Arches and Window Frame models had 0 pixels** (#27, fixed in #30). xLights 2026 layouts store their size as
+  `NumArches` × `NodesPerArch` and `TopNodes` + `BottomNodes` + 2 × `SideNodes`, which weren't read.
+
+Still open:
+
+- **Sequences change from run to run** (#26, fix in review as #31). `sequencer/engine.py` seeds its random
+  choices with `hash(mp3_path.stem)` and similar, commented "deterministic per song". Python randomises string hashes in each process unless
   `PYTHONHASHSEED` is set, so the same song gives a different sequence every time the server starts. A stable hash,
   such as one from `hashlib` or `zlib.crc32` of the encoded string, would make it deterministic. (This server
   reproduces the Python output with `PYTHONHASHSEED=0`.)
-- **Start and stop are reported as failures.** FPP 10 answers `/api/playlist/{name}/start/...` and
+- **Start and stop are reported as failures** (#23). FPP 10 answers `/api/playlist/{name}/start/...` and
   `/api/playlists/stop` with plain text (`Playlist Starting`, `Stopped`), not JSON. `resp.json()` in `fpp/client.py`
   then raises, and the tools return `{"error": "Expecting value: line 1 column 1 (char 0)"}` although the playlist did
   start or stop. Falling back to `resp.text` when the reply isn't JSON avoids this.
-- **A password-protected FPP can't be used.** With FPP's UI password turned on, its API also requires HTTP Basic
+- **A password-protected FPP can't be used** (#25). With FPP's UI password turned on, its API also requires HTTP Basic
   authentication, and every call returns 401. Optional username and password settings, passed as httpx's `auth=`,
   would cover it. This server adds them (see [Configuration](#configuration)).
-- **Some playlist names reach the wrong URL.** The playlist name is put into the URL path unescaped, so a name
+- **Some playlist names reach the wrong URL** (#24). The playlist name is put into the URL path unescaped, so a name
   containing `?`, `#` or `/` is cut short or changes the path (`a/../b` becomes `b`). Quoting it with
   `urllib.parse.quote(name, safe="")` keeps it in one path segment.
 

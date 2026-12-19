@@ -51,6 +51,32 @@ public sealed class ShowReaderTests : IDisposable
     [InlineData("""<model DisplayAs="Single Line" PixelCount="12" CustomModelCompressed="99,0,0"/>""", 12)]
     public void PixelCount(string xml, long expected) => Assert.Equal(expected, Pixels(xml));
 
+    // Upstream's test_xlights_2026_special_layouts, then the fall-through and parsing edges.
+    [Theory]
+    [InlineData("""NumArches="1" NodesPerArch="30" """, 30)]
+    [InlineData("""NumArches="3" NodesPerArch="30" """, 90)]
+    [InlineData("""NumArches="bad" NodesPerArch="30" """, 0)]
+    [InlineData("""TopNodes="36" SideNodes="24" BottomNodes="36" """, 120)]
+    [InlineData("""TopNodes="36" SideNodes="24" BottomNodes="84" """, 168)]
+    [InlineData("""TopNodes="bad" SideNodes="24" BottomNodes="36" """, 84)]
+    [InlineData("""NumArches="1" NodesPerArch="30" PixelCount="7" """, 30)]
+    [InlineData("""NumArches="bad" NodesPerArch="30" PixelCount="7" """, 7)]
+    [InlineData("""NumArches="-1" NodesPerArch="30" parm1="2" parm2="25" """, 50)]
+    [InlineData("""NumArches=" +2 " NodesPerArch="1_5" """, 30)]
+    [InlineData("""NumArches="9223372036854775807" NodesPerArch="2" PixelCount="7" """, 7)]
+    [InlineData("""TopNodes="" SideNodes="10" """, 20)]
+    [InlineData("""TopNodes="0" SideNodes="0" BottomNodes="0" PixelCount="5" """, 5)]
+    [InlineData("""TopNodes="-50" SideNodes="10" BottomNodes="5" """, 0)]
+    public void Xlights2026Layouts(string attributes, long expected)
+    {
+        var displayAs = attributes.Contains("NumArches") ? "Arches" : "Window Frame";
+        Assert.Equal(expected, Pixels($"""<model DisplayAs="{displayAs}" {attributes}/>"""));
+    }
+
+    [Fact]
+    public void LayoutAttributesOnlyCountForTheirOwnType() =>
+        Assert.Equal(0, Pixels("""<model DisplayAs="Single Line" NumArches="1" NodesPerArch="30" TopNodes="5"/>"""));
+
     [Theory]
     [InlineData("""CustomModelCompressed="1,0,0;100,2,3;4,1000,2000,1" """, 100)]
     [InlineData("""PixelCount="370" CustomModelCompressed="1,0,0;373,1,1" """, 373)]
@@ -85,7 +111,7 @@ public sealed class ShowReaderTests : IDisposable
         Assert.Equal(2, models.Count);
         Assert.Equal(100, models[0].PixelCount);
         Assert.Equal(["Singing Face"], models[0].FaceDefinitions);
-        Assert.Equal([new SubModel("Eyes", "Snowman")], models[0].Submodels);
+        Assert.Equal([new SubModel("Hat", "Snowman"), new SubModel("Eyes", "Snowman")], models[0].Submodels);
         Assert.Equal("RGB Nodes", models[0].StringType);
         Assert.Equal("", models[1].StringType);
         Assert.Equal("custom", models[0].ModelCategory);
@@ -245,6 +271,25 @@ public sealed class ShowReaderTests : IDisposable
 
         Write(ShowReader.RgbEffectsFile, "<xrgb><models>");
         Assert.Throws<McpException>(() => tools.ListModels());
+    }
+
+    // Upstream's test_submodels_are_listed_under_their_parents.
+    [Fact]
+    public void SubmodelsAreListedUnderTheirParents()
+    {
+        var tools = Tools();
+        Write(ShowReader.RgbEffectsFile,
+            """<xrgb><models><model name="Snowflake"><subModel name="Arm 1"/><subModel name="Ring 1"/><subModel/>"""
+            + """<strandNames name="strands"/><nodeNames name="nodes"/><faceInfo Name="Singing"/><ControllerConnection/></model>"""
+            + """<model name="Window"><subModel name="Frame"/></model><model name="Empty"/></models></xrgb>""");
+
+        var result = tools.ListModels();
+
+        Assert.Equal(3, (int?)result["model_count"]);
+        Assert.Equal(
+            """[[{"name":"Arm 1","parent":"Snowflake"},{"name":"Ring 1","parent":"Snowflake"}],[{"name":"Frame","parent":"Window"}],[]]""",
+            new JsonArray([.. result["models"]!.AsArray().Select(m => m!["submodels"]!.DeepClone())]).ToJsonString());
+        Assert.Equal("""["Singing"]""", result["models"]![0]!["face_definitions"]!.ToJsonString());
     }
 
     [Fact]

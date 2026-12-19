@@ -131,8 +131,7 @@ internal static partial class ShowReader
                     continue;
                 }
 
-                // Upstream skips <subModel> too, so real xLights sub-models aren't listed.
-                if (child.Name == "subModel" || child.Name == "strandNames" || child.Name == "nodeNames")
+                if (child.Name == "strandNames" || child.Name == "nodeNames")
                 {
                     continue;
                 }
@@ -178,18 +177,39 @@ internal static partial class ShowReader
     }
 
     /// <summary>
-    /// Upstream <c>model_pixel_count</c>: a custom model's grid wins; otherwise PixelCount, parm1 × parm2,
-    /// NumStrings × NodesPerString, then PolyStrings × NodesPerString, skipping any that aren't numbers.
+    /// Upstream <c>model_pixel_count</c>: a custom model's grid wins; then the xLights 2026 layouts
+    /// (Arches: NumArches × NodesPerArch; Window Frame: TopNodes + BottomNodes + 2 × SideNodes), if positive;
+    /// otherwise PixelCount, parm1 × parm2, NumStrings × NodesPerString, then PolyStrings × NodesPerString,
+    /// skipping any that aren't numbers.
     /// </summary>
     public static long ModelPixelCount(XElement m)
     {
-        if (Get(m, "DisplayAs") == "Custom")
+        var displayAs = Get(m, "DisplayAs");
+        if (displayAs == "Custom")
         {
             long count = CustomModelGridPixelCount(m);
             if (count > 0)
             {
                 return count;
             }
+        }
+
+        try
+        {
+            long layoutCount = displayAs switch
+            {
+                "Arches" => checked(IntOrZero(m, "NumArches") * IntOrZero(m, "NodesPerArch")),
+                "Window Frame" => checked(IntOrZero(m, "TopNodes") + IntOrZero(m, "BottomNodes") + 2 * IntOrZero(m, "SideNodes")),
+                _ => 0,
+            };
+            if (layoutCount > 0)
+            {
+                return layoutCount;
+            }
+        }
+        catch (OverflowException)
+        {
+            // Python's integers don't overflow; a count this large isn't a real model, so fall through as below.
         }
 
         var pixelCount = Get(m, "PixelCount");
@@ -217,6 +237,13 @@ internal static partial class ShowReader
         }
 
         return 0;
+    }
+
+    /// <summary>Upstream <c>_int</c>: <c>int(value or 0)</c>, with 0 for text that isn't an integer.</summary>
+    private static long IntOrZero(XElement m, string attribute)
+    {
+        var text = Get(m, attribute);
+        return text.Length > 0 && PythonText.TryParseInt(text, out var value) ? value : 0;
     }
 
     /// <summary>
