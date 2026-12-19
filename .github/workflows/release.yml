@@ -1,6 +1,6 @@
 name: Release
 
-# Push a version tag (for example v0.0.4) to build a draft release.
+# Push a version tag (for example v1.0.0) to build a draft release.
 # The tag must match <Var-Version> in xLights-MCP-NET.csproj, and CHANGELOG.md must have a section for it.
 
 on:

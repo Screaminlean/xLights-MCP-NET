@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-19
+
 ### Added
 
 - First release: an MCP server that analyzes music and builds xLights sequences, published as one
@@ -19,3 +21,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   shows the plan without writing a file. The same song and show always give the same sequence.
 - Falcon Pi Player (FPP) tools: `fpp_status`, `fpp_upload_sequence`, `fpp_list_playlists`,
   `fpp_start_playlist` and `fpp_stop`, with optional login for an FPP whose UI password is on.
+
+[Unreleased]: https://github.com/Screaminlean/xLights-MCP-NET/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Screaminlean/xLights-MCP-NET/releases/tag/v1.0.0

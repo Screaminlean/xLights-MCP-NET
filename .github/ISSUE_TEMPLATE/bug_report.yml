@@ -43,7 +43,7 @@ body:
     attributes:
       label: xLights-MCP-NET version
       description: The release you downloaded, or the commit you built from.
-      placeholder: 0.0.4
+      placeholder: 1.0.0
     validations:
       required: true
 
