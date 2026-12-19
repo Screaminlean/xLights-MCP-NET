@@ -1,12 +1,19 @@
-"""Generate upstream importer reference output for the .NET port's remap tests.
+"""Generate upstream importer and matcher reference output for the .NET port's remap tests.
 
 Run from the repo root, with the Python server in reference_material/xlights-mcp-server:
 
-    uv run --no-project --python 3.13 --with "lxml==6.1.3" --with "pydantic==2.14.3" python tools/remap_oracle.py
+    uv run --no-project --python 3.13 --with "lxml==6.1.3" --with "pydantic==2.14.3" python tools/remap_oracle.py [importer] [matcher]
+
+With no section named, both are made. The importer's zips get new timestamps each time, so leave it out unless its
+cases change.
 
 Builds sequences and zip packages in tests/XLightsMcp.Audio.Tests/Fixtures/remap/importer/inputs, runs upstream's
 import_package on each against a fresh show folder, and writes importer.json: the result or the error, and the files
 left in the show folder. Paths are written with <SHOW>, <ROOT> and <DRIVE> in place of the temporary folders.
+
+Then builds random (seeded) and hand-made matching cases: the imported sequence's models with optional package metadata
+and effect counts, the user's models and groups, a threshold and overrides. Each runs through upstream's
+build_candidates_from_import, build_candidates_from_user_show and match_models, and matcher.json gets the report.
 """
 
 from __future__ import annotations
@@ -22,9 +29,19 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "reference_material" / "xlights-mcp-server" / "src"))
-from xlights_mcp.remapper.importer import import_package  # noqa: E402
+import random  # noqa: E402
 
-OUT = REPO / "tests" / "XLightsMcp.Audio.Tests" / "Fixtures" / "remap" / "importer"
+from xlights_mcp.remapper.importer import import_package  # noqa: E402
+from xlights_mcp.remapper.matcher import (  # noqa: E402
+    build_candidates_from_import,
+    build_candidates_from_user_show,
+    match_models,
+)
+from xlights_mcp.remapper.models import ImportedModelMeta  # noqa: E402
+from xlights_mcp.xlights.models import LightModel, ModelGroup  # noqa: E402
+
+FIXTURES = REPO / "tests" / "XLightsMcp.Audio.Tests" / "Fixtures" / "remap"
+OUT = FIXTURES / "importer"
 INPUTS = OUT / "inputs"
 
 SEQUENCE = """<?xml version="1.0" encoding="UTF-8"?>
@@ -282,8 +299,136 @@ def run_case(case: dict, work: Path) -> dict:
     }
     return out
 
+# --- matcher ---
+
+WORDS = [
+    "Mega", "Tree", "Arch", "Left", "Right", "Snowflake", "Candy", "Cane", "Star", "Window", "Matrix", "Spinner", "1",
+    "2", "3", "12", "Big", "Small", "Bush", "Mini", "Flood", "Group", "All", "Singing", "Pumpkin", "Ghost", "Spot",
+    "Light", "Net", "the", "ΣΙΓΜΑΣ", "Café", "tree_2", "Garage",
+]
+PIXELS = [0, 0, 8, 5, 17, 32, 50, 60, 70, 75, 80, 99, 100, 100, 150, 200, 320, 500, 1000]
+TYPES = ["", "", "Arches", "arches", "Tree 360", "Custom", "Star", "Matrix", "Window Frame", "Single Line"]
+FACES = [[], [], [], [], [], ["Default"], ["Default", "Alt"], ["Singing Face"]]
+
+
+def random_name(rng: random.Random) -> str:
+    words = [rng.choice(WORDS) for _ in range(rng.randint(1, 3))]
+    words = [w.upper() if rng.random() < 0.1 else w.lower() if rng.random() < 0.15 else w for w in words]
+    name = rng.choice([" ", " ", " ", "-", "_", "  ", ", "]).join(words)
+    return ("  " + name if rng.random() < 0.1 else name) + (" " if rng.random() < 0.1 else "")
+
+
+def random_case(rng: random.Random) -> dict:
+    user_names = [random_name(rng) for _ in range(rng.randint(0, 9))]
+    imported_names = [random_name(rng) for _ in range(rng.randint(0, 9))]
+    # Shared and near-shared names, so every rule gets work.
+    for name in rng.sample(user_names, min(len(user_names), rng.randint(0, 3))):
+        imported_names.append(rng.choice([name, name.lower(), " " + name.upper() + " "]))
+    rng.shuffle(imported_names)
+    models = [
+        {"name": n, "display_as": rng.choice(TYPES), "pixel_count": rng.choice(PIXELS), "face_definitions": rng.choice(FACES)}
+        for n in user_names
+    ]
+    groups = [{"name": random_name(rng) + " Group", "members": []} for _ in range(rng.randint(0, 2))]
+    meta = None
+    if rng.random() < 0.6:
+        meta = [
+            {"name": n, "display_as": rng.choice(TYPES), "pixel_count": rng.choice(PIXELS),
+             "face_definitions": rng.choice(FACES), "is_group": rng.random() < 0.1, "group_members": []}
+            for n in imported_names if rng.random() < 0.8
+        ]
+    effects = {n: rng.choice([0, 1, 1, 2, 5, 5, 20]) for n in imported_names if rng.random() < 0.8}
+    overrides = {}
+    if rng.random() < 0.3:
+        for _ in range(rng.randint(1, 2)):
+            imp = rng.choice(imported_names + ["Nowhere"]) if imported_names else "Nowhere"
+            usr = rng.choice([m["name"] for m in models] + ["Nobody"])
+            overrides[rng.choice([imp, imp.upper(), " " + imp])] = rng.choice([usr, usr.lower()])
+    return {
+        "imported_names": list(dict.fromkeys(imported_names)),
+        "imported_meta": meta,
+        "effect_counts": effects,
+        "user_models": models,
+        "user_groups": groups,
+        "threshold": rng.choice([0.7, 0.7, 0.7, 0.5, 0.9, 1.0, 0.0, 0.625]),
+        "overrides": overrides,
+    }
+
+
+def handmade_cases() -> list[dict]:
+    def case(imported, user, threshold=0.7, meta=None, effects=None, overrides=None):
+        return {
+            "imported_names": imported,
+            "imported_meta": meta,
+            "effect_counts": effects or {},
+            "user_models": [{"name": n, "display_as": d, "pixel_count": p, "face_definitions": f} for n, d, p, f in user],
+            "user_groups": [],
+            "threshold": threshold,
+            "overrides": overrides or {},
+        }
+
+    def meta(name, display_as, pixels):
+        return {"name": name, "display_as": display_as, "pixel_count": pixels, "face_definitions": [],
+                "is_group": False, "group_members": []}
+
+    return [
+        # Ratios that are exact ties when rounded: 5/8, 7/8, 17/32.
+        case(["Prop A", "Prop B", "Prop C"], [("X", "Star", 8, []), ("Y", "Star", 8, []), ("Z", "Star", 32, [])], 0.5,
+             [meta("Prop A", "Star", 5), meta("Prop B", "Star", 7), meta("Prop C", "Star", 17)]),
+        case(["Star A", "Star B"], [("Star X", "", 8, []), ("Star Y", "", 32, [])], 0.5,
+             [meta("Star A", "", 5), meta("Star B", "", 17)]),
+        case(["Q", "R"], [("X", "", 8, []), ("Y", "", 32, [])], 0.5, [meta("Q", "", 7), meta("R", "", 17)]),
+        # Singing models only match singing models; a single face becomes the target face.
+        case(["Snowman", "Tree"], [("Snowman", "", 0, []), ("Singer", "", 0, ["Face 1"]), ("Tree", "", 0, ["Only"])],
+             meta=[{"name": "Snowman", "display_as": "", "pixel_count": 0, "face_definitions": ["F"], "is_group": False,
+                    "group_members": []}]),
+        # Overrides: case and spaces ignored, missing names warned about, an override of an empty source.
+        case(["Their Tree", "Empty"], [("My Tree", "", 0, []), ("Other", "", 0, [])],
+             effects={"Empty": 0, "Their Tree": 3},
+             overrides={" their TREE ": "my tree", "Empty": "Other", "Ghost": "Other", "Their Tree": "Nobody"}),
+        # Threshold formatting in reasons.
+        case(["Lonely"], [("X", "", 1000, [])], 0.705, [meta("Lonely", "", 10)]),
+        case(["Lonely"], [("X", "", 1000, [])], 0.115, [meta("Lonely", "", 10)]),
+    ]
+
+
+def run_matcher_case(case: dict) -> dict:
+    out = dict(case)
+    try:
+        imported = build_candidates_from_import(
+            case["imported_names"],
+            None if case["imported_meta"] is None else [ImportedModelMeta(**m) for m in case["imported_meta"]],
+            case["effect_counts"],
+        )
+        user = build_candidates_from_user_show(
+            [LightModel(**m) for m in case["user_models"]], [ModelGroup(**g) for g in case["user_groups"]]
+        )
+        report = match_models(imported, user, threshold=case["threshold"], overrides=case["overrides"] or None)
+        out["report"] = report.model_dump(mode="json")
+    except Exception as e:  # noqa: BLE001 - recorded for the test
+        out["error"] = str(e)
+    return out
+
+
+def build_matcher_cases() -> list[dict]:
+    rng = random.Random(20261219)
+    cases = handmade_cases() + [random_case(rng) for _ in range(300)]
+    results = [run_matcher_case(c) for c in cases]
+    (FIXTURES / "matcher.json").write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    rules: dict[str, int] = {}
+    for r in results:
+        for m in r.get("report", {}).get("mappings", []):
+            rules[m["rule"]] = rules.get(m["rule"], 0) + 1
+    print(f"matcher: {len(results)} cases, {sum('error' in r for r in results)} errors, mappings by rule {rules}")
+    return results
+
 
 def main() -> None:
+    sections = sys.argv[1:] or ["importer", "matcher"]
+    if "matcher" in sections:
+        build_matcher_cases()
+    if "importer" not in sections:
+        return
     cases = build_inputs()
     with tempfile.TemporaryDirectory() as tmp:
         results = [run_case(c, Path(tmp)) for c in cases]

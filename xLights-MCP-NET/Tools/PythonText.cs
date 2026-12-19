@@ -141,6 +141,21 @@ internal static partial class PythonText
     }
 
     /// <summary>
+    /// Python's <c>round(x, digits)</c> for a finite x: the exact binary value rounded half to even, then the nearest
+    /// double to that decimal.
+    /// </summary>
+    public static double Round(double x, int digits) =>
+        double.Parse(FormatFixed(x, digits), NumberStyles.Float, CultureInfo.InvariantCulture);
+
+    /// <summary>Python's <c>f"{x:.{digits}%}"</c>: x × 100 (as a double), formatted with <see cref="FormatFixed"/>.</summary>
+    public static string FormatPercent(double x, int digits)
+    {
+        double scaled = x * 100;
+        return (double.IsNaN(scaled) ? "nan" : double.IsInfinity(scaled) ? (scaled > 0 ? "inf" : "-inf")
+            : FormatFixed(scaled, digits)) + "%";
+    }
+
+    /// <summary>
     /// Python's <c>repr</c> of a string: quoted with ' (or " when it contains ' but not "), with backslashes, the
     /// quote, and characters Python doesn't print (controls, separators, format characters...) escaped.
     /// </summary>
