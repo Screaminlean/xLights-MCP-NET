@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
 ### Added
 
 - `remap_sequence`: imports a `.xsq` or a `.zip` sequence package made for another show layout, matches its models
@@ -16,7 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- The server reported its version to MCP clients as `1.0.0.0`; it now reports `1.0.0`.
+- The server reported its version to MCP clients with four parts (`1.0.0.0`); it now reports three (`1.1.0`).
 
 ## [1.0.0] - 2026-12-19
 
@@ -33,5 +35,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Falcon Pi Player (FPP) tools: `fpp_status`, `fpp_upload_sequence`, `fpp_list_playlists`,
   `fpp_start_playlist` and `fpp_stop`, with optional login for an FPP whose UI password is on.
 
-[Unreleased]: https://github.com/Screaminlean/xLights-MCP-NET/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Screaminlean/xLights-MCP-NET/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Screaminlean/xLights-MCP-NET/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Screaminlean/xLights-MCP-NET/releases/tag/v1.0.0
