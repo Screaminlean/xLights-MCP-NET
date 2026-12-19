@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- First release: an MCP server that analyzes music and builds xLights sequences, published as one
+  self-contained Windows executable. Nothing else needs installing: no Python, FFmpeg or .NET runtime.
+- Show tools: `list_shows`, `add_show_folder`, `switch_show`, `list_models`, `list_controllers`,
+  `list_sequences`, `inspect_sequence` and `list_effects`.
+- Audio analysis of MP3 and WAV files: `analyze_song`, `get_beat_map`, `get_song_structure` and
+  `get_energy_profile`. Results are cached in `~/.xlights-mcp-net/audio_cache`.
+- Sequence generation: `create_sequence` writes a new `.xsq` for a song into a show folder, and `preview_plan`
+  shows the plan without writing a file. The same song and show always give the same sequence.
+- Falcon Pi Player (FPP) tools: `fpp_status`, `fpp_upload_sequence`, `fpp_list_playlists`,
+  `fpp_start_playlist` and `fpp_stop`, with optional login for an FPP whose UI password is on.

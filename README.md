@@ -1,5 +1,15 @@
 # xLights MCP (.NET)
 
+[![CI](https://github.com/Screaminlean/xLights-MCP-NET/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Screaminlean/xLights-MCP-NET/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Screaminlean/xLights-MCP-NET?sort=semver)](https://github.com/Screaminlean/xLights-MCP-NET/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+[![.NET 11](https://img.shields.io/badge/.NET-11-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com)
+[![xLights 2026](https://img.shields.io/badge/xLights-2026-D62E2E)](https://xlights.org)
+[![FPP 10](https://img.shields.io/badge/FPP-10-2E7D32)](https://github.com/FalconChristmas/fpp)
+[![Windows: tested](https://img.shields.io/badge/Windows-tested-0078D6)](#building-the-executable)
+[![Linux: CI only](https://img.shields.io/badge/Linux-CI%20only-FCC624?logo=linux&logoColor=black)](#building-the-executable)
+[![macOS: CI only](https://img.shields.io/badge/macOS-CI%20only-000000?logo=apple&logoColor=white)](#building-the-executable)
+
 An MCP server that analyzes music for xLights light show sequencing.
 
 Audio is decoded in managed code, so users install nothing extra (no FFmpeg, no Python).

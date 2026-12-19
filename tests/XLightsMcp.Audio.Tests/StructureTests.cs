@@ -111,7 +111,7 @@ public class StructureTests
     public void Song_analysis_json_matches_the_upstream_model()
     {
         var core = SongAnalyzer.AnalyzeCore(new AudioBuffer(TestSignals.Sine(440, Sr, 1.0), Sr));
-        var json = JsonSerializer.SerializeToElement(SongAnalyzer.ToSongAnalysis(@"C:\music\song.mp3", core));
+        var json = JsonSerializer.SerializeToElement(SongAnalyzer.ToSongAnalysis(Path.Combine("music", "song.mp3"), core));
 
         Assert.Equal(
             ["file_path", "file_name", "duration_seconds", "beats", "spectrum", "sections", "stems", "stem_analysis"],

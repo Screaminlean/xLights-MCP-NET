@@ -174,8 +174,11 @@ public sealed class ShowReaderTests : IDisposable
         Assert.Equal("test", (string?)result["show"]);
         Assert.Equal(3, (int?)result["sequence_count"]);
         var sequences = result["sequences"]!.AsArray();
-        Assert.Equal(["Lower", "Jingle Bells", "Top Level"], sequences.Select(s => (string?)s!["name"]));
-        Assert.Equal(jingle, (string?)sequences[1]!["path"]);
+        // Python sorts paths case-insensitively on Windows and by code point elsewhere, where "__macosx" comes last.
+        Assert.Equal(
+            OperatingSystem.IsWindows() ? ["Lower", "Jingle Bells", "Top Level"] : ["Jingle Bells", "Top Level", "Lower"],
+            sequences.Select(s => (string?)s!["name"]));
+        Assert.Equal(jingle, (string?)sequences.Single(s => (string?)s!["name"] == "Jingle Bells")!["path"]);
     }
 
     [Fact]
@@ -368,11 +371,11 @@ public sealed class ShowReaderTests : IDisposable
         Assert.Equal(expected, PythonPath.Join(left, right, windows: true));
 
     [Theory]
-    [InlineData(@"C:\s\Song.xsq", "Song")]
-    [InlineData(@"C:\s\a.b.xsq", "a.b")]
-    [InlineData(@"C:\s\.xsq", ".xsq")]
-    [InlineData(@"C:\s\name.", "name.")]
-    public void Stem(string path, string expected) => Assert.Equal(expected, PythonPath.Stem(path));
+    [InlineData("Song.xsq", "Song")]
+    [InlineData("a.b.xsq", "a.b")]
+    [InlineData(".xsq", ".xsq")]
+    [InlineData("name.", "name.")]
+    public void Stem(string name, string expected) => Assert.Equal(expected, PythonPath.Stem(Path.Combine("s", name)));
 
     [Fact]
     public void CodePointOrderPutsAstralAfterPrivateUse() =>
