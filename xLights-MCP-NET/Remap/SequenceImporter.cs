@@ -45,7 +45,7 @@ internal static class SequenceImporter
         XDocument document;
         using (var stream = File.OpenRead(xsqPath))
         {
-            document = LoadXml(stream);
+            document = Lxml.Load(stream);
         }
 
         var root = document.Root!;
@@ -54,11 +54,11 @@ internal static class SequenceImporter
         long durationMs = 0;
         if (head is not null)
         {
-            songTitle = PythonText.Strip(FindText(head, "song") ?? "");
-            artist = PythonText.Strip(FindText(head, "artist") ?? "");
-            var media = FindText(head, "mediaFile");
+            songTitle = PythonText.Strip(Lxml.FindText(head, "song") ?? "");
+            artist = PythonText.Strip(Lxml.FindText(head, "artist") ?? "");
+            var media = Lxml.FindText(head, "mediaFile");
             mediaFile = PythonText.Strip(string.IsNullOrEmpty(media) ? ShowReader.Get(head, "mediaFile") : media);
-            var duration = PythonText.Strip(FindText(head, "sequenceDuration") ?? "");
+            var duration = PythonText.Strip(Lxml.FindText(head, "sequenceDuration") ?? "");
             if (duration.Length > 0 && PythonText.TryParseFloat(duration, out var seconds))
             {
                 double ms = seconds * 1000;
@@ -118,8 +118,8 @@ internal static class SequenceImporter
             ModelEffectCounts = effectCounts,
             TimingTrackNames = timingTracks,
             TotalEffects = totalEffects,
-            PaletteCount = palettes is null ? 0 : LxmlChildCount(palettes),
-            EffectDbCount = effectDb is null ? 0 : LxmlChildCount(effectDb),
+            PaletteCount = palettes is null ? 0 : Lxml.ChildCount(palettes),
+            EffectDbCount = effectDb is null ? 0 : Lxml.ChildCount(effectDb),
         };
         return (sequence, document);
     }
@@ -314,55 +314,10 @@ internal static class SequenceImporter
             using var archive = OpenZip(importPath, out var names);
             int index = names.IndexOf(metadataAsset.ArchivePath);
             var content = ReadEntry(archive.Entries[index], names[index]);
-            metadata = ParseImportedMetadata(LoadXml(new MemoryStream(content)).Root!);
+            metadata = ParseImportedMetadata(Lxml.Load(new MemoryStream(content)).Root!);
         }
 
         return new ImportedPackage(seq, doc, metadata, assets);
-    }
-
-    /// <summary>
-    /// lxml's <c>element.text</c>: the text (CDATA included) before the first child node of any kind, or null when there
-    /// is none.
-    /// </summary>
-    public static string? LxmlText(XElement element)
-    {
-        string? text = null;
-        foreach (var node in element.Nodes())
-        {
-            if (node is not XText t)
-            {
-                break;
-            }
-
-            text += t.Value;
-        }
-
-        return text;
-    }
-
-    /// <summary>lxml's <c>findtext</c>: the first child's text, "" when it has none, null when there is no such child.</summary>
-    private static string? FindText(XElement parent, string name) =>
-        parent.Element(name) is { } child ? LxmlText(child) ?? "" : null;
-
-    /// <summary>lxml's <c>len(element)</c>, which counts comments and processing instructions as well as elements.</summary>
-    private static long LxmlChildCount(XElement element) =>
-        element.Nodes().LongCount(n => n is XElement or XComment or XProcessingInstruction);
-
-    /// <summary>
-    /// Parses as lxml's parser does: whitespace kept, an internal DTD allowed, nothing fetched from the network or disk.
-    /// Upstream reads a package's <c>xlights_rgbeffects.xml</c> without expanding DTD entities; xLights writes none, so
-    /// both are parsed the same way here.
-    /// </summary>
-    private static XDocument LoadXml(Stream stream)
-    {
-        var settings = new XmlReaderSettings
-        {
-            DtdProcessing = DtdProcessing.Parse,
-            XmlResolver = null,
-            MaxCharactersFromEntities = 10_000_000,
-        };
-        using var reader = XmlReader.Create(stream, settings);
-        return XDocument.Load(reader, LoadOptions.PreserveWhitespace);
     }
 
     private static bool IsInside(string path, string folder)

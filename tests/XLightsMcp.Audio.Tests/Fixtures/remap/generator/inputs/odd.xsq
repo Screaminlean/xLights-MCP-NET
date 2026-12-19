@@ -1,0 +1,12 @@
+<!-- before the root --><!DOCTYPE xsequence [<!ENTITY who "Bob &amp; Co">]>
+<xsequence a="café &#10;&#9;&#13;&quot;&lt;&gt;&amp;'" b='x"y'>
+  <head><song> ſequence </song><artist>&who;</artist><mediaFile></mediaFile></head>
+  <ElementEffects>
+    <Element type="model" name="Café"><EffectLayer><Effect ref="0">x &#13; y &gt; ]]&gt; <![CDATA[<raw>]]></Effect></EffectLayer></Element>
+    <Element type="model" name="Gone"/>
+    <Element type="model" name="Gone2"/></ElementEffects>
+  <DisplayElements><Element type="model" name="Gone"/>
+     <Element type="model" name="Café"/>
+  </DisplayElements>
+</xsequence>
+<!-- after the root -->

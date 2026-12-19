@@ -107,9 +107,19 @@ internal static class PythonPath
         char sep = windows ? '\\' : '/';
         if (windows)
         {
-            if (r.StartsWith(@"\\") || (r.Length >= 2 && r[1] == ':'))
+            var rightDrive = WindowsDrive(r);
+            if (rightDrive.Length > 0)
             {
-                return r;
+                var rest = r[rightDrive.Length..];
+                var leftDrive = WindowsDrive(l);
+                if (rest.StartsWith('\\') || !string.Equals(rightDrive, leftDrive, StringComparison.OrdinalIgnoreCase))
+                {
+                    return r;
+                }
+
+                // ntpath.join: a drive-relative path on the same drive continues the left one, in the right one's case.
+                var continued = rightDrive + l[leftDrive.Length..];
+                return rest.Length == 0 ? continued : continued.Length == rightDrive.Length || continued.EndsWith('\\') ? continued + rest : continued + '\\' + rest;
             }
 
             if (r.StartsWith('\\'))
@@ -133,6 +143,24 @@ internal static class PythonPath
     }
 
     public static string Join(string left, string right) => Join(left, right, OperatingSystem.IsWindows());
+
+    /// <summary>The drive of a normalized Windows path: <c>C:</c>, <c>\\server\share</c>, or empty.</summary>
+    private static string WindowsDrive(string path)
+    {
+        if (path.Length >= 2 && path[1] == ':')
+        {
+            return path[..2];
+        }
+
+        if (path.StartsWith(@"\\"))
+        {
+            int share = path.IndexOf('\\', 2);
+            int end = share < 0 ? -1 : path.IndexOf('\\', share + 1);
+            return end < 0 ? path : path[..end];
+        }
+
+        return "";
+    }
 
     /// <summary>pathlib's <c>.stem</c>: the final component without its last suffix (a leading dot isn't one).</summary>
     public static string Stem(string path)
@@ -167,6 +195,173 @@ internal static class PythonPath
     {
         var parts = PosixParts(path);
         return parts.Count == 0 || parts[^1].StartsWith('/') ? "" : parts[^1];
+    }
+
+    /// <summary>
+    /// <c>Path(path).name</c>: the last component, or empty when there is only an anchor (drive, root, UNC share) or
+    /// nothing. On Windows both slashes separate components.
+    /// </summary>
+    public static string Name(string path, bool windows)
+    {
+        if (!windows)
+        {
+            return PosixName(path);
+        }
+
+        var normalized = Normalize(path, windows: true);
+        if (normalized == ".")
+        {
+            return "";
+        }
+
+        string rest = normalized;
+        if (normalized.StartsWith(@"\\"))
+        {
+            // \\server\share\ is the anchor.
+            var parts = normalized[2..].Split('\\');
+            rest = parts.Length > 2 ? string.Join('\\', parts.Skip(2)) : "";
+        }
+        else if (normalized.Length >= 2 && normalized[1] == ':')
+        {
+            rest = normalized[2..];
+        }
+
+        rest = rest.TrimStart('\\');
+        return rest.Length == 0 ? "" : rest[(rest.LastIndexOf('\\') + 1)..];
+    }
+
+    public static string Name(string path) => Name(path, OperatingSystem.IsWindows());
+
+    /// <summary>
+    /// Python 3.13's <c>Path(folder).glob(pattern)</c> for a pattern without <c>**</c>: the paths of the entries
+    /// that match, component by component. A component with <c>*</c>, <c>?</c> or <c>[</c> is matched against the
+    /// folder's entries (hidden ones too; case-insensitively on Windows); any other component is taken as it is, and a
+    /// final one must exist. Folders that can't be read give no matches. An absolute pattern raises, as pathlib does.
+    /// </summary>
+    public static List<string> Glob(string folder, string pattern, bool windows)
+    {
+        var normalized = Normalize(pattern, windows);
+        bool anchored = windows
+            ? normalized.StartsWith('\\') || (normalized.Length >= 2 && normalized[1] == ':')
+            : normalized.StartsWith('/');
+        if (anchored)
+        {
+            throw new NotSupportedException("Non-relative patterns are unsupported");
+        }
+
+        var parts = normalized == "." ? [] : normalized.Split(windows ? '\\' : '/');
+        var paths = new List<string> { folder };
+        for (int i = 0; i < parts.Length; i++)
+        {
+            bool last = i == parts.Length - 1;
+            var part = parts[i];
+            if (part.IndexOfAny(['*', '?', '[']) < 0)
+            {
+                paths = [.. paths.Select(p => Join(p, part, windows))];
+                if (last)
+                {
+                    paths = [.. paths.Where(p => File.Exists(p) || Directory.Exists(p))];
+                }
+
+                continue;
+            }
+
+            var regex = new System.Text.RegularExpressions.Regex(GlobComponentRegex(part),
+                System.Text.RegularExpressions.RegexOptions.Singleline | System.Text.RegularExpressions.RegexOptions.CultureInvariant
+                | (windows ? System.Text.RegularExpressions.RegexOptions.IgnoreCase : 0));
+            var next = new List<string>();
+            foreach (var parent in paths)
+            {
+                IEnumerable<FileSystemInfo> entries;
+                try
+                {
+                    entries = new DirectoryInfo(parent).EnumerateFileSystemInfos().ToList();
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+                {
+                    continue;
+                }
+
+                foreach (var entry in entries)
+                {
+                    if (regex.IsMatch(entry.Name) && (last || Directory.Exists(entry.FullName)))
+                    {
+                        next.Add(Join(parent, entry.Name, windows));
+                    }
+                }
+            }
+
+            paths = next;
+        }
+
+        return paths;
+    }
+
+    public static List<string> Glob(string folder, string pattern) => Glob(folder, pattern, OperatingSystem.IsWindows());
+
+    /// <summary>One pattern component as a whole-name regex, by the rules of Python's <c>fnmatch</c>.</summary>
+    private static string GlobComponentRegex(string pattern)
+    {
+        var sb = new System.Text.StringBuilder("^(?:");
+        int i = 0, n = pattern.Length;
+        while (i < n)
+        {
+            char c = pattern[i++];
+            if (c == '*')
+            {
+                sb.Append(".*");
+            }
+            else if (c == '?')
+            {
+                sb.Append('.');
+            }
+            else if (c == '[')
+            {
+                int j = i;
+                if (j < n && pattern[j] == '!')
+                {
+                    j++;
+                }
+
+                if (j < n && pattern[j] == ']')
+                {
+                    j++;
+                }
+
+                while (j < n && pattern[j] != ']')
+                {
+                    j++;
+                }
+
+                if (j >= n)
+                {
+                    sb.Append(@"\[");
+                    continue;
+                }
+
+                var stuff = pattern[i..j].Replace("\\", "\\\\").Replace("[", "\\[");
+                i = j + 1;
+                if (stuff.Length == 0)
+                {
+                    sb.Append("(?!)");
+                }
+                else if (stuff == "!")
+                {
+                    sb.Append('.');
+                }
+                else
+                {
+                    stuff = stuff[0] == '!' ? "^" + stuff[1..] : stuff[0] == '^' ? "\\" + stuff : stuff;
+                    sb.Append('[').Append(stuff).Append(']');
+                }
+            }
+            else
+            {
+                sb.Append(System.Text.RegularExpressions.Regex.Escape(c.ToString()));
+            }
+        }
+
+        return sb.Append(@")\z").ToString();
     }
 
     /// <summary>

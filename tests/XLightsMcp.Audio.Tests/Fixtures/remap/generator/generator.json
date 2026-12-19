@@ -1,0 +1,397 @@
+[
+ {
+  "name": "minimal",
+  "mappings": [
+   {
+    "imported_name": "Mega Tree",
+    "user_name": "My Tree",
+    "target_face_definition": null
+   }
+  ],
+  "unmatched": [
+   "Arch Left",
+   "Snowflake 1"
+  ],
+  "show": {},
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "output_path": "<SHOW>\\TestSong (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" FrequencyAdjust=\"0\" FrequencyAdjust2=\"0\" LowDefinition=\"0\">\n  <head>\n    <version>2024.10</version>\n    <author>Test Author</author>\n    <author-email/>\n    <author-website/>\n    <song>TestSong</song>\n    <artist>Test Artist</artist>\n    <album/>\n    <MusicURL/>\n    <comment/>\n    <sequenceTiming>25 ms</sequenceTiming>\n    <sequenceType>Media</sequenceType>\n    <mediaFile><SHOW>\\audio.mp3</mediaFile>\n    <sequenceDuration>60.000</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000,C_BUTTON_Palette2=#00FF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n    <ColorPalette>C_BUTTON_Palette1=#0000FF,C_BUTTON_Palette2=#FFFF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_On_Transparency=0,Name=On</Effect>\n    <Effect>E_CHOICE_Chase_Type1=Left-Right,E_SLIDER_Chase_Rotations=10,Name=Chase</Effect>\n    <Effect>E_SLIDER_Twinkle_Count=50,E_SLIDER_Twinkle_Steps=30,Name=Twinkle</Effect>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"model\" name=\"My Tree\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Lyrics\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Lyrics\">\n      <EffectLayer>\n        <Effect label=\"La la la\" startTime=\"0\" endTime=\"2000\"/>\n        <Effect label=\"Do re mi\" startTime=\"2000\" endTime=\"4000\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"My Tree\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"5000\" palette=\"0\"/>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"5000\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"0\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n    </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show/TestSong (remapped 1).xsq"
+  ]
+ },
+ {
+  "name": "basic",
+  "mappings": [
+   {
+    "imported_name": "Arch 1",
+    "user_name": "User & <Arch> \"1\"",
+    "target_face_definition": null
+   }
+  ],
+  "unmatched": [
+   "Mega Tree",
+   " ",
+   "Beats"
+  ],
+  "show": {
+   "Audio/jingle.mp3": "x"
+  },
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "output_path": "<SHOW>\\Jingle Bells & Co (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" ModelBlending=\"true\">\n  <head>\n    <version>2026.21</version>\n    <author>Someone</author>\n    <song>  Jingle Bells &amp; Co <!-- note --> Rock </song>\n    <artist> Bobby </artist>\n    <mediaFile><SHOW>\\jingle.mp3</mediaFile>\n    <sequenceDuration>62.5</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000</ColorPalette>\n    <!-- a comment counts too -->\n    <ColorPalette>C_BUTTON_Palette1=#00FF00</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_SLIDER_Speed=10</Effect>\n    <?xlights something?>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Beats\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"User &amp; &lt;Arch&gt; &quot;1&quot;\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Beats\">\n      <EffectLayer><Effect label=\"1\" startTime=\"0\" endTime=\"500\"/></EffectLayer>\n    </Element>\n    <Element type=\"timing\" name=\"Beats\"/>\n    <Element type=\"timing\" name=\"Lyrics\"/>\n    <Element type=\"model\" name=\"User &amp; &lt;Arch&gt; &quot;1&quot;\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"1000\" palette=\"0\"/>\n        <Effect ref=\"0\" name=\"On\" startTime=\"1000\" endTime=\"2000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer><Effect ref=\"0\" name=\"Bars\" startTime=\"0\" endTime=\"500\" palette=\"0\"/></EffectLayer>\n      <SubModelEffectLayer name=\"Inner\"><Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"9\" palette=\"0\"/></SubModelEffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"User &amp; &lt;Arch&gt; &quot;1&quot;\"><EffectLayer><Effect ref=\"0\" name=\"On\" startTime=\"5\" endTime=\"6\"/></EffectLayer></Element>\n    <Element type=\"model\" name=\"\"><EffectLayer><Effect ref=\"0\" name=\"On\" startTime=\"5\" endTime=\"6\"/></EffectLayer></Element>\n    <Element type=\"other\" name=\"Ignored\"/>\n  </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show/Audio/jingle.mp3",
+   "Show/Jingle Bells & Co (remapped 1).xsq"
+  ]
+ },
+ {
+  "name": "minified",
+  "mappings": [
+   {
+    "imported_name": "A",
+    "user_name": "Renamed A",
+    "target_face_definition": null
+   }
+  ],
+  "unmatched": [
+   "B"
+  ],
+  "show": {
+   "shader.fs": "x"
+  },
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "output_path": "<SHOW>\\Mini (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence>\n  <head>\n    <song>Mini</song>\n    <mediaFile>C:\\Users\\x\\Music\\mini.mp3</mediaFile>\n  </head>\n  <EffectDB>\n    <Effect>E_FILEPICKERCTRL_IFS=<SHOW>\\shader.fs,E_SLIDER_X=1</Effect>\n    <Effect/>\n    <!--c FILEPICKERCTRL_X=<SHOW>\\r.png-->\n    <?pi FILEPICKERCTRL_Y=<SHOW>\\s.png?>\n  </EffectDB>\n  <DisplayElements>\n    <Element type=\"model\" name=\"Renamed A\"/>\n    <!--note-->\n    <?keep me?>\n    <Element type=\"timing\" name=\"B\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"model\" name=\"Renamed A\">\n      <EffectLayer>\n        <Effect ref=\"0\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"timing\" name=\"B\"/>\n  </ElementEffects>\n  <Deep>\n    <d>\n      <d>\n        <d>\n          <d>\n            <d>\n              <d>\n                <d>\n                  <d>\n                    <d>\n                      <d>\n                        <d>\n                          <d>\n                            <d>\n                              <d>\n                                <d>\n                                  <d>\n                                    <d>\n                                      <d>\n                                        <d>\n                                          <d>\n                                            <d>\n                                              <d>\n                                                <d>\n                                                  <d>\n                                                    <d>\n                                                      <d>\n                                                        <d>\n                                                          <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <d>\n                                                            <leaf/>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                            </d>\n                                                          </d>\n                                                        </d>\n                                                      </d>\n                                                    </d>\n                                                  </d>\n                                                </d>\n                                              </d>\n                                            </d>\n                                          </d>\n                                        </d>\n                                      </d>\n                                    </d>\n                                  </d>\n                                </d>\n                              </d>\n                            </d>\n                          </d>\n                        </d>\n                      </d>\n                    </d>\n                  </d>\n                </d>\n              </d>\n            </d>\n          </d>\n        </d>\n      </d>\n    </d>\n  </Deep>\n  <Empty/>\n  <Mixed>t<a><b/></a></Mixed>\n</xsequence>\n",
+  "missing_assets": [
+   "<SHOW>\\r.png",
+   "<SHOW>\\s.png"
+  ],
+  "warnings": [
+   "Effect references missing media: r.png",
+   "Effect references missing media: s.png"
+  ],
+  "files_after": [
+   "Show/Mini (remapped 1).xsq",
+   "Show/shader.fs"
+  ]
+ },
+ {
+  "name": "odd",
+  "mappings": [
+   {
+    "imported_name": "Café",
+    "user_name": "München",
+    "target_face_definition": null
+   }
+  ],
+  "unmatched": [
+   "Gone",
+   "Gone2"
+  ],
+  "show": {},
+  "base_name": null,
+  "fallback": "Odd Fallback",
+  "folder": "Show",
+  "output_path": "<SHOW>\\Odd Fallback (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence a=\"café &#10;&#9;&#13;&quot;&lt;&gt;&amp;'\" b=\"x&quot;y\">\n  <head><song> ſequence </song><artist>Bob &amp; Co</artist><mediaFile/></head>\n  <ElementEffects>\n    <Element type=\"model\" name=\"München\"><EffectLayer><Effect ref=\"0\">x &#13; y &gt; ]]&gt; &lt;raw&gt;</Effect></EffectLayer></Element>\n    </ElementEffects>\n  <DisplayElements><Element type=\"model\" name=\"München\"/>\n  </DisplayElements>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show/Odd Fallback (remapped 1).xsq"
+  ]
+ },
+ {
+  "name": "faces",
+  "mappings": [
+   {
+    "imported_name": "Imported Singer",
+    "user_name": "My Singer",
+    "target_face_definition": "Target Face"
+   },
+   {
+    "imported_name": "Second",
+    "user_name": "Second",
+    "target_face_definition": "Other Face"
+   }
+  ],
+  "unmatched": [],
+  "show": {
+   "song.mp3": "x"
+  },
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "output_path": "<SHOW>\\Faces (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence>\n  <head><song>Faces</song><mediaFile><SHOW>\\song.mp3</mediaFile></head>\n  <EffectDB>\n    <Effect>E_CHOICE_Faces_FaceDefinition=Source Face,Name=Faces</Effect>\n    <Effect>E_CHOICE_Faces_FaceDefinition=Target Face,Name=Faces</Effect>\n    <Effect>Name=Bars,E_CHOICE_Faces_FaceDefinition</Effect>\n    <Effect>E_CHOICE_Faces_FaceDefinition=A,E_CHOICE_Faces_FaceDefinition=B</Effect>\n  <Effect>E_CHOICE_Faces_FaceDefinition=Target Face,Name=Faces</Effect>\n    <Effect>E_CHOICE_Faces_FaceDefinition=Target Face,E_CHOICE_Faces_FaceDefinition=Target Face</Effect>\n  <Effect>E_CHOICE_Faces_FaceDefinition=Other Face,Name=Faces</Effect>\n    <Effect>E_CHOICE_Faces_FaceDefinition=Other Face,E_CHOICE_Faces_FaceDefinition=Other Face</Effect>\n  </EffectDB>\n  <DisplayElements><Element type=\"model\" name=\"My Singer\"/></DisplayElements>\n  <ElementEffects>\n    <Element type=\"model\" name=\"My Singer\">\n      <EffectLayer><Effect ref=\"4\"/><Effect ref=\"4\"/><Effect ref=\"1\"/><Effect ref=\"2\"/><Effect ref=\"x\"/><Effect ref=\"-1\"/><Effect ref=\"99\"/><Effect ref=\"5\"/></EffectLayer>\n      <SubModelEffectLayer name=\"Mouth\"><Effect ref=\"4\"/></SubModelEffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Second\"><EffectLayer><Effect ref=\"6\"/><Effect ref=\"7\"/></EffectLayer></Element>\n    <Element type=\"model\" name=\"Other Model\"><EffectLayer><Effect ref=\"0\"/></EffectLayer></Element>\n  </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show/Faces (remapped 1).xsq",
+   "Show/song.mp3"
+  ]
+ },
+ {
+  "name": "media",
+  "mappings": [],
+  "unmatched": [],
+  "show": {
+   "intro.mp4": "x",
+   "relative.png": "x",
+   "b": "x"
+  },
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "output_path": "<SHOW>\\Media (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence>\n  <head mediaFile=\"/attr/path/attr.mp3\"><song>Media</song><mediaFile>  </mediaFile></head>\n  <EffectDB>\n    <Effect>E_FILEPICKERCTRL_Video_Filename=<SHOW>\\intro.mp4,E_SLIDER_Chase_Rotations=10</Effect>\n    <Effect>E_0FILEPICKERCTRL_Video=C:\\Show\\Videos\\here.mp4,E_FILEPICKERCTRL_IFS=</Effect>\n    <Effect>E_FILEPICKERCTRL_IFS=<SHOW>\\b,E_FILEPICKERCTRL_X=<SHOW>\\relative.png,FILEPICKERCTRL_noequals</Effect>\n    <Effect>E_FILEPICKERCTRL_IFS=<SHOW>\\intro.mp4</Effect>\n    <Effect>E_FILEPICKERCTRL_IFS=<SHOW>\\drive.png,E_FILEPICKERCTRL_Z=/</Effect>\n  </EffectDB>\n</xsequence>\n",
+  "missing_assets": [
+   "C:\\Show\\Videos\\here.mp4",
+   "<SHOW>\\drive.png"
+  ],
+  "warnings": [
+   "Effect references missing media: here.mp4",
+   "Effect references missing media: drive.png"
+  ],
+  "files_after": [
+   "Show/Media (remapped 1).xsq",
+   "Show/b",
+   "Show/intro.mp4",
+   "Show/relative.png"
+  ]
+ },
+ {
+  "name": "generic-title",
+  "mappings": [],
+  "unmatched": [],
+  "show": {},
+  "base_name": null,
+  "fallback": "Imported Filename",
+  "folder": "Show",
+  "output_path": "<SHOW>\\Imported Filename (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" FrequencyAdjust=\"0\" FrequencyAdjust2=\"0\" LowDefinition=\"0\">\n  <head>\n    <version>2024.10</version>\n    <author>Test Author</author>\n    <author-email/>\n    <author-website/>\n    <song>Untitled</song>\n    <artist>Test Artist</artist>\n    <album/>\n    <MusicURL/>\n    <comment/>\n    <sequenceTiming>25 ms</sequenceTiming>\n    <sequenceType>Media</sequenceType>\n    <mediaFile><SHOW>\\audio.mp3</mediaFile>\n    <sequenceDuration>60.000</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000,C_BUTTON_Palette2=#00FF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n    <ColorPalette>C_BUTTON_Palette1=#0000FF,C_BUTTON_Palette2=#FFFF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_On_Transparency=0,Name=On</Effect>\n    <Effect>E_CHOICE_Chase_Type1=Left-Right,E_SLIDER_Chase_Rotations=10,Name=Chase</Effect>\n    <Effect>E_SLIDER_Twinkle_Count=50,E_SLIDER_Twinkle_Steps=30,Name=Twinkle</Effect>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"model\" name=\"Mega Tree\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Arch Left\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Snowflake 1\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Lyrics\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Lyrics\">\n      <EffectLayer>\n        <Effect label=\"La la la\" startTime=\"0\" endTime=\"2000\"/>\n        <Effect label=\"Do re mi\" startTime=\"2000\" endTime=\"4000\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Mega Tree\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"5000\" palette=\"0\"/>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"5000\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"0\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Arch Left\">\n      <EffectLayer>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"0\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Snowflake 1\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"3000\" palette=\"0\"/>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"3000\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n  </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show/Imported Filename (remapped 1).xsq"
+  ]
+ },
+ {
+  "name": "casefold-title",
+  "mappings": [],
+  "unmatched": [],
+  "show": {},
+  "base_name": null,
+  "fallback": "Fallback",
+  "folder": "Show",
+  "output_path": "<SHOW>\\Fallback (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" FrequencyAdjust=\"0\" FrequencyAdjust2=\"0\" LowDefinition=\"0\">\n  <head>\n    <version>2024.10</version>\n    <author>Test Author</author>\n    <author-email/>\n    <author-website/>\n    <song>UNKNOWN</song>\n    <artist>Test Artist</artist>\n    <album/>\n    <MusicURL/>\n    <comment/>\n    <sequenceTiming>25 ms</sequenceTiming>\n    <sequenceType>Media</sequenceType>\n    <mediaFile><SHOW>\\audio.mp3</mediaFile>\n    <sequenceDuration>60.000</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000,C_BUTTON_Palette2=#00FF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n    <ColorPalette>C_BUTTON_Palette1=#0000FF,C_BUTTON_Palette2=#FFFF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_On_Transparency=0,Name=On</Effect>\n    <Effect>E_CHOICE_Chase_Type1=Left-Right,E_SLIDER_Chase_Rotations=10,Name=Chase</Effect>\n    <Effect>E_SLIDER_Twinkle_Count=50,E_SLIDER_Twinkle_Steps=30,Name=Twinkle</Effect>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"model\" name=\"Mega Tree\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Arch Left\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Snowflake 1\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Lyrics\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Lyrics\">\n      <EffectLayer>\n        <Effect label=\"La la la\" startTime=\"0\" endTime=\"2000\"/>\n        <Effect label=\"Do re mi\" startTime=\"2000\" endTime=\"4000\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Mega Tree\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"5000\" palette=\"0\"/>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"5000\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"0\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Arch Left\">\n      <EffectLayer>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"0\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Snowflake 1\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"3000\" palette=\"0\"/>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"3000\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n  </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show/Fallback (remapped 1).xsq"
+  ]
+ },
+ {
+  "name": "empty-title",
+  "mappings": [],
+  "unmatched": [],
+  "show": {},
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "output_path": "<SHOW>\\Sequence (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" FrequencyAdjust=\"0\" FrequencyAdjust2=\"0\" LowDefinition=\"0\">\n  <head>\n    <version>2024.10</version>\n    <author>Test Author</author>\n    <author-email/>\n    <author-website/>\n    <song>  </song>\n    <artist>Test Artist</artist>\n    <album/>\n    <MusicURL/>\n    <comment/>\n    <sequenceTiming>25 ms</sequenceTiming>\n    <sequenceType>Media</sequenceType>\n    <mediaFile><SHOW>\\audio.mp3</mediaFile>\n    <sequenceDuration>60.000</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000,C_BUTTON_Palette2=#00FF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n    <ColorPalette>C_BUTTON_Palette1=#0000FF,C_BUTTON_Palette2=#FFFF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_On_Transparency=0,Name=On</Effect>\n    <Effect>E_CHOICE_Chase_Type1=Left-Right,E_SLIDER_Chase_Rotations=10,Name=Chase</Effect>\n    <Effect>E_SLIDER_Twinkle_Count=50,E_SLIDER_Twinkle_Steps=30,Name=Twinkle</Effect>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"model\" name=\"Mega Tree\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Arch Left\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Snowflake 1\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Lyrics\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Lyrics\">\n      <EffectLayer>\n        <Effect label=\"La la la\" startTime=\"0\" endTime=\"2000\"/>\n        <Effect label=\"Do re mi\" startTime=\"2000\" endTime=\"4000\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Mega Tree\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"5000\" palette=\"0\"/>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"5000\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"0\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Arch Left\">\n      <EffectLayer>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"0\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Snowflake 1\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"3000\" palette=\"0\"/>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"3000\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n  </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show/Sequence (remapped 1).xsq"
+  ]
+ },
+ {
+  "name": "given-base",
+  "mappings": [],
+  "unmatched": [],
+  "show": {},
+  "base_name": "Given",
+  "fallback": null,
+  "folder": "Show",
+  "output_path": "<SHOW>\\Given (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" FrequencyAdjust=\"0\" FrequencyAdjust2=\"0\" LowDefinition=\"0\">\n  <head>\n    <version>2024.10</version>\n    <author>Test Author</author>\n    <author-email/>\n    <author-website/>\n    <song>TestSong</song>\n    <artist>Test Artist</artist>\n    <album/>\n    <MusicURL/>\n    <comment/>\n    <sequenceTiming>25 ms</sequenceTiming>\n    <sequenceType>Media</sequenceType>\n    <mediaFile><SHOW>\\audio.mp3</mediaFile>\n    <sequenceDuration>60.000</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000,C_BUTTON_Palette2=#00FF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n    <ColorPalette>C_BUTTON_Palette1=#0000FF,C_BUTTON_Palette2=#FFFF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_On_Transparency=0,Name=On</Effect>\n    <Effect>E_CHOICE_Chase_Type1=Left-Right,E_SLIDER_Chase_Rotations=10,Name=Chase</Effect>\n    <Effect>E_SLIDER_Twinkle_Count=50,E_SLIDER_Twinkle_Steps=30,Name=Twinkle</Effect>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"model\" name=\"Mega Tree\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Arch Left\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Snowflake 1\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Lyrics\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Lyrics\">\n      <EffectLayer>\n        <Effect label=\"La la la\" startTime=\"0\" endTime=\"2000\"/>\n        <Effect label=\"Do re mi\" startTime=\"2000\" endTime=\"4000\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Mega Tree\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"5000\" palette=\"0\"/>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"5000\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"0\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Arch Left\">\n      <EffectLayer>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"0\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Snowflake 1\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"3000\" palette=\"0\"/>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"3000\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n  </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show/Given (remapped 1).xsq"
+  ]
+ },
+ {
+  "name": "numbering",
+  "mappings": [],
+  "unmatched": [],
+  "show": {
+   "Song (remapped 1).xsq": "x",
+   "Song (remapped 3).xsq": "x",
+   "song (remapped 9).xsq": "x",
+   "Song (remapped ٤).xsq": "x",
+   "Song (remapped 5).xsq/inner.txt": "x",
+   "Song (remapped 7).xsq.bak": "x",
+   "Song (remapped 8) extra.xsq": "x",
+   "Other (remapped 20).xsq": "x"
+  },
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "output_path": "<SHOW>\\Song (remapped 6).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" FrequencyAdjust=\"0\" FrequencyAdjust2=\"0\" LowDefinition=\"0\">\n  <head>\n    <version>2024.10</version>\n    <author>Test Author</author>\n    <author-email/>\n    <author-website/>\n    <song>Song</song>\n    <artist>Test Artist</artist>\n    <album/>\n    <MusicURL/>\n    <comment/>\n    <sequenceTiming>25 ms</sequenceTiming>\n    <sequenceType>Media</sequenceType>\n    <mediaFile><SHOW>\\audio.mp3</mediaFile>\n    <sequenceDuration>60.000</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000,C_BUTTON_Palette2=#00FF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n    <ColorPalette>C_BUTTON_Palette1=#0000FF,C_BUTTON_Palette2=#FFFF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_On_Transparency=0,Name=On</Effect>\n    <Effect>E_CHOICE_Chase_Type1=Left-Right,E_SLIDER_Chase_Rotations=10,Name=Chase</Effect>\n    <Effect>E_SLIDER_Twinkle_Count=50,E_SLIDER_Twinkle_Steps=30,Name=Twinkle</Effect>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"model\" name=\"Mega Tree\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Arch Left\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Snowflake 1\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Lyrics\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Lyrics\">\n      <EffectLayer>\n        <Effect label=\"La la la\" startTime=\"0\" endTime=\"2000\"/>\n        <Effect label=\"Do re mi\" startTime=\"2000\" endTime=\"4000\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Mega Tree\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"5000\" palette=\"0\"/>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"5000\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"0\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Arch Left\">\n      <EffectLayer>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"0\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Snowflake 1\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"3000\" palette=\"0\"/>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"3000\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n  </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show/Other (remapped 20).xsq",
+   "Show/Song (remapped 1).xsq",
+   "Show/Song (remapped 3).xsq",
+   "Show/Song (remapped 5).xsq/inner.txt",
+   "Show/Song (remapped 6).xsq",
+   "Show/Song (remapped 7).xsq.bak",
+   "Show/Song (remapped 8) extra.xsq",
+   "Show/Song (remapped ٤).xsq",
+   "Show/song (remapped 9).xsq"
+  ]
+ },
+ {
+  "name": "glob-chars",
+  "mappings": [],
+  "unmatched": [],
+  "show": {
+   "Song [Live] (remapped 1).xsq": "x"
+  },
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "output_path": "<SHOW>\\Song [Live] (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" FrequencyAdjust=\"0\" FrequencyAdjust2=\"0\" LowDefinition=\"0\">\n  <head>\n    <version>2024.10</version>\n    <author>Test Author</author>\n    <author-email/>\n    <author-website/>\n    <song>Song [Live]</song>\n    <artist>Test Artist</artist>\n    <album/>\n    <MusicURL/>\n    <comment/>\n    <sequenceTiming>25 ms</sequenceTiming>\n    <sequenceType>Media</sequenceType>\n    <mediaFile><SHOW>\\audio.mp3</mediaFile>\n    <sequenceDuration>60.000</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000,C_BUTTON_Palette2=#00FF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n    <ColorPalette>C_BUTTON_Palette1=#0000FF,C_BUTTON_Palette2=#FFFF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_On_Transparency=0,Name=On</Effect>\n    <Effect>E_CHOICE_Chase_Type1=Left-Right,E_SLIDER_Chase_Rotations=10,Name=Chase</Effect>\n    <Effect>E_SLIDER_Twinkle_Count=50,E_SLIDER_Twinkle_Steps=30,Name=Twinkle</Effect>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"model\" name=\"Mega Tree\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Arch Left\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Snowflake 1\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Lyrics\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Lyrics\">\n      <EffectLayer>\n        <Effect label=\"La la la\" startTime=\"0\" endTime=\"2000\"/>\n        <Effect label=\"Do re mi\" startTime=\"2000\" endTime=\"4000\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Mega Tree\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"5000\" palette=\"0\"/>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"5000\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"0\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Arch Left\">\n      <EffectLayer>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"0\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Snowflake 1\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"3000\" palette=\"0\"/>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"3000\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n  </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show/Song [Live] (remapped 1).xsq"
+  ]
+ },
+ {
+  "name": "glob-star",
+  "mappings": [],
+  "unmatched": [],
+  "show": {
+   "Bestest (remapped 6).xsq": "x"
+  },
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "error": "[Errno 22] Invalid argument: '<SHOW>\\\\Best* (remapped 1).xsq'",
+  "error_type": "OSError",
+  "files_after": [
+   "Show/Bestest (remapped 6).xsq"
+  ]
+ },
+ {
+  "name": "colon-title",
+  "mappings": [],
+  "unmatched": [],
+  "show": {},
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "output_path": "<SHOW>\\Star Wars: Live (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" FrequencyAdjust=\"0\" FrequencyAdjust2=\"0\" LowDefinition=\"0\">\n  <head>\n    <version>2024.10</version>\n    <author>Test Author</author>\n    <author-email/>\n    <author-website/>\n    <song>Star Wars: Live</song>\n    <artist>Test Artist</artist>\n    <album/>\n    <MusicURL/>\n    <comment/>\n    <sequenceTiming>25 ms</sequenceTiming>\n    <sequenceType>Media</sequenceType>\n    <mediaFile><SHOW>\\audio.mp3</mediaFile>\n    <sequenceDuration>60.000</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000,C_BUTTON_Palette2=#00FF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n    <ColorPalette>C_BUTTON_Palette1=#0000FF,C_BUTTON_Palette2=#FFFF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_On_Transparency=0,Name=On</Effect>\n    <Effect>E_CHOICE_Chase_Type1=Left-Right,E_SLIDER_Chase_Rotations=10,Name=Chase</Effect>\n    <Effect>E_SLIDER_Twinkle_Count=50,E_SLIDER_Twinkle_Steps=30,Name=Twinkle</Effect>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"model\" name=\"Mega Tree\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Arch Left\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Snowflake 1\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Lyrics\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Lyrics\">\n      <EffectLayer>\n        <Effect label=\"La la la\" startTime=\"0\" endTime=\"2000\"/>\n        <Effect label=\"Do re mi\" startTime=\"2000\" endTime=\"4000\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Mega Tree\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"5000\" palette=\"0\"/>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"5000\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"0\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Arch Left\">\n      <EffectLayer>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"0\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Snowflake 1\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"3000\" palette=\"0\"/>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"3000\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n  </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show/Star Wars"
+  ]
+ },
+ {
+  "name": "subfolder-title",
+  "mappings": [],
+  "unmatched": [],
+  "show": {
+   "AC/DC (remapped 1).xsq": "x"
+  },
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "output_path": "<SHOW>\\AC\\DC (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" FrequencyAdjust=\"0\" FrequencyAdjust2=\"0\" LowDefinition=\"0\">\n  <head>\n    <version>2024.10</version>\n    <author>Test Author</author>\n    <author-email/>\n    <author-website/>\n    <song>AC/DC</song>\n    <artist>Test Artist</artist>\n    <album/>\n    <MusicURL/>\n    <comment/>\n    <sequenceTiming>25 ms</sequenceTiming>\n    <sequenceType>Media</sequenceType>\n    <mediaFile><SHOW>\\audio.mp3</mediaFile>\n    <sequenceDuration>60.000</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000,C_BUTTON_Palette2=#00FF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n    <ColorPalette>C_BUTTON_Palette1=#0000FF,C_BUTTON_Palette2=#FFFF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_On_Transparency=0,Name=On</Effect>\n    <Effect>E_CHOICE_Chase_Type1=Left-Right,E_SLIDER_Chase_Rotations=10,Name=Chase</Effect>\n    <Effect>E_SLIDER_Twinkle_Count=50,E_SLIDER_Twinkle_Steps=30,Name=Twinkle</Effect>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"model\" name=\"Mega Tree\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Arch Left\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Snowflake 1\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Lyrics\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Lyrics\">\n      <EffectLayer>\n        <Effect label=\"La la la\" startTime=\"0\" endTime=\"2000\"/>\n        <Effect label=\"Do re mi\" startTime=\"2000\" endTime=\"4000\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Mega Tree\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"5000\" palette=\"0\"/>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"5000\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"0\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Arch Left\">\n      <EffectLayer>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"0\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Snowflake 1\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"3000\" palette=\"0\"/>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"3000\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n  </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show/AC/DC (remapped 1).xsq"
+  ]
+ },
+ {
+  "name": "missing-subfolder",
+  "mappings": [],
+  "unmatched": [],
+  "show": {},
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "error": "[Errno 2] No such file or directory: '<SHOW>\\\\Nope\\\\DC (remapped 1).xsq'",
+  "error_type": "FileNotFoundError",
+  "files_after": []
+ },
+ {
+  "name": "parent-title",
+  "mappings": [],
+  "unmatched": [],
+  "show": {},
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "output_path": "<SHOW>\\..\\Outside (remapped 1).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" FrequencyAdjust=\"0\" FrequencyAdjust2=\"0\" LowDefinition=\"0\">\n  <head>\n    <version>2024.10</version>\n    <author>Test Author</author>\n    <author-email/>\n    <author-website/>\n    <song>../Outside</song>\n    <artist>Test Artist</artist>\n    <album/>\n    <MusicURL/>\n    <comment/>\n    <sequenceTiming>25 ms</sequenceTiming>\n    <sequenceType>Media</sequenceType>\n    <mediaFile><SHOW>\\audio.mp3</mediaFile>\n    <sequenceDuration>60.000</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000,C_BUTTON_Palette2=#00FF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n    <ColorPalette>C_BUTTON_Palette1=#0000FF,C_BUTTON_Palette2=#FFFF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_On_Transparency=0,Name=On</Effect>\n    <Effect>E_CHOICE_Chase_Type1=Left-Right,E_SLIDER_Chase_Rotations=10,Name=Chase</Effect>\n    <Effect>E_SLIDER_Twinkle_Count=50,E_SLIDER_Twinkle_Steps=30,Name=Twinkle</Effect>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"model\" name=\"Mega Tree\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Arch Left\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Snowflake 1\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Lyrics\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Lyrics\">\n      <EffectLayer>\n        <Effect label=\"La la la\" startTime=\"0\" endTime=\"2000\"/>\n        <Effect label=\"Do re mi\" startTime=\"2000\" endTime=\"4000\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Mega Tree\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"5000\" palette=\"0\"/>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"5000\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"0\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Arch Left\">\n      <EffectLayer>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"0\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Snowflake 1\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"3000\" palette=\"0\"/>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"3000\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n  </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Outside (remapped 1).xsq"
+  ]
+ },
+ {
+  "name": "rooted-title",
+  "mappings": [],
+  "unmatched": [],
+  "show": {},
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show",
+  "error": "Non-relative patterns are unsupported",
+  "error_type": "NotImplementedError",
+  "files_after": []
+ },
+ {
+  "name": "bracket-folder",
+  "mappings": [],
+  "unmatched": [],
+  "show": {
+   "Song (remapped 2).xsq": "x"
+  },
+  "base_name": null,
+  "fallback": null,
+  "folder": "Show [x]",
+  "output_path": "<SHOW>\\Song (remapped 3).xsq",
+  "output": "<?xml version='1.0' encoding='utf-8'?>\n<xsequence BaseChannel=\"0\" ChanCtrlBasic=\"0\" ChanCtrlColor=\"0\" FixedPointTiming=\"1\" FrequencyAdjust=\"0\" FrequencyAdjust2=\"0\" LowDefinition=\"0\">\n  <head>\n    <version>2024.10</version>\n    <author>Test Author</author>\n    <author-email/>\n    <author-website/>\n    <song>Song</song>\n    <artist>Test Artist</artist>\n    <album/>\n    <MusicURL/>\n    <comment/>\n    <sequenceTiming>25 ms</sequenceTiming>\n    <sequenceType>Media</sequenceType>\n    <mediaFile><SHOW>\\audio.mp3</mediaFile>\n    <sequenceDuration>60.000</sequenceDuration>\n  </head>\n  <ColorPalettes>\n    <ColorPalette>C_BUTTON_Palette1=#FF0000,C_BUTTON_Palette2=#00FF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n    <ColorPalette>C_BUTTON_Palette1=#0000FF,C_BUTTON_Palette2=#FFFF00,C_CHECKBOX_Palette1=1,C_CHECKBOX_Palette2=1</ColorPalette>\n  </ColorPalettes>\n  <EffectDB>\n    <Effect>E_TEXTCTRL_Eff_On_End=100,E_TEXTCTRL_Eff_On_Start=100,E_TEXTCTRL_On_Transparency=0,Name=On</Effect>\n    <Effect>E_CHOICE_Chase_Type1=Left-Right,E_SLIDER_Chase_Rotations=10,Name=Chase</Effect>\n    <Effect>E_SLIDER_Twinkle_Count=50,E_SLIDER_Twinkle_Steps=30,Name=Twinkle</Effect>\n  </EffectDB>\n  <DisplayElements>\n    <Element collapsed=\"0\" type=\"model\" name=\"Mega Tree\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Arch Left\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"model\" name=\"Snowflake 1\" visible=\"1\"/>\n    <Element collapsed=\"0\" type=\"timing\" name=\"Lyrics\" visible=\"1\"/>\n  </DisplayElements>\n  <ElementEffects>\n    <Element type=\"timing\" name=\"Lyrics\">\n      <EffectLayer>\n        <Effect label=\"La la la\" startTime=\"0\" endTime=\"2000\"/>\n        <Effect label=\"Do re mi\" startTime=\"2000\" endTime=\"4000\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Mega Tree\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"5000\" palette=\"0\"/>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"5000\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n      <EffectLayer>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"0\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Arch Left\">\n      <EffectLayer>\n        <Effect ref=\"1\" name=\"Chase\" startTime=\"0\" endTime=\"10000\" palette=\"1\"/>\n      </EffectLayer>\n    </Element>\n    <Element type=\"model\" name=\"Snowflake 1\">\n      <EffectLayer>\n        <Effect ref=\"0\" name=\"On\" startTime=\"0\" endTime=\"3000\" palette=\"0\"/>\n        <Effect ref=\"2\" name=\"Twinkle\" startTime=\"3000\" endTime=\"10000\" palette=\"0\"/>\n      </EffectLayer>\n    </Element>\n  </ElementEffects>\n</xsequence>\n",
+  "missing_assets": [],
+  "warnings": [],
+  "files_after": [
+   "Show [x]/Song (remapped 2).xsq",
+   "Show [x]/Song (remapped 3).xsq"
+  ]
+ }
+]

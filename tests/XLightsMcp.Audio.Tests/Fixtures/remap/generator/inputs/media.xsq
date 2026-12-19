@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsequence>
+  <head mediaFile="/attr/path/attr.mp3"><song>Media</song><mediaFile>  </mediaFile></head>
+  <EffectDB>
+    <Effect>E_FILEPICKERCTRL_Video_Filename=/Users/x/Videos/intro.mp4,E_SLIDER_Chase_Rotations=10</Effect>
+    <Effect>E_0FILEPICKERCTRL_Video=C:\Show\Videos\here.mp4,E_FILEPICKERCTRL_IFS=</Effect>
+    <Effect>E_FILEPICKERCTRL_IFS=/a/b/,E_FILEPICKERCTRL_X= relative.png ,FILEPICKERCTRL_noequals</Effect>
+    <Effect>E_FILEPICKERCTRL_IFS=/a/b/intro.mp4</Effect>
+    <Effect>E_FILEPICKERCTRL_IFS=D:/elsewhere/C:drive.png,E_FILEPICKERCTRL_Z=/</Effect>
+  </EffectDB>
+</xsequence>

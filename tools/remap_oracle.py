@@ -2,14 +2,18 @@
 
 Run from the repo root, with the Python server in reference_material/xlights-mcp-server:
 
-    uv run --no-project --python 3.13 --with "lxml==6.1.3" --with "pydantic==2.14.3" python tools/remap_oracle.py [importer] [matcher]
+    uv run --no-project --python 3.13 --with "lxml==6.1.3" --with "pydantic==2.14.3" python tools/remap_oracle.py [importer] [matcher] [generator]
 
-With no section named, both are made. The importer's zips get new timestamps each time, so leave it out unless its
+With no section named, all are made. The importer's zips get new timestamps each time, so leave it out unless its
 cases change.
 
 Builds sequences and zip packages in tests/XLightsMcp.Audio.Tests/Fixtures/remap/importer/inputs, runs upstream's
 import_package on each against a fresh show folder, and writes importer.json: the result or the error, and the files
 left in the show folder. Paths are written with <SHOW>, <ROOT> and <DRIVE> in place of the temporary folders.
+
+Then builds sequences for the generator, runs generate_remapped_sequence on each with given mappings, unmatched models
+and show folder files, and generator.json gets the file written (bytes as text, the show folder as <SHOW>), the missing
+media and warnings, or the error, and the files left in the show folder.
 
 Then builds random (seeded) and hand-made matching cases: the imported sequence's models with optional package metadata
 and effect counts, the user's models and groups, a threshold and overrides. Each runs through upstream's
@@ -30,14 +34,21 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "reference_material" / "xlights-mcp-server" / "src"))
 import random  # noqa: E402
+import re  # noqa: E402
 
-from xlights_mcp.remapper.importer import import_package  # noqa: E402
+from xlights_mcp.remapper.generator import generate_remapped_sequence  # noqa: E402
+from xlights_mcp.remapper.importer import import_package, parse_xsq  # noqa: E402
 from xlights_mcp.remapper.matcher import (  # noqa: E402
     build_candidates_from_import,
     build_candidates_from_user_show,
     match_models,
 )
-from xlights_mcp.remapper.models import ImportedModelMeta  # noqa: E402
+from xlights_mcp.remapper.models import (  # noqa: E402
+    ImportedModelMeta,
+    MappingReport,
+    ModelMapping,
+    UnmatchedModel,
+)
 from xlights_mcp.xlights.models import LightModel, ModelGroup  # noqa: E402
 
 FIXTURES = REPO / "tests" / "XLightsMcp.Audio.Tests" / "Fixtures" / "remap"
@@ -423,10 +434,168 @@ def build_matcher_cases() -> list[dict]:
     return results
 
 
+# --- generator ---
+
+GEN_INPUTS = FIXTURES / "generator" / "inputs"
+
+MINIFIED = (
+    '<xsequence><head><song>Mini</song><mediaFile>C:\\Users\\x\\Music\\mini.mp3</mediaFile></head>'
+    '<EffectDB><Effect>E_FILEPICKERCTRL_IFS=/a/b/shader.fs,E_SLIDER_X=1</Effect><Effect/><!--c FILEPICKERCTRL_X=/q/r.png-->'
+    '<?pi FILEPICKERCTRL_Y=/q/s.png?></EffectDB>'
+    '<DisplayElements><Element type="model" name="A"/><!--note--><Element type="model" name="B"/><?keep me?>'
+    '<Element type="timing" name="B"/></DisplayElements>'
+    '<ElementEffects><Element type="model" name="A"><EffectLayer><Effect ref="0"/></EffectLayer></Element>'
+    '<Element type="model" name="B"><EffectLayer/></Element><Element type="timing" name="B"/></ElementEffects>'
+    '<Deep>' + "<d>" * 70 + "<leaf/>" + "</d>" * 70 + '</Deep><Empty></Empty><Mixed>t<a><b/></a></Mixed></xsequence>'
+)
+
+ODD = """<!-- before the root --><!DOCTYPE xsequence [<!ENTITY who "Bob &amp; Co">]>
+<xsequence a="caf\u00e9 &#10;&#9;&#13;&quot;&lt;&gt;&amp;'" b='x"y'>
+  <head><song> \u017fequence </song><artist>&who;</artist><mediaFile></mediaFile></head>
+  <ElementEffects>
+    <Element type="model" name="Caf\u00e9"><EffectLayer><Effect ref="0">x &#13; y &gt; ]]&gt; <![CDATA[<raw>]]></Effect></EffectLayer></Element>
+    <Element type="model" name="Gone"/>
+    <Element type="model" name="Gone2"/></ElementEffects>
+  <DisplayElements><Element type="model" name="Gone"/>
+     <Element type="model" name="Caf\u00e9"/>
+  </DisplayElements>
+</xsequence>
+<!-- after the root -->
+"""
+
+FACES = """<?xml version="1.0" encoding="UTF-8"?>
+<xsequence>
+  <head><song>Faces</song><mediaFile>song.mp3</mediaFile></head>
+  <EffectDB>
+    <Effect>E_CHOICE_Faces_FaceDefinition=Source Face,Name=Faces</Effect>
+    <Effect>E_CHOICE_Faces_FaceDefinition=Target Face,Name=Faces</Effect>
+    <Effect>Name=Bars,E_CHOICE_Faces_FaceDefinition</Effect>
+    <Effect>E_CHOICE_Faces_FaceDefinition=A,E_CHOICE_Faces_FaceDefinition=B</Effect>
+  </EffectDB>
+  <DisplayElements><Element type="model" name="Imported Singer"/></DisplayElements>
+  <ElementEffects>
+    <Element type="model" name="Imported Singer">
+      <EffectLayer><Effect ref="0"/><Effect ref=" 0 "/><Effect ref="1"/><Effect ref="2"/><Effect ref="x"/><Effect ref="-1"/><Effect ref="99"/><Effect ref="3"/></EffectLayer>
+      <SubModelEffectLayer name="Mouth"><Effect ref="0"/></SubModelEffectLayer>
+    </Element>
+    <Element type="model" name="Second"><EffectLayer><Effect ref="0"/><Effect ref="3"/></EffectLayer></Element>
+    <Element type="model" name="Other Model"><EffectLayer><Effect ref="0"/></EffectLayer></Element>
+  </ElementEffects>
+</xsequence>
+"""
+
+MEDIA = """<?xml version="1.0" encoding="UTF-8"?>
+<xsequence>
+  <head mediaFile="/attr/path/attr.mp3"><song>Media</song><mediaFile>  </mediaFile></head>
+  <EffectDB>
+    <Effect>E_FILEPICKERCTRL_Video_Filename=/Users/x/Videos/intro.mp4,E_SLIDER_Chase_Rotations=10</Effect>
+    <Effect>E_0FILEPICKERCTRL_Video=C:\\Show\\Videos\\here.mp4,E_FILEPICKERCTRL_IFS=</Effect>
+    <Effect>E_FILEPICKERCTRL_IFS=/a/b/,E_FILEPICKERCTRL_X= relative.png ,FILEPICKERCTRL_noequals</Effect>
+    <Effect>E_FILEPICKERCTRL_IFS=/a/b/intro.mp4</Effect>
+    <Effect>E_FILEPICKERCTRL_IFS=D:/elsewhere/C:drive.png,E_FILEPICKERCTRL_Z=/</Effect>
+  </EffectDB>
+</xsequence>
+"""
+
+
+def generator_cases() -> list[dict]:
+    minimal = (FIXTURES / "upstream" / "minimal_sequence.xsq").read_text(encoding="utf-8")
+    basic = (INPUTS / "basic.xsq").read_text(encoding="utf-8")
+
+    def mapping(imported, user, face=None):
+        return {"imported_name": imported, "user_name": user, "target_face_definition": face}
+
+    def case(name, text, mappings=(), unmatched=(), show=None, base_name=None, fallback=None, folder="Show",
+             title=None):
+        if title is not None:
+            text = re.sub("<song>.*?</song>", f"<song>{title}</song>", text, count=1)
+        return {"name": name, "text": text, "mappings": list(mappings), "unmatched": list(unmatched),
+                "show": show or {}, "base_name": base_name, "fallback": fallback, "folder": folder}
+
+    return [
+        case("minimal", minimal, [mapping("Mega Tree", "My Tree")], ["Arch Left", "Snowflake 1"]),
+        case("basic", basic, [mapping("Arch 1", 'User & <Arch> "1"')], ["Mega Tree", " ", "Beats"],
+             {"Audio/jingle.mp3": "x"}),
+        case("minified", MINIFIED, [mapping("A", "Renamed A")], ["B"], {"shader.fs": "x"}),
+        case("odd", ODD, [mapping("Caf\u00e9", "M\u00fcnchen")], ["Gone", "Gone2"], fallback="Odd Fallback"),
+        case("faces", FACES,
+             [mapping("Imported Singer", "My Singer", "Target Face"), mapping("Second", "Second", "Other Face")],
+             show={"song.mp3": "x"}),
+        case("media", MEDIA, show={"intro.mp4": "x", "relative.png": "x", "b": "x"}),
+        case("generic-title", minimal, fallback="Imported Filename", title="Untitled"),
+        case("casefold-title", minimal, fallback="Fallback", title="UNKNOWN"),
+        case("empty-title", minimal, title="  "),
+        case("given-base", minimal, base_name="Given"),
+        case("numbering", minimal, title="Song", show={
+            "Song (remapped 1).xsq": "x", "Song (remapped 3).xsq": "x", "song (remapped 9).xsq": "x",
+            "Song (remapped \u0664).xsq": "x", "Song (remapped 5).xsq/inner.txt": "x", "Song (remapped 7).xsq.bak": "x",
+            "Song (remapped 8) extra.xsq": "x", "Other (remapped 20).xsq": "x"}),
+        case("glob-chars", minimal, title="Song [Live]", show={"Song [Live] (remapped 1).xsq": "x"}),
+        case("glob-star", minimal, title="Best*", show={"Bestest (remapped 6).xsq": "x"}),
+        case("colon-title", minimal, title="Star Wars: Live"),
+        case("subfolder-title", minimal, title="AC/DC", show={"AC/DC (remapped 1).xsq": "x"}),
+        case("missing-subfolder", minimal, title="Nope/DC"),
+        case("parent-title", minimal, title="../Outside"),
+        case("rooted-title", minimal, title="/Rooted"),
+        case("bracket-folder", minimal, title="Song", folder="Show [x]", show={"Song (remapped 2).xsq": "x"}),
+    ]
+
+
+def run_generator_case(case: dict, work: Path) -> dict:
+    root_dir = work / case["name"]
+    show = root_dir / case["folder"]
+    show.mkdir(parents=True)
+    for rel, text in case["show"].items():
+        (show / rel).parent.mkdir(parents=True, exist_ok=True)
+        (show / rel).write_text(text, encoding="utf-8", newline="")
+    source = GEN_INPUTS / f"{case['name']}.xsq"
+    source.write_bytes(case["text"].encode("utf-8"))
+    out = {k: v for k, v in case.items() if k != "text"}
+    show_text = str(show)
+
+    def clean(value: str) -> str:
+        # Error messages show the path as a repr, with backslashes doubled.
+        return value.replace(show_text.replace("\\", "\\\\"), "<SHOW>").replace(show_text, "<SHOW>")
+
+    try:
+        _, root = parse_xsq(source)
+        report = MappingReport.model_construct(
+            mappings=[ModelMapping(rule="exact_name", **m) for m in case["mappings"]],
+            unmatched_imported=[UnmatchedModel(name=n, source="imported") for n in case["unmatched"]],
+        )
+        path, missing, warnings = generate_remapped_sequence(
+            root, report, show, base_name=case["base_name"], fallback_name=case["fallback"]
+        )
+        out["output_path"] = clean(str(path))
+        out["output"] = clean(path.read_bytes().decode("utf-8"))
+        out["missing_assets"] = [clean(m) for m in missing]
+        out["warnings"] = warnings
+    except Exception as e:  # noqa: BLE001 - recorded for the test
+        out["error"] = clean(str(e))
+        out["error_type"] = type(e).__name__
+    out["files_after"] = sorted(
+        str(p.relative_to(root_dir)).replace("\\", "/") for p in root_dir.rglob("*") if p.is_file()
+    )
+    return out
+
+
+def build_generator_cases() -> None:
+    shutil.rmtree(GEN_INPUTS, ignore_errors=True)
+    GEN_INPUTS.mkdir(parents=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        results = [run_generator_case(c, Path(tmp)) for c in generator_cases()]
+    (FIXTURES / "generator" / "generator.json").write_text(
+        json.dumps(results, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    for r in results:
+        print("generator", r["name"], r.get("output_path") or f"{r['error_type']}: {r['error']}")
+
+
 def main() -> None:
-    sections = sys.argv[1:] or ["importer", "matcher"]
+    sections = sys.argv[1:] or ["importer", "matcher", "generator"]
     if "matcher" in sections:
         build_matcher_cases()
+    if "generator" in sections:
+        build_generator_cases()
     if "importer" not in sections:
         return
     cases = build_inputs()

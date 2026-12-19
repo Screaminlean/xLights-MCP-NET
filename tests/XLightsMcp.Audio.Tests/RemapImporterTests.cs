@@ -262,7 +262,7 @@ public sealed class RemapImporterTests : IDisposable
         var data = new TheoryData<string>();
         foreach (var item in Oracle())
         {
-            data.Add(item["name"]!.GetValue<string>());
+            data.Add(item!["name"]!.GetValue<string>());
         }
 
         return data;

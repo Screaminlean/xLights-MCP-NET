@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsequence>
+  <head><song>Faces</song><mediaFile>song.mp3</mediaFile></head>
+  <EffectDB>
+    <Effect>E_CHOICE_Faces_FaceDefinition=Source Face,Name=Faces</Effect>
+    <Effect>E_CHOICE_Faces_FaceDefinition=Target Face,Name=Faces</Effect>
+    <Effect>Name=Bars,E_CHOICE_Faces_FaceDefinition</Effect>
+    <Effect>E_CHOICE_Faces_FaceDefinition=A,E_CHOICE_Faces_FaceDefinition=B</Effect>
+  </EffectDB>
+  <DisplayElements><Element type="model" name="Imported Singer"/></DisplayElements>
+  <ElementEffects>
+    <Element type="model" name="Imported Singer">
+      <EffectLayer><Effect ref="0"/><Effect ref=" 0 "/><Effect ref="1"/><Effect ref="2"/><Effect ref="x"/><Effect ref="-1"/><Effect ref="99"/><Effect ref="3"/></EffectLayer>
+      <SubModelEffectLayer name="Mouth"><Effect ref="0"/></SubModelEffectLayer>
+    </Element>
+    <Element type="model" name="Second"><EffectLayer><Effect ref="0"/><Effect ref="3"/></EffectLayer></Element>
+    <Element type="model" name="Other Model"><EffectLayer><Effect ref="0"/></EffectLayer></Element>
+  </ElementEffects>
+</xsequence>
