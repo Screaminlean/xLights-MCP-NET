@@ -1,6 +1,6 @@
 name: Release
 
-# Push a version tag (for example v1.0.0) to build a draft release.
+# Push a version tag (for example v1.0.0) to build a draft release with Windows and Linux (x64) zips.
 # The tag must match <Var-Version> in xLights-MCP-NET.csproj, and CHANGELOG.md must have a section for it.
 
 on:
@@ -20,6 +20,8 @@ concurrency:
 jobs:
   release:
     runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     timeout-minutes: 20
     defaults:
       run:
@@ -105,3 +107,63 @@ jobs:
             --verify-tag `
             --title 'xLights-MCP-NET ${{ steps.version.outputs.version }}' `
             --notes-file release-notes.md
+
+  linux:
+    # Runs after the draft exists. The zip is made on Linux so that it records the binary as executable.
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Publish linux-x64
+        run: |
+          dotnet publish xLights-MCP-NET/xLights-MCP-NET.csproj --configuration Release --runtime linux-x64 --output publish/linux-x64
+          chmod +x publish/linux-x64/xLights-MCP-NET
+
+      - name: Check that the server starts
+        shell: python
+        run: |
+          import json, subprocess
+          server = subprocess.Popen(["publish/linux-x64/xLights-MCP-NET"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+          server.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+              "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "release", "version": "1"}}}) + "\n")
+          server.stdin.flush()
+          info = json.loads(server.stdout.readline())["result"]["serverInfo"]
+          server.stdin.close()
+          server.wait(timeout=60)
+          print(info)
+          assert info["version"] == "${{ needs.release.outputs.version }}", info
+
+      - name: Package
+        id: package
+        run: |
+          name="xLights-MCP-NET-${{ needs.release.outputs.version }}-linux-x64"
+          mkdir -p dist
+          cp README.md CHANGELOG.md publish/linux-x64/
+          # Python's zipfile records each file's permissions, so unzip restores the executable bit.
+          (cd publish/linux-x64 && python3 -m zipfile -c "../../dist/$name.zip" *)
+          (cd dist && sha256sum "$name.zip" > "$name.zip.sha256")
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Attest build provenance
+        if: github.event.repository.visibility == 'public'
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            publish/linux-x64/xLights-MCP-NET
+            publish/linux-x64/XLightsMcp.Soxr.dll
+            dist/${{ steps.package.outputs.name }}.zip
+
+      - name: Add to the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload '${{ github.ref_name }}' \
+            "dist/${{ steps.package.outputs.name }}.zip" \
+            "dist/${{ steps.package.outputs.name }}.zip.sha256"

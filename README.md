@@ -26,6 +26,13 @@ It must be published separately for each platform. The project supports:
 
 To support more platforms, add them to the project's `<RuntimeIdentifiers />` element.
 
+## Download
+
+Each [release](https://github.com/Screaminlean/xLights-MCP-NET/releases/latest) has a zip for Windows (`win-x64`)
+and one for Linux (`linux-x64`). Unzip it anywhere and keep the files together: the server needs
+`XLightsMcp.Soxr.dll` beside it. On Linux, use `unzip`, which keeps the server marked as executable. For other
+platforms, build the executable as below.
+
 ## Building the executable
 
 Publish for your platform, for example on Windows x64:

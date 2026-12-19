@@ -142,10 +142,11 @@ Releases are built by the `Release` workflow (`.github/workflows/release.yml`) w
    ```
 
 The workflow checks that the tag matches the project version and that the changelog has a section for it, runs the
-tests, publishes the self-contained `win-x64` executable, and creates a **draft** release. The draft has a zip of the
-executable with the resampler library, licences, README and CHANGELOG, plus a SHA-256 checksum and, while the
-repository is public, a build provenance attestation. The release notes come from the version's changelog section.
-Check the draft on GitHub, then publish it.
+tests, publishes the self-contained `win-x64` executable, and creates a **draft** release. A second job then publishes
+the `linux-x64` executable on Linux, checks that it starts and reports the version, and adds it to the draft. Each zip
+holds the executable with the resampler library, licences, README and CHANGELOG, and comes with a SHA-256 checksum and,
+while the repository is public, a build provenance attestation. The release notes come from the version's changelog
+section. Wait for both jobs to finish, check the draft on GitHub, then publish it.
 
 If the workflow fails, delete the tag (`git push --delete origin v1.2.3` and `git tag -d v1.2.3`), fix the problem,
 and tag again.

@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using ModelContextProtocol.Protocol;
 using XLightsMcp.Audio.Caching;
 using XLightsMcp.Config;
 using XLightsMcp.Tools;
@@ -35,8 +36,9 @@ builder.Services.AddSingleton(sp =>
 });
 
 // Add the MCP services: the transport to use (stdio) and the tools to register.
+// The SDK would report the four-part assembly version (1.0.0.0); clients see <Var-Version> instead.
 builder.Services
-    .AddMcpServer()
+    .AddMcpServer(options => options.ServerInfo = new Implementation { Name = "xLights-MCP-NET", Version = ServerVersion.Value })
     .WithStdioServerTransport()
     .WithRequestFilters(filters => filters.AddCallToolFilter(ToolResults.Filter))
     .WithTools<ShowTools>(PythonOutput.SerializerOptions)

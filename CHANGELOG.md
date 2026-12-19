@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Linux (`linux-x64`) release zip, built and checked on Linux alongside the Windows one.
+
+### Fixed
+
+- The server reported its version to MCP clients as `1.0.0.0`; it now reports `1.0.0`.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added
