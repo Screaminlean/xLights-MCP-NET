@@ -504,8 +504,23 @@ internal static class PythonJson
 
     private static bool IsContinuation(byte c) => (c & 0xC0) == 0x80;
 
-    /// <summary>CPython's UTF-8 decoder with the surrogatepass error handler.</summary>
-    private static int[] DecodeUtf8(ReadOnlySpan<byte> s)
+    /// <summary>
+    /// <c>bytes.decode('utf-8')</c> with the default (strict) error handler, which also rejects encoded surrogates.
+    /// Throws <see cref="DecodeException"/> with Python's message.
+    /// </summary>
+    public static string DecodeUtf8Strict(ReadOnlySpan<byte> s)
+    {
+        var sb = new System.Text.StringBuilder(s.Length);
+        foreach (int c in DecodeUtf8(s, surrogatePass: false))
+        {
+            sb.Append(char.ConvertFromUtf32(c));
+        }
+
+        return sb.ToString();
+    }
+
+    /// <summary>CPython's UTF-8 decoder, by default with the surrogatepass error handler.</summary>
+    private static int[] DecodeUtf8(ReadOnlySpan<byte> s, bool surrogatePass = true)
     {
         var points = new List<int>(s.Length);
         int i = 0;
@@ -610,7 +625,7 @@ internal static class PythonJson
             }
 
             // surrogatepass: an encoded surrogate (ED A0..BF 80..BF) decodes to the surrogate itself.
-            if (left >= 3 && (c & 0xF0) == 0xE0 && IsContinuation(s[i + 1]) && IsContinuation(s[i + 2]))
+            if (surrogatePass && left >= 3 && (c & 0xF0) == 0xE0 && IsContinuation(s[i + 1]) && IsContinuation(s[i + 2]))
             {
                 int cp = ((c & 0x0F) << 12) | ((s[i + 1] & 0x3F) << 6) | (s[i + 2] & 0x3F);
                 if (cp is >= 0xD800 and <= 0xDFFF)

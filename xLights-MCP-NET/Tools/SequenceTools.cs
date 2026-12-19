@@ -1,15 +1,20 @@
 using System.ComponentModel;
+using System.Text.Json;
 using System.Text.Json.Nodes;
+using ModelContextProtocol;
 using ModelContextProtocol.Server;
 using XLightsMcp.Audio;
 using XLightsMcp.Audio.Caching;
 using XLightsMcp.Config;
+using XLightsMcp.Remap;
+using XLightsMcp.Show;
 using XLightsMcp.Sequencer;
 
 namespace XLightsMcp.Tools;
 
 /// <summary>
-/// Sequence generation, mirroring upstream's <c>create_sequence</c> and <c>preview_plan</c>.
+/// Sequence generation and remapping, mirroring upstream's <c>create_sequence</c>, <c>preview_plan</c> and
+/// <c>remap_sequence</c>.
 /// Parameter names are snake_case because the SDK publishes them as written, and clients expect upstream's names.
 /// </summary>
 internal class SequenceTools(AnalysisCache cache, ConfigStore store)
@@ -86,6 +91,103 @@ internal class SequenceTools(AnalysisCache cache, ConfigStore store)
 
         return AudioTools.Run("Sequence preview", () => SequenceEngine.Preview(path, showPath, () => Analyze(path)));
     }
+
+    [McpServerTool(Name = "remap_sequence")]
+    [Description(
+        "Import a sequence from a different show layout and remap it to your models. " +
+        "Accepts a .xsq file or .zip package from the xLights community. Automatically matches imported models to " +
+        "your show's models using name similarity, model type, and pixel count. Generates a new .xsq with effects " +
+        "remapped to your layout.")]
+    public JsonObject RemapSequence(
+        [Description("Path to the .xsq or .zip file to import.")] string import_path,
+        [Description(
+            "Optional dict mapping imported model names to your model names. These take precedence over automatic " +
+            "matching.")]
+        Dictionary<string, string>? overrides = null,
+        [Description(
+            "Similarity threshold for pixel count matching (0.0-1.0). Default 0.70 means models must have at least " +
+            "70% pixel count similarity.")]
+        double pixel_threshold = 0.70,
+        [Description(
+            "Which show folder to import into (e.g., \"christmas\", \"halloween\"). If omitted and multiple shows " +
+            "exist, returns available shows so you can ask the user which one to use.")]
+        string? show_name = null)
+    {
+        var importFile = PythonPath.Expand(import_path);
+        if (!File.Exists(importFile) && !Directory.Exists(importFile))
+        {
+            return Remapped(RemapResult.Failure($"File not found: {importFile}"));
+        }
+
+        var ext = PythonText.Lower(PythonPath.Suffix(PythonPath.Name(importFile)));
+        if (ext is not (".xsq" or ".zip"))
+        {
+            return Remapped(RemapResult.Failure($"Unsupported file type: {ext}. Use .xsq or .zip."));
+        }
+
+        var (showPath, problem) = ResolveShow(show_name);
+        if (problem is not null)
+        {
+            return problem;
+        }
+
+        ShowConfig show;
+        try
+        {
+            show = ShowReader.LoadShowConfig(showPath!);
+        }
+        catch (Exception ex)
+        {
+            return Remapped(RemapResult.Failure($"Failed to load show config: {ex.Message}"));
+        }
+
+        if (show.Models.Count == 0 && show.ModelGroups.Count == 0)
+        {
+            return Remapped(RemapResult.Failure("No models found in user's active show."));
+        }
+
+        ImportedPackage package;
+        try
+        {
+            package = SequenceImporter.ImportPackage(importFile, showPath!);
+        }
+        catch (Exception ex) when (ex is not McpException)
+        {
+            return Remapped(RemapResult.Failure(ex.Message));
+        }
+
+        if (package.Sequence.ModelNames.Count == 0)
+        {
+            return Remapped(RemapResult.Failure("Imported sequence contains no models with effects."));
+        }
+
+        // Candidates that fail upstream's validation (a blank name) raise, as upstream's do, so the call errors.
+        var user = ModelMatcher.CandidatesFromUserShow(show.Models, show.ModelGroups);
+        var imported = ModelMatcher.CandidatesFromImport(
+            package.Sequence.ModelNames, package.Metadata, package.Sequence.ModelEffectCounts);
+        var report = ModelMatcher.MatchModels(imported, user, pixel_threshold, overrides ?? [],
+            importedSource: importFile, hasImportedMetadata: package.Metadata is not null,
+            timingTracksPreserved: package.Sequence.TimingTrackNames.Count, extractedAssets: package.Assets);
+
+        string outputPath;
+        try
+        {
+            (outputPath, var missing, var warnings) = SequenceGenerator.Generate(
+                package.Document.Root!, report, showPath!, fallbackName: PythonPath.Stem(importFile));
+            report.MissingAssets = missing;
+            report.Warnings.AddRange(warnings);
+        }
+        catch (Exception ex) when (ex is not McpException)
+        {
+            return Remapped(RemapResult.Failure($"Failed to generate remapped sequence: {ex.Message}"));
+        }
+
+        return Remapped(new RemapResult(true, outputPath, report));
+    }
+
+    /// <summary>A RemapResult as upstream's <c>model_dump()</c>, with floats kept as floats.</summary>
+    private static JsonObject Remapped(RemapResult result) =>
+        JsonNode.Parse(JsonSerializer.Serialize(result, PythonOutput.SerializerOptions))!.AsObject();
 
     private SongAnalysis Analyze(string path) =>
         SongAnalyzer.ToSongAnalysis(path, AudioTools.Core(cache, path, store.Current.Audio.SampleRate));

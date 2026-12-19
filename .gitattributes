@@ -1,0 +1,3 @@
+# The remap reference inputs are read byte for byte.
+tests/XLightsMcp.Audio.Tests/Fixtures/remap/importer/inputs/** binary
+tests/XLightsMcp.Audio.Tests/Fixtures/remap/generator/inputs/** binary

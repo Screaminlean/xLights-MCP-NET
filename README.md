@@ -102,6 +102,7 @@ Refer to the VS Code or Visual Studio documentation for more information on conf
 | `get_energy_profile` | Loudness curve, bass/mid/high energy and spectral features over time |
 | `create_sequence` | Writes a new `.xsq` sequence for a song into a show folder, with effects on every model; never overwrites an existing sequence |
 | `preview_plan` | The song's sections, tempo and duration, and the show's model and controller counts, without writing a file |
+| `remap_sequence` | Imports a `.xsq` or `.zip` package made for another layout and writes a copy with its effects moved onto your models, with a report of what matched |
 | `fpp_status` | Whether the Falcon Pi Player (FPP) can be reached, and its current state: version, playlist, scheduler |
 | `fpp_upload_sequence` | Uploads an `.fseq` sequence, and optionally its audio file, to FPP |
 | `fpp_list_playlists` | The playlists on FPP |
@@ -114,6 +115,18 @@ Lyrics aren't available either, so `create_sequence` sequences singing-face mode
 `create_sequence` builds each sequence in three layers: a background effect for each section, movement that changes
 with the bars, and accents on the beats in loud sections. Models in the same xLights group get the same effects.
 A song always produces the same sequence for the same show.
+
+`remap_sequence` matches the imported sequence's models to yours by manual overrides, then the same name, shared
+words, the same model type with a similar pixel count, and finally the closest pixel count. Singing-face models are
+only matched to singing-face models. Models that don't match are left out of the copy, and timing tracks are kept.
+The copy is written to the show folder as `<song> (remapped N).xsq`, so the original is untouched. A `.zip` package's
+sequence, layout, media and shader files are extracted into the show folder, skipping any file that's already there
+and anything that would land outside the folder; its own `xlights_rgbeffects.xml`, when it has one, supplies the
+model types and pixel counts used for matching. Media paths in the copy are pointed at files of the same name in the
+show folder, and the report lists any that aren't there.
+As in the Python server, a song title containing `[`, `]`, `:` or `/` names the copy badly: brackets make each run
+overwrite the earlier `(remapped 1)`, a colon hides the copy in an NTFS stream of a file named after the part before
+it, and a slash puts it in a subfolder. Rename such a sequence's song in xLights before remapping it.
 
 Results are cached in `~/.xlights-mcp-net/audio_cache`, so asking about the same song again is instant.
 The cache is keyed by the audio file's contents, so an edited file is analyzed again.

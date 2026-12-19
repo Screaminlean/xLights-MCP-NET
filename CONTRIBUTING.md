@@ -71,8 +71,8 @@ a notice to `THIRD-PARTY-NOTICES.md` for any code ported from another project.
 ### Unit tests
 
 `tests/XLightsMcp.Audio.Tests` holds unit tests that need no xLights, FPP or Python installation. They cover the
-audio analysis against librosa reference output, the show and sequence readers, sequence generation against the
-Python server's own `.xsq` output, the FPP client against fake servers, and the result formatting. CI runs them on
+audio analysis against librosa reference output, the show and sequence readers, sequence generation and remapping
+against the Python server's own output, the FPP client against fake servers, and the result formatting. CI runs them on
 Windows and Linux for every push and pull request.
 
 ```powershell
