@@ -200,11 +200,22 @@ internal sealed class WhisperModel
         /// <summary>Tokens fed so far.</summary>
         public int Length => _length;
 
+        /// <summary>Empties the key/value cache, keeping the audio's cross-attention keys and values.</summary>
+        public void Reset() => _length = 0;
+
         /// <summary>Feeds <paramref name="tokens"/> after those already fed and returns their logits (tokens × vocab).</summary>
-        public float[] Step(ReadOnlySpan<int> tokens)
+        public float[] Step(ReadOnlySpan<int> tokens) => Step(tokens, null, null, logits: true)!;
+
+        /// <summary>
+        /// Feeds <paramref name="tokens"/> as <see cref="Step(ReadOnlySpan{int})"/> does. For each (layer, head) in
+        /// <paramref name="heads"/>, the matching array of <paramref name="crossScores"/> (tokens × 1500) receives that
+        /// head's cross-attention scores before the softmax, the <c>qk</c> openai-whisper's hooks collect for word
+        /// timings. Without <paramref name="logits"/> the final projection onto the vocabulary is skipped.
+        /// </summary>
+        public float[]? Step(ReadOnlySpan<int> tokens, (int Layer, int Head)[]? heads, float[][]? crossScores, bool logits)
         {
             var m = _m;
-            int s = tokens.Length, d = m.Dims.TextState, heads = m.Dims.TextHeads;
+            int s = tokens.Length, d = m.Dims.TextState, headCount = m.Dims.TextHeads;
             if (s == 0 || _length + s > m.TextContext)
             {
                 throw new ArgumentException($"The decoder holds 1 to {m.TextContext} tokens.", nameof(tokens));
@@ -236,18 +247,36 @@ internal sealed class WhisperModel
                 var v = Linear(n, s, d, m.W(a + ".v_proj.weight"), m.W(a + ".v_proj.bias"), d);
                 Array.Copy(k, 0, _selfK[l], (long)_length * d, (long)s * d);
                 Array.Copy(v, 0, _selfV[l], (long)_length * d, (long)s * d);
-                var att = Attend(q, s, _selfK[l], _selfV[l], _length + s, d, heads, causalBase: _length);
+                var att = Attend(q, s, _selfK[l], _selfV[l], _length + s, d, headCount, causalBase: _length);
                 AddInPlace(h, Linear(att, s, d, m.W(a + ".out_proj.weight"), m.W(a + ".out_proj.bias"), d));
 
                 a = p + "encoder_attn";
                 n = LayerNorm(h, s, d, m.W(a + "_layer_norm.weight"), m.W(a + "_layer_norm.bias"));
                 q = Linear(n, s, d, m.W(a + ".q_proj.weight"), m.W(a + ".q_proj.bias"), d);
-                att = Attend(q, s, _crossK[l], _crossV[l], AudioContext, d, heads, causalBase: -1);
+                float[]?[]? capture = null;
+                if (heads is not null && crossScores is not null)
+                {
+                    for (int i = 0; i < heads.Length; i++)
+                    {
+                        if (heads[i].Layer == l)
+                        {
+                            capture ??= new float[]?[headCount];
+                            capture[heads[i].Head] = crossScores[i];
+                        }
+                    }
+                }
+
+                att = Attend(q, s, _crossK[l], _crossV[l], AudioContext, d, headCount, causalBase: -1, capture);
                 AddInPlace(h, Linear(att, s, d, m.W(a + ".out_proj.weight"), m.W(a + ".out_proj.bias"), d));
                 m.Mlp(h, s, d, p);
             }
 
             _length += s;
+            if (!logits)
+            {
+                return null;
+            }
+
             var o = LayerNorm(h, s, d, m.W("model.decoder.layer_norm.weight"), m.W("model.decoder.layer_norm.bias"));
             return Linear(o, s, d, emb, m._zeroVocab, m.Vocab);
         }
@@ -255,9 +284,9 @@ internal sealed class WhisperModel
         /// <summary>
         /// Scaled dot-product attention of queries (sq, dim) over the first <paramref name="sk"/> keys and values;
         /// with <paramref name="causalBase"/> ≥ 0, query i sees keys 0 to causalBase + i, as <c>is_causal</c> does
-        /// for a cached decoder.
+        /// for a cached decoder. A head with an array in <paramref name="capture"/> copies its scores there, (sq × sk).
         /// </summary>
-        private static float[] Attend(float[] q, int sq, float[] k, float[] v, int sk, int dim, int heads, int causalBase)
+        private static float[] Attend(float[] q, int sq, float[] k, float[] v, int sk, int dim, int heads, int causalBase, float[]?[]? capture = null)
         {
             int hd = dim / heads;
             var o = Pinned((long)sq * dim);
@@ -273,6 +302,11 @@ internal sealed class WhisperModel
                     float dot = Dot(qi, k.AsSpan(j * dim + off, hd)) * scale;
                     scores[j] = dot;
                     max = MathF.Max(max, dot);
+                }
+
+                if (capture?[head] is { } scoresOut)
+                {
+                    scores.AsSpan(0, keys).CopyTo(scoresOut.AsSpan(i * sk, keys));
                 }
 
                 float sum = 0;

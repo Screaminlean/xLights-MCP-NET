@@ -195,10 +195,16 @@ internal static unsafe class WhisperAudio
     /// <summary>
     /// <c>pad_or_trim(mel[:, start:start + 3000], 3000)</c>: one window of a spectrogram, zero-filled past its end.
     /// </summary>
-    public static float[] MelWindow(float[] mel, int frames, int start)
+    public static float[] MelWindow(float[] mel, int frames, int start) => MelWindow(mel, frames, start, frames - start);
+
+    /// <summary>
+    /// <c>pad_or_trim(mel[:, start:start + count], 3000)</c>: <paramref name="count"/> frames of a spectrogram from
+    /// <paramref name="start"/>, zero-filled to a whole window.
+    /// </summary>
+    public static float[] MelWindow(float[] mel, int frames, int start, int count)
     {
         var w = new float[WhisperModel.Mels * WhisperModel.Frames];
-        int count = Math.Clamp(frames - start, 0, WhisperModel.Frames);
+        count = Math.Clamp(Math.Min(count, frames - start), 0, WhisperModel.Frames);
         for (int m = 0; m < WhisperModel.Mels; m++)
         {
             Array.Copy(mel, (long)m * frames + start, w, m * WhisperModel.Frames, count);
