@@ -7,6 +7,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Singing faces, as in the Python server: for a show with singing-face models, `create_sequence` transcribes the
+  song's lyrics with OpenAI's Whisper (`base`), ported to .NET, from the vocals stem (`Vocals`) and the whole song
+  (`Full Mix Vocals`). Without `vocal_assignments` it returns the singing-face models and vocal tracks so the AI
+  client can ask which track each model sings, and writes no file. With them, each vocal track becomes a timing track
+  of words and mouth shapes, and each singing-face model gets a background effect for each section and a Faces effect
+  that follows its track. The model (290 MB) is downloaded from Hugging Face on first use to
+  `~/.xlights-mcp-net/models/whisper` and checked against a fixed SHA-256.
+- `XLightsMcp.Swr.dll`, a port of part of FFmpeg's libswresample under the GNU LGPL, ships beside the executable. It
+  prepares audio for Whisper exactly as FFmpeg does for the Python server.
+
+### Changed
+
+- `create_sequence` takes about 30 seconds longer for a 3-minute song when the show has singing-face models, because
+  the lyrics are transcribed on every call, as in the Python server. For those shows it separates the vocals stem even
+  when `enable_stems` is `false`, as the Python server does.
+- Where Whisper retries a stretch of the song with randomness, this server uses a fixed seed, so a song always gives
+  the same lyrics; the Python server's lyrics for those stretches change from run to run.
+
 ## [1.3.0] - 2026-12-20
 
 ### Added

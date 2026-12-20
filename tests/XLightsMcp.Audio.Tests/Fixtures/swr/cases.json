@@ -1,0 +1,68 @@
+{
+ "ffmpeg": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+ "cases": [
+  {
+   "name": "s48k_a",
+   "rate": 48000,
+   "channels": 2,
+   "samples": 48001,
+   "output_samples": 16000
+  },
+  {
+   "name": "s48k_b",
+   "rate": 48000,
+   "channels": 2,
+   "samples": 48002,
+   "output_samples": 16001
+  },
+  {
+   "name": "s48k_c",
+   "rate": 48000,
+   "channels": 2,
+   "samples": 48003,
+   "output_samples": 16001
+  },
+  {
+   "name": "s44k",
+   "rate": 44100,
+   "channels": 2,
+   "samples": 44137,
+   "output_samples": 16014
+  },
+  {
+   "name": "m22k",
+   "rate": 22050,
+   "channels": 1,
+   "samples": 22051,
+   "output_samples": 16000
+  },
+  {
+   "name": "s32k",
+   "rate": 32000,
+   "channels": 2,
+   "samples": 32005,
+   "output_samples": 16003
+  },
+  {
+   "name": "m8k",
+   "rate": 8000,
+   "channels": 1,
+   "samples": 8003,
+   "output_samples": 16006
+  },
+  {
+   "name": "m44056",
+   "rate": 44056,
+   "channels": 1,
+   "samples": 44061,
+   "output_samples": 16002
+  },
+  {
+   "name": "m16k",
+   "rate": 16000,
+   "channels": 1,
+   "samples": 16007,
+   "output_samples": 16007
+  }
+ ]
+}

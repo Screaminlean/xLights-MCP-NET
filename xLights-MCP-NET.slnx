@@ -4,4 +4,5 @@
   </Folder>
   <Project Path="xLights-MCP-NET/xLights-MCP-NET.csproj" />
   <Project Path="XLightsMcp.Soxr/XLightsMcp.Soxr.csproj" />
+  <Project Path="XLightsMcp.Swr/XLightsMcp.Swr.csproj" />
 </Solution>

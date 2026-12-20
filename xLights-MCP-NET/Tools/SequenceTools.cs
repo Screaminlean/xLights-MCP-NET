@@ -6,6 +6,7 @@ using ModelContextProtocol;
 using ModelContextProtocol.Server;
 using XLightsMcp.Audio;
 using XLightsMcp.Audio.Caching;
+using XLightsMcp.Audio.Lyrics;
 using XLightsMcp.Audio.Separation;
 using XLightsMcp.Config;
 using XLightsMcp.Remap;
@@ -19,7 +20,8 @@ namespace XLightsMcp.Tools;
 /// <c>remap_sequence</c>.
 /// Parameter names are snake_case because the SDK publishes them as written, and clients expect upstream's names.
 /// </summary>
-internal class SequenceTools(AnalysisCache cache, ConfigStore store, DemucsModelStore models, ILogger<SequenceTools>? logger = null)
+internal class SequenceTools(
+    AnalysisCache cache, ConfigStore store, DemucsModelStore models, WhisperModelStore whisper, ILogger<SequenceTools>? logger = null)
 {
     private static readonly string[] Modes = ["auto", "guided", "template"];
 
@@ -36,16 +38,16 @@ internal class SequenceTools(AnalysisCache cache, ConfigStore store, DemucsModel
         [Description("Optional theme hint (e.g., \"christmas\", \"halloween\", \"energetic\")")] string? theme = null,
         [Description(
             "Optional mapping of model names to vocal track names. Use {\"all\": \"<track_name>\"} to assign one track " +
-            "to all singing models, or map individual models like {\"Snowman\": \"Vocals\"}. " +
-            "Lyrics aren't available in this server, so singing models are sequenced as regular props.")]
+            "to all singing models, or map individual models like {\"Snowman\": \"Vocals\", \"Bulb Blue\": \"Full Mix Vocals\"}. " +
+            "If omitted and singing models are detected, returns available models and tracks so you can prompt the user " +
+            "for assignments.")]
         Dictionary<string, string>? vocal_assignments = null,
         [Description(
             "Which show folder to generate the sequence in (e.g., \"christmas\", \"halloween\"). If omitted and " +
             "multiple shows exist, returns available shows so you can ask the user which one to use.")]
         string? show_name = null)
     {
-        // palette_hint and vocal_assignments are accepted for compatibility; upstream doesn't use the first, and the
-        // second needs lyrics.
+        // palette_hint is accepted for compatibility; upstream doesn't use it.
         var path = PythonPath.Expand(mp3_path);
         if (!File.Exists(path) && !Directory.Exists(path))
         {
@@ -64,7 +66,7 @@ internal class SequenceTools(AnalysisCache cache, ConfigStore store, DemucsModel
         }
 
         return AudioTools.Run("Sequence generation",
-            () => SequenceEngine.Generate(path, showPath, mode, theme, () => Analyze(path)));
+            () => SequenceEngine.Generate(path, showPath, mode, theme, () => Analyze(path), vocal_assignments, () => VocalTracks(path)));
     }
 
     [McpServerTool(Name = "preview_plan", ReadOnly = true, Idempotent = true)]
@@ -193,6 +195,13 @@ internal class SequenceTools(AnalysisCache cache, ConfigStore store, DemucsModel
 
     /// <summary>Upstream <c>full_analysis</c>, stems included when <c>audio.enable_stems</c> is on.</summary>
     private SongAnalysis Analyze(string path) => AudioTools.FullAnalysis(cache, store, models, path, logger);
+
+    /// <summary>The song's vocal tracks, loading Whisper once for both.</summary>
+    private List<LyricTrack> VocalTracks(string path)
+    {
+        var model = new Lazy<WhisperModel>(() => whisper.LoadBase());
+        return LyricsExtractor.TryExtractVocalTracks(path, () => model.Value, () => models.LoadHtDemucs(), logger);
+    }
 
     /// <summary>
     /// Upstream <c>_resolve_show</c>: the named show, or the only one configured. Otherwise an error, or a request to

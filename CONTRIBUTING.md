@@ -62,8 +62,9 @@ fixtures; each script's docstring gives the command to run it.
 
 ## Licences
 
-The project is MIT-licensed, apart from `XLightsMcp.Soxr`, the resampler, which is a port of libsoxr and LGPL. Keep
-any code derived from copyleft sources in a separate, replaceable library like it, never in the main executable. Add
+The project is MIT-licensed, apart from the two resamplers, which are LGPL: `XLightsMcp.Soxr`, a port of libsoxr, and
+`XLightsMcp.Swr`, a port of part of FFmpeg's libswresample. Keep any code derived from copyleft sources in a separate,
+replaceable library like them, never in the main executable. Add
 a notice to `THIRD-PARTY-NOTICES.md` for any code ported from another project.
 
 ## Validation
@@ -71,8 +72,8 @@ a notice to `THIRD-PARTY-NOTICES.md` for any code ported from another project.
 ### Unit tests
 
 `tests/XLightsMcp.Audio.Tests` holds unit tests that need no xLights, FPP or Python installation. They cover the
-audio analysis against librosa reference output, stem separation against Demucs (on a small random model in the
-released model's format), the show and sequence readers, sequence generation and remapping against the Python server's
+audio analysis against librosa reference output, stem separation against Demucs and lyrics against openai-whisper
+(each on a small random model in the released model's format), the show and sequence readers, sequence generation and remapping against the Python server's
 own output, the FPP client against fake servers, and the result formatting. CI runs them on
 Windows and Linux for every push and pull request.
 
@@ -148,7 +149,7 @@ Releases are built by the `Release` workflow (`.github/workflows/release.yml`) w
 The workflow checks that the tag matches the project version and that the changelog has a section for it, runs the
 tests, publishes the self-contained `win-x64` executable, and creates a **draft** release. A second job then publishes
 the `linux-x64` executable on Linux, checks that it starts and reports the version, and adds it to the draft. Each zip
-holds the executable with the resampler library, licences, README and CHANGELOG, and comes with a SHA-256 checksum and,
+holds the executable with the resampler libraries, licences, README and CHANGELOG, and comes with a SHA-256 checksum and,
 while the repository is public, a build provenance attestation. The release notes come from the version's changelog
 section. Wait for both jobs to finish, check the draft on GitHub, then publish it.
 

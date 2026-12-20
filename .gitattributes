@@ -4,3 +4,7 @@ tests/XLightsMcp.Audio.Tests/Fixtures/remap/generator/inputs/** binary
 
 # The stem separation model and reference audio are raw floats.
 tests/XLightsMcp.Audio.Tests/Fixtures/separation/** binary
+
+# Whisper's vocabulary and the lyrics model fixtures are read byte for byte.
+xLights-MCP-NET/Audio/Lyrics/multilingual.tiktoken binary
+tests/XLightsMcp.Audio.Tests/Fixtures/whisper/** binary

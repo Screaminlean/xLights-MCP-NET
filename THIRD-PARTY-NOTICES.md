@@ -1,6 +1,6 @@
 # Third-party notices
 
-xLights-MCP-NET is licensed under the MIT License (see `LICENSE`), except for the resampler library described below. It includes or derives from the following work.
+xLights-MCP-NET is licensed under the MIT License (see `LICENSE`), except for the two resampler libraries described below. It includes or derives from the following work.
 
 ## XLightsMcp.Soxr (GNU LGPL 2.1 or later)
 
@@ -14,6 +14,19 @@ The library's complete source code is in the `XLightsMcp.Soxr` folder of this pr
 It is shipped as a separate file beside the executable, not bundled into it, so you can replace it with your own modified build: build `XLightsMcp.Soxr` with the same assembly name and public API, and put your `XLightsMcp.Soxr.dll` in its place.
 
 libsoxr: https://sourceforge.net/projects/soxr/
+
+## XLightsMcp.Swr (GNU LGPL 2.1 or later)
+
+`XLightsMcp.Swr.dll` is a C# port of part of FFmpeg 9.0.2's libswresample: the default downmix to mono, the resampler and the conversion to 16-bit samples. It is used so that audio prepared for lyrics transcription matches what FFmpeg gives Whisper. Because it is derived from libswresample, this library alone is licensed under the GNU Lesser General Public License, version 2.1 or any later version.
+The full licence text is in `COPYING.Swr.LGPL`, shipped beside the DLL.
+
+    libswresample  Copyright (c) 2004-2026 Michael Niedermayer and the FFmpeg developers
+    C# port        Copyright (c) 2026 Screaminlean
+
+The library's complete source code is in the `XLightsMcp.Swr` folder of this project's source.
+It is shipped as a separate file beside the executable, not bundled into it, so you can replace it with your own modified build: build `XLightsMcp.Swr` with the same assembly name and public API, and put your `XLightsMcp.Swr.dll` in its place.
+
+FFmpeg: https://ffmpeg.org/
 
 ## xLights MCP Server (MIT)
 
@@ -114,6 +127,68 @@ Before separating, songs are brought to the model's sample rate with a port of j
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 julius: https://github.com/adefossez/julius
+
+## OpenAI Whisper and tiktoken (MIT)
+
+Lyrics port the inference code of openai-whisper 20250625: the model, its log-mel spectrogram, its tokenizer, and its transcription loop with word timings. The tokenizer's vocabulary, `multilingual.tiktoken`, is included in the program unchanged, and its byte-pair encoding follows tiktoken's.
+
+openai-whisper:
+
+    MIT License
+
+    Copyright (c) 2022 OpenAI
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+tiktoken: the same licence, Copyright (c) 2022 OpenAI, Shantanu Jain.
+
+The trained model weights are not part of this program. They are downloaded on first use from OpenAI's Hugging Face page (openai/whisper-base), which holds the same weights openai-whisper downloads. OpenAI releases the Whisper weights under the MIT licence.
+
+openai-whisper: https://github.com/openai/whisper
+tiktoken: https://github.com/openai/tiktoken
+
+## zlib (zlib License)
+
+`ZlibDeflate.cs` is an altered C# port of zlib 1.3.2's deflate compressor at its default level. It only measures how large zlib's output would be, which Whisper's transcription loop checks; it is not the original zlib.
+
+    Copyright (C) 1995-2026 Jean-loup Gailly and Mark Adler
+
+    This software is provided 'as-is', without any express or implied
+    warranty.  In no event will the authors be held liable for any damages
+    arising from the use of this software.
+
+    Permission is granted to anyone to use this software for any purpose,
+    including commercial applications, and to alter it and redistribute it
+    freely, subject to the following restrictions:
+
+    1. The origin of this software must not be misrepresented; you must not
+       claim that you wrote the original software. If you use this software
+       in a product, an acknowledgment in the product documentation would be
+       appreciated but is not required.
+    2. Altered source versions must be plainly marked as such, and must not be
+       misrepresented as being the original software.
+    3. This notice may not be removed or altered from any source distribution.
+
+    Jean-loup Gailly        Mark Adler
+    jloup@gzip.org          madler@alumni.caltech.edu
+
+zlib: https://zlib.net/
 
 ## NLayer (MIT)
 

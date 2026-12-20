@@ -90,6 +90,1182 @@
   "vocal_assignments": {},
   "message": "Sequence created: Jingle Test.xsq. Open in xLights to preview and render."
  },
+ "lyrics-ask": {
+  "needs_vocal_assignment": true,
+  "singing_models": [
+   {
+    "model_name": "Snowman",
+    "face_definition": "Snowman Face"
+   },
+   {
+    "model_name": "Pumpkin",
+    "face_definition": "Pumpkin Mouth"
+   }
+  ],
+  "vocal_tracks": [
+   {
+    "track_name": "Vocals",
+    "source": "vocals_stem",
+    "word_count": 20
+   },
+   {
+    "track_name": "Full Mix Vocals",
+    "source": "full_mix",
+    "word_count": 27
+   }
+  ],
+  "message": "Singing face models and vocal tracks detected. Please assign vocal tracks to models using the vocal_assignments parameter. Pass a dict mapping model names to track names, or use {\"all\": \"<track_name>\"} to assign one track to all singing models."
+ },
+ "lyrics-all": {
+  "success": true,
+  "song": "Jingle Test",
+  "duration": "30.0s",
+  "tempo": "128 BPM",
+  "sections": 9,
+  "models_with_effects": 13,
+  "total_effects": 482,
+  "layers_used": 3,
+  "unique_palettes": 10,
+  "model_groups": 1,
+  "has_lyrics": true,
+  "timing_tracks": [
+   "Vocals",
+   "Full Mix Vocals"
+  ],
+  "singing_models": [
+   "Snowman",
+   "Pumpkin"
+  ],
+  "vocal_assignments": {
+   "Snowman": "Full Mix Vocals",
+   "Pumpkin": "Full Mix Vocals"
+  },
+  "message": "Sequence created: Jingle Test.xsq. Open in xLights to preview and render."
+ },
+ "lyrics-some": {
+  "success": true,
+  "song": "Jingle Test",
+  "duration": "30.0s",
+  "tempo": "128 BPM",
+  "sections": 9,
+  "models_with_effects": 13,
+  "total_effects": 405,
+  "layers_used": 3,
+  "unique_palettes": 10,
+  "model_groups": 1,
+  "has_lyrics": true,
+  "timing_tracks": [
+   "Drums",
+   "Bass",
+   "Instruments",
+   "Vocals",
+   "Full Mix Vocals"
+  ],
+  "singing_models": [
+   "Snowman",
+   "Pumpkin"
+  ],
+  "vocal_assignments": {
+   "Snowman": "Full Mix Vocals",
+   "Nobody": "Vocals"
+  },
+  "message": "Sequence created: Jingle Test.xsq. Open in xLights to preview and render."
+ },
+ "lyrics-unknown": {
+  "success": true,
+  "song": "Jingle Test",
+  "duration": "30.0s",
+  "tempo": "128 BPM",
+  "sections": 9,
+  "models_with_effects": 12,
+  "total_effects": 430,
+  "layers_used": 3,
+  "unique_palettes": 10,
+  "model_groups": 3,
+  "has_lyrics": true,
+  "timing_tracks": [
+   "Vocals",
+   "Full Mix Vocals"
+  ],
+  "singing_models": [
+   "Snowman"
+  ],
+  "vocal_assignments": {
+   "Snowman": ""
+  },
+  "message": "Sequence created: Jingle Test.xsq. Open in xLights to preview and render."
+ },
+ "lyrics-empty": {
+  "success": true,
+  "song": "Jingle Test",
+  "duration": "30.0s",
+  "tempo": "128 BPM",
+  "sections": 9,
+  "models_with_effects": 12,
+  "total_effects": 472,
+  "layers_used": 3,
+  "unique_palettes": 10,
+  "model_groups": 2,
+  "has_lyrics": true,
+  "timing_tracks": [
+   "Vocals",
+   "Full Mix Vocals"
+  ],
+  "singing_models": [
+   "Snowman"
+  ],
+  "vocal_assignments": {},
+  "message": "Sequence created: Jingle Test.xsq. Open in xLights to preview and render."
+ },
+ "lyric_tracks": [
+  {
+   "words": [
+    {
+     "word": "I",
+     "start_time": 0.5,
+     "end_time": 0.62
+    },
+    {
+     "word": "was",
+     "start_time": 0.62,
+     "end_time": 0.9
+    },
+    {
+     "word": "working",
+     "start_time": 0.98,
+     "end_time": 1.4
+    },
+    {
+     "word": "in",
+     "start_time": 1.42,
+     "end_time": 1.5
+    },
+    {
+     "word": "the",
+     "start_time": 1.5,
+     "end_time": 1.6
+    },
+    {
+     "word": "lab,",
+     "start_time": 1.6,
+     "end_time": 2.1
+    },
+    {
+     "word": "late",
+     "start_time": 2.6,
+     "end_time": 2.9
+    },
+    {
+     "word": "one",
+     "start_time": 2.9,
+     "end_time": 3.1
+    },
+    {
+     "word": "night",
+     "start_time": 3.1,
+     "end_time": 3.7
+    },
+    {
+     "word": "When",
+     "start_time": 4.3,
+     "end_time": 4.4
+    },
+    {
+     "word": "my",
+     "start_time": 4.4,
+     "end_time": 4.41
+    },
+    {
+     "word": "eyes",
+     "start_time": 4.41,
+     "end_time": 4.8
+    },
+    {
+     "word": "beheld",
+     "start_time": 4.8,
+     "end_time": 5.3
+    },
+    {
+     "word": "an",
+     "start_time": 5.31,
+     "end_time": 5.4
+    },
+    {
+     "word": "eerie",
+     "start_time": 5.4,
+     "end_time": 5.9
+    },
+    {
+     "word": "sight!",
+     "start_time": 5.9,
+     "end_time": 6.6
+    },
+    {
+     "word": "♪",
+     "start_time": 7.0,
+     "end_time": 7.3
+    },
+    {
+     "word": "Thé",
+     "start_time": 7.3,
+     "end_time": 7.5
+    },
+    {
+     "word": "monster",
+     "start_time": 7.5,
+     "end_time": 7.9
+    },
+    {
+     "word": "mash.",
+     "start_time": 7.9,
+     "end_time": 8.6
+    }
+   ],
+   "phonemes": [
+    {
+     "phoneme": "AI",
+     "start_time_ms": 500,
+     "end_time_ms": 620,
+     "word": "I"
+    },
+    {
+     "phoneme": "WQ",
+     "start_time_ms": 620,
+     "end_time_ms": 713,
+     "word": "was"
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 713,
+     "end_time_ms": 806,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 806,
+     "end_time_ms": 900,
+     "word": ""
+    },
+    {
+     "phoneme": "rest",
+     "start_time_ms": 900,
+     "end_time_ms": 980,
+     "word": ""
+    },
+    {
+     "phoneme": "WQ",
+     "start_time_ms": 980,
+     "end_time_ms": 1063,
+     "word": "working"
+    },
+    {
+     "phoneme": "O",
+     "start_time_ms": 1063,
+     "end_time_ms": 1146,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 1146,
+     "end_time_ms": 1229,
+     "word": ""
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 1229,
+     "end_time_ms": 1312,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 1312,
+     "end_time_ms": 1400,
+     "word": ""
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 1420,
+     "end_time_ms": 1460,
+     "word": "in"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 1460,
+     "end_time_ms": 1500,
+     "word": ""
+    },
+    {
+     "phoneme": "L",
+     "start_time_ms": 1500,
+     "end_time_ms": 1550,
+     "word": "the"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 1550,
+     "end_time_ms": 1600,
+     "word": ""
+    },
+    {
+     "phoneme": "L",
+     "start_time_ms": 1600,
+     "end_time_ms": 1766,
+     "word": "lab,"
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 1766,
+     "end_time_ms": 1932,
+     "word": ""
+    },
+    {
+     "phoneme": "MBP",
+     "start_time_ms": 1932,
+     "end_time_ms": 2100,
+     "word": ""
+    },
+    {
+     "phoneme": "rest",
+     "start_time_ms": 2100,
+     "end_time_ms": 2600,
+     "word": ""
+    },
+    {
+     "phoneme": "L",
+     "start_time_ms": 2600,
+     "end_time_ms": 2699,
+     "word": "late"
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 2699,
+     "end_time_ms": 2798,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 2798,
+     "end_time_ms": 2900,
+     "word": ""
+    },
+    {
+     "phoneme": "O",
+     "start_time_ms": 2900,
+     "end_time_ms": 3000,
+     "word": "one"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 3000,
+     "end_time_ms": 3100,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 3100,
+     "end_time_ms": 3300,
+     "word": "night"
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 3300,
+     "end_time_ms": 3500,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 3500,
+     "end_time_ms": 3700,
+     "word": ""
+    },
+    {
+     "phoneme": "rest",
+     "start_time_ms": 3700,
+     "end_time_ms": 4300,
+     "word": ""
+    },
+    {
+     "phoneme": "WQ",
+     "start_time_ms": 4300,
+     "end_time_ms": 4350,
+     "word": "When"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 4350,
+     "end_time_ms": 4400,
+     "word": ""
+    },
+    {
+     "phoneme": "MBP",
+     "start_time_ms": 4400,
+     "end_time_ms": 4425,
+     "word": "my"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 4425,
+     "end_time_ms": 4410,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 4410,
+     "end_time_ms": 4800,
+     "word": "eyes"
+    },
+    {
+     "phoneme": "MBP",
+     "start_time_ms": 4800,
+     "end_time_ms": 4925,
+     "word": "beheld"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 4925,
+     "end_time_ms": 5050,
+     "word": ""
+    },
+    {
+     "phoneme": "L",
+     "start_time_ms": 5050,
+     "end_time_ms": 5175,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 5175,
+     "end_time_ms": 5300,
+     "word": ""
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 5310,
+     "end_time_ms": 5355,
+     "word": "an"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 5355,
+     "end_time_ms": 5400,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 5400,
+     "end_time_ms": 5566,
+     "word": "eerie"
+    },
+    {
+     "phoneme": "O",
+     "start_time_ms": 5566,
+     "end_time_ms": 5732,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 5732,
+     "end_time_ms": 5900,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 5900,
+     "end_time_ms": 6133,
+     "word": "sight!"
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 6133,
+     "end_time_ms": 6366,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 6366,
+     "end_time_ms": 6600,
+     "word": ""
+    },
+    {
+     "phoneme": "rest",
+     "start_time_ms": 6600,
+     "end_time_ms": 7000,
+     "word": ""
+    },
+    {
+     "phoneme": "etc",
+     "start_time_ms": 7000,
+     "end_time_ms": 7300,
+     "word": "♪"
+    },
+    {
+     "phoneme": "L",
+     "start_time_ms": 7300,
+     "end_time_ms": 7500,
+     "word": "Thé"
+    },
+    {
+     "phoneme": "MBP",
+     "start_time_ms": 7500,
+     "end_time_ms": 7600,
+     "word": "monster"
+    },
+    {
+     "phoneme": "O",
+     "start_time_ms": 7600,
+     "end_time_ms": 7700,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 7700,
+     "end_time_ms": 7800,
+     "word": ""
+    },
+    {
+     "phoneme": "O",
+     "start_time_ms": 7800,
+     "end_time_ms": 7900,
+     "word": ""
+    },
+    {
+     "phoneme": "MBP",
+     "start_time_ms": 7900,
+     "end_time_ms": 8133,
+     "word": "mash."
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 8133,
+     "end_time_ms": 8366,
+     "word": ""
+    },
+    {
+     "phoneme": "FV",
+     "start_time_ms": 8366,
+     "end_time_ms": 8600,
+     "word": ""
+    }
+   ],
+   "track_name": "Vocals",
+   "source": "vocals_stem",
+   "available": true
+  },
+  {
+   "words": [
+    {
+     "word": "in",
+     "start_time": 1.42,
+     "end_time": 1.5
+    },
+    {
+     "word": "the",
+     "start_time": 1.5,
+     "end_time": 1.6
+    },
+    {
+     "word": "lab,",
+     "start_time": 1.6,
+     "end_time": 2.1
+    },
+    {
+     "word": "late",
+     "start_time": 2.6,
+     "end_time": 2.9
+    },
+    {
+     "word": "one",
+     "start_time": 2.9,
+     "end_time": 3.1
+    },
+    {
+     "word": "night",
+     "start_time": 3.1,
+     "end_time": 3.7
+    },
+    {
+     "word": "When",
+     "start_time": 4.3,
+     "end_time": 4.4
+    },
+    {
+     "word": "my",
+     "start_time": 4.4,
+     "end_time": 4.41
+    },
+    {
+     "word": "eyes",
+     "start_time": 4.41,
+     "end_time": 4.8
+    },
+    {
+     "word": "beheld",
+     "start_time": 4.8,
+     "end_time": 5.3
+    },
+    {
+     "word": "an",
+     "start_time": 5.31,
+     "end_time": 5.4
+    },
+    {
+     "word": "eerie",
+     "start_time": 5.4,
+     "end_time": 5.9
+    },
+    {
+     "word": "sight!",
+     "start_time": 5.9,
+     "end_time": 6.6
+    },
+    {
+     "word": "♪",
+     "start_time": 7.0,
+     "end_time": 7.3
+    },
+    {
+     "word": "Thé",
+     "start_time": 7.3,
+     "end_time": 7.5
+    },
+    {
+     "word": "monster",
+     "start_time": 7.5,
+     "end_time": 7.9
+    },
+    {
+     "word": "mash.",
+     "start_time": 7.9,
+     "end_time": 8.6
+    },
+    {
+     "word": "It's",
+     "start_time": 10.1,
+     "end_time": 10.3
+    },
+    {
+     "word": "a",
+     "start_time": 10.3,
+     "end_time": 10.35
+    },
+    {
+     "word": "graveyard",
+     "start_time": 10.35,
+     "end_time": 11.0
+    },
+    {
+     "word": "smash",
+     "start_time": 11.0,
+     "end_time": 11.7
+    },
+    {
+     "word": "quick",
+     "start_time": 12.0,
+     "end_time": 12.3
+    },
+    {
+     "word": "q",
+     "start_time": 12.3,
+     "end_time": 12.4
+    },
+    {
+     "word": "1984",
+     "start_time": 12.4,
+     "end_time": 12.9
+    },
+    {
+     "word": "rhythm",
+     "start_time": 13.0,
+     "end_time": 13.5
+    },
+    {
+     "word": "ooh-wee",
+     "start_time": 13.5,
+     "end_time": 14.2
+    },
+    {
+     "word": "x",
+     "start_time": 0.30000000000000004,
+     "end_time": 14.5
+    }
+   ],
+   "phonemes": [
+    {
+     "phoneme": "AI",
+     "start_time_ms": 1420,
+     "end_time_ms": 1460,
+     "word": "in"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 1460,
+     "end_time_ms": 1500,
+     "word": ""
+    },
+    {
+     "phoneme": "L",
+     "start_time_ms": 1500,
+     "end_time_ms": 1550,
+     "word": "the"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 1550,
+     "end_time_ms": 1600,
+     "word": ""
+    },
+    {
+     "phoneme": "L",
+     "start_time_ms": 1600,
+     "end_time_ms": 1766,
+     "word": "lab,"
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 1766,
+     "end_time_ms": 1932,
+     "word": ""
+    },
+    {
+     "phoneme": "MBP",
+     "start_time_ms": 1932,
+     "end_time_ms": 2100,
+     "word": ""
+    },
+    {
+     "phoneme": "rest",
+     "start_time_ms": 2100,
+     "end_time_ms": 2600,
+     "word": ""
+    },
+    {
+     "phoneme": "L",
+     "start_time_ms": 2600,
+     "end_time_ms": 2699,
+     "word": "late"
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 2699,
+     "end_time_ms": 2798,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 2798,
+     "end_time_ms": 2900,
+     "word": ""
+    },
+    {
+     "phoneme": "O",
+     "start_time_ms": 2900,
+     "end_time_ms": 3000,
+     "word": "one"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 3000,
+     "end_time_ms": 3100,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 3100,
+     "end_time_ms": 3300,
+     "word": "night"
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 3300,
+     "end_time_ms": 3500,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 3500,
+     "end_time_ms": 3700,
+     "word": ""
+    },
+    {
+     "phoneme": "rest",
+     "start_time_ms": 3700,
+     "end_time_ms": 4300,
+     "word": ""
+    },
+    {
+     "phoneme": "WQ",
+     "start_time_ms": 4300,
+     "end_time_ms": 4350,
+     "word": "When"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 4350,
+     "end_time_ms": 4400,
+     "word": ""
+    },
+    {
+     "phoneme": "MBP",
+     "start_time_ms": 4400,
+     "end_time_ms": 4425,
+     "word": "my"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 4425,
+     "end_time_ms": 4410,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 4410,
+     "end_time_ms": 4800,
+     "word": "eyes"
+    },
+    {
+     "phoneme": "MBP",
+     "start_time_ms": 4800,
+     "end_time_ms": 4925,
+     "word": "beheld"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 4925,
+     "end_time_ms": 5050,
+     "word": ""
+    },
+    {
+     "phoneme": "L",
+     "start_time_ms": 5050,
+     "end_time_ms": 5175,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 5175,
+     "end_time_ms": 5300,
+     "word": ""
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 5310,
+     "end_time_ms": 5355,
+     "word": "an"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 5355,
+     "end_time_ms": 5400,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 5400,
+     "end_time_ms": 5566,
+     "word": "eerie"
+    },
+    {
+     "phoneme": "O",
+     "start_time_ms": 5566,
+     "end_time_ms": 5732,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 5732,
+     "end_time_ms": 5900,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 5900,
+     "end_time_ms": 6133,
+     "word": "sight!"
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 6133,
+     "end_time_ms": 6366,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 6366,
+     "end_time_ms": 6600,
+     "word": ""
+    },
+    {
+     "phoneme": "rest",
+     "start_time_ms": 6600,
+     "end_time_ms": 7000,
+     "word": ""
+    },
+    {
+     "phoneme": "etc",
+     "start_time_ms": 7000,
+     "end_time_ms": 7300,
+     "word": "♪"
+    },
+    {
+     "phoneme": "L",
+     "start_time_ms": 7300,
+     "end_time_ms": 7500,
+     "word": "Thé"
+    },
+    {
+     "phoneme": "MBP",
+     "start_time_ms": 7500,
+     "end_time_ms": 7600,
+     "word": "monster"
+    },
+    {
+     "phoneme": "O",
+     "start_time_ms": 7600,
+     "end_time_ms": 7700,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 7700,
+     "end_time_ms": 7800,
+     "word": ""
+    },
+    {
+     "phoneme": "O",
+     "start_time_ms": 7800,
+     "end_time_ms": 7900,
+     "word": ""
+    },
+    {
+     "phoneme": "MBP",
+     "start_time_ms": 7900,
+     "end_time_ms": 8133,
+     "word": "mash."
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 8133,
+     "end_time_ms": 8366,
+     "word": ""
+    },
+    {
+     "phoneme": "FV",
+     "start_time_ms": 8366,
+     "end_time_ms": 8600,
+     "word": ""
+    },
+    {
+     "phoneme": "rest",
+     "start_time_ms": 8600,
+     "end_time_ms": 10100,
+     "word": ""
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 10100,
+     "end_time_ms": 10200,
+     "word": "It's"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 10200,
+     "end_time_ms": 10300,
+     "word": ""
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 10300,
+     "end_time_ms": 10350,
+     "word": "a"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 10350,
+     "end_time_ms": 10431,
+     "word": "graveyard"
+    },
+    {
+     "phoneme": "O",
+     "start_time_ms": 10431,
+     "end_time_ms": 10512,
+     "word": ""
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 10512,
+     "end_time_ms": 10593,
+     "word": ""
+    },
+    {
+     "phoneme": "FV",
+     "start_time_ms": 10593,
+     "end_time_ms": 10674,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 10674,
+     "end_time_ms": 10755,
+     "word": ""
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 10755,
+     "end_time_ms": 10836,
+     "word": ""
+    },
+    {
+     "phoneme": "O",
+     "start_time_ms": 10836,
+     "end_time_ms": 10917,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 10917,
+     "end_time_ms": 11000,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 11000,
+     "end_time_ms": 11174,
+     "word": "smash"
+    },
+    {
+     "phoneme": "MBP",
+     "start_time_ms": 11174,
+     "end_time_ms": 11348,
+     "word": ""
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 11348,
+     "end_time_ms": 11522,
+     "word": ""
+    },
+    {
+     "phoneme": "FV",
+     "start_time_ms": 11522,
+     "end_time_ms": 11700,
+     "word": ""
+    },
+    {
+     "phoneme": "rest",
+     "start_time_ms": 11700,
+     "end_time_ms": 12000,
+     "word": ""
+    },
+    {
+     "phoneme": "WQ",
+     "start_time_ms": 12000,
+     "end_time_ms": 12100,
+     "word": "quick"
+    },
+    {
+     "phoneme": "AI",
+     "start_time_ms": 12100,
+     "end_time_ms": 12200,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 12200,
+     "end_time_ms": 12300,
+     "word": ""
+    },
+    {
+     "phoneme": "etc",
+     "start_time_ms": 12300,
+     "end_time_ms": 12400,
+     "word": "q"
+    },
+    {
+     "phoneme": "etc",
+     "start_time_ms": 12400,
+     "end_time_ms": 12900,
+     "word": "1984"
+    },
+    {
+     "phoneme": "rest",
+     "start_time_ms": 12900,
+     "end_time_ms": 13000,
+     "word": ""
+    },
+    {
+     "phoneme": "O",
+     "start_time_ms": 13000,
+     "end_time_ms": 13125,
+     "word": "rhythm"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 13125,
+     "end_time_ms": 13250,
+     "word": ""
+    },
+    {
+     "phoneme": "L",
+     "start_time_ms": 13250,
+     "end_time_ms": 13375,
+     "word": ""
+    },
+    {
+     "phoneme": "MBP",
+     "start_time_ms": 13375,
+     "end_time_ms": 13500,
+     "word": ""
+    },
+    {
+     "phoneme": "U",
+     "start_time_ms": 13500,
+     "end_time_ms": 13674,
+     "word": "ooh-wee"
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 13674,
+     "end_time_ms": 13848,
+     "word": ""
+    },
+    {
+     "phoneme": "WQ",
+     "start_time_ms": 13848,
+     "end_time_ms": 14022,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 14022,
+     "end_time_ms": 14200,
+     "word": ""
+    },
+    {
+     "phoneme": "E",
+     "start_time_ms": 300,
+     "end_time_ms": 14500,
+     "word": "x"
+    }
+   ],
+   "track_name": "Full Mix Vocals",
+   "source": "full_mix",
+   "available": true
+  },
+  {
+   "words": [],
+   "phonemes": [],
+   "track_name": "Unavailable",
+   "source": "full_mix",
+   "available": false
+  },
+  {
+   "words": [],
+   "phonemes": [],
+   "track_name": "Silent",
+   "source": "full_mix",
+   "available": true
+  }
+ ],
  "guided": {
   "mode": "guided",
   "message": "Here's the song analysis. Tell me which effects you want for each section.",

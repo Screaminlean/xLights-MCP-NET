@@ -56,18 +56,24 @@
     <InternalsVisibleTo Include="XLightsMcp.Audio.Tests" />
   </ItemGroup>
 
-  <!-- The resampler is LGPL (a libsoxr port); everything else is MIT. -->
+  <!-- Whisper's tokenizer vocabulary (MIT, from openai-whisper), read by WhisperTokenizer. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Audio\Lyrics\multilingual.tiktoken" LogicalName="XLightsMcp.Audio.Lyrics.multilingual.tiktoken" />
+  </ItemGroup>
+
+  <!-- The resamplers are LGPL (ports of libsoxr and FFmpeg's libswresample); everything else is MIT. -->
   <ItemGroup>
     <ProjectReference Include="..\XLightsMcp.Soxr\XLightsMcp.Soxr.csproj" />
+    <ProjectReference Include="..\XLightsMcp.Swr\XLightsMcp.Swr.csproj" />
     <None Include="..\LICENSE;..\THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
   </ItemGroup>
 
-  <!-- The LGPL lets users swap in their own build of the library, so publish keeps XLightsMcp.Soxr.dll as a
-       separate file beside the executable instead of bundling it into the single file. Licence texts stay
-       beside it too. -->
+  <!-- The LGPL lets users swap in their own build of the libraries, so publish keeps XLightsMcp.Soxr.dll and
+       XLightsMcp.Swr.dll as separate files beside the executable instead of bundling them into the single file.
+       Licence texts stay beside them too. -->
   <Target Name="KeepLgplLibraryOutsideSingleFile" AfterTargets="ComputeResolvedFilesToPublishList">
     <ItemGroup>
-      <ResolvedFileToPublish Condition="'%(Filename)%(Extension)' == 'XLightsMcp.Soxr.dll' Or '%(Extension)' == '.LGPL' Or '%(Filename)' == 'LICENSE' Or '%(Filename)' == 'THIRD-PARTY-NOTICES'">
+      <ResolvedFileToPublish Condition="'%(Filename)%(Extension)' == 'XLightsMcp.Soxr.dll' Or '%(Filename)%(Extension)' == 'XLightsMcp.Swr.dll' Or '%(Extension)' == '.LGPL' Or '%(Filename)' == 'LICENSE' Or '%(Filename)' == 'THIRD-PARTY-NOTICES'">
         <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
       </ResolvedFileToPublish>
       <!-- Referenced projects' symbols would otherwise land in the publish folder. -->

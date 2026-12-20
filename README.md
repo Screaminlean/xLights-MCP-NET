@@ -12,8 +12,9 @@
 
 An MCP server that analyzes music for xLights light show sequencing.
 
-Audio is decoded, analyzed and separated into stems in managed code, so users install nothing extra (no FFmpeg, no
-Python). The stem separation model (84 MB) is downloaded once, the first time it's needed.
+Audio is decoded, analyzed, separated into stems and transcribed in managed code, so users install nothing extra (no
+FFmpeg, no Python). The stem separation model (84 MB) and the lyrics model (290 MB) are each downloaded once, the first
+time they're needed.
 Supported audio formats: **MP3** and **WAV**.
 
 The server is published as a single self-contained executable, so the target machine doesn't need the .NET runtime either.
@@ -31,7 +32,7 @@ To support more platforms, add them to the project's `<RuntimeIdentifiers />` el
 
 Each [release](https://github.com/Screaminlean/xLights-MCP-NET/releases/latest) has a zip for Windows (`win-x64`)
 and one for Linux (`linux-x64`). Unzip it anywhere and keep the files together: the server needs
-`XLightsMcp.Soxr.dll` beside it. On Linux, use `unzip`, which keeps the server marked as executable. For other
+`XLightsMcp.Soxr.dll` and `XLightsMcp.Swr.dll` beside it. On Linux, use `unzip`, which keeps the server marked as executable. For other
 platforms, build the executable as below.
 
 ## Building the executable
@@ -42,7 +43,7 @@ Publish for your platform, for example on Windows x64:
 dotnet publish xLights-MCP-NET -c Release -r win-x64
 ```
 
-The executable is written to `xLights-MCP-NET/bin/Release/net11.0/win-x64/publish/xLights-MCP-NET.exe`, with `XLightsMcp.Soxr.dll` and the licence files beside it. Keep the whole folder together: the server needs the DLL.
+The executable is written to `xLights-MCP-NET/bin/Release/net11.0/win-x64/publish/xLights-MCP-NET.exe`, with `XLightsMcp.Soxr.dll`, `XLightsMcp.Swr.dll` and the licence files beside it. Keep the whole folder together: the server needs the DLLs.
 Replace `win-x64` with another runtime identifier from the list above to build for that platform.
 
 ## Using the MCP server
@@ -101,7 +102,7 @@ Refer to the VS Code or Visual Studio documentation for more information on conf
 | `get_beat_map` | Tempo, beat, downbeat and onset times, beats per bar, and tempo over time |
 | `get_song_structure` | Sections (intro, verse, chorus, bridge, outro) with start and end times and relative energy |
 | `get_energy_profile` | Loudness curve, bass/mid/high energy and spectral features over time |
-| `create_sequence` | Writes a new `.xsq` sequence for a song into a show folder, with effects on every model; never overwrites an existing sequence |
+| `create_sequence` | Writes a new `.xsq` sequence for a song into a show folder, with effects on every model and singing faces that follow the lyrics; never overwrites an existing sequence |
 | `preview_plan` | The song's sections, tempo and duration, and the show's model and controller counts, without writing a file |
 | `remap_sequence` | Imports a `.xsq` or `.zip` package made for another layout and writes a copy with its effects moved onto your models, with a report of what matched |
 | `fpp_status` | Whether the Falcon Pi Player (FPP) can be reached, and its current state: version, playlist, scheduler |
@@ -120,8 +121,7 @@ A song always produces the same sequence for the same show.
 - The first time, the model's weights (84 MB) are downloaded from the Demucs author's Hugging Face page to `~/.xlights-mcp-net/models/htdemucs`. The file is used only if its SHA-256 matches the expected one.
 - Separating a song takes about half a minute per minute of audio on a recent laptop CPU (90 seconds for a 3-minute song on an Intel Core i7-12650H), and needs about 1.6 GB of memory while it runs.
 - The stems are saved as WAV files in a `stems/<song>` folder beside the song, as the Python server saves them: about 40 MB per minute of audio. They are reused next time; delete the folder to separate the song again.
-- To turn separation off, set `"enable_stems": false` in the `audio` section of `config.json`. Sequences then put accents on the beats instead.
-- Lyrics aren't available, so `create_sequence` sequences singing-face models like other props.
+- To turn separation off, set `"enable_stems": false` in the `audio` section of `config.json`. Sequences then put accents on the beats instead. Lyrics still separate the vocals stem, as in the Python server (see [Singing faces](#singing-faces)).
 
 One deliberate difference: the Python server's Demucs shifts the audio by a random amount before separating, so its
 stems, and the sequences made from them, change a little from run to run (in a test with a 3-minute song, between
@@ -130,6 +130,41 @@ sequence every time. Its stems match the Python server's, separated without the 
 
 The model's weights are not part of this project and not covered by its licence. The Demucs authors say the weights'
 licence is unclear, because some of the training data was licensed only for research.
+
+### Singing faces
+
+When the show has singing-face models (models with a face defined in xLights), `create_sequence` transcribes the
+song's lyrics with OpenAI's Whisper (the `base` model, in English), ported to .NET, as the Python server does. It makes
+two vocal tracks: `Vocals`, from the separated vocals stem, and `Full Mix Vocals`, from the whole song, which also picks
+up backing vocals. If the vocals stem can't be made, the whole song's track is called `Vocals`.
+
+- Called without `vocal_assignments`, `create_sequence` writes no file. It returns the singing-face models and the
+  vocal tracks found, with their word counts, so your AI client can ask you which track each model should sing.
+- `vocal_assignments` maps model names to track names, for example `{"Snowman": "Vocals", "Pumpkin": "Full Mix Vocals"}`,
+  or `{"all": "Vocals"}` for every model. A model that isn't assigned, or is assigned a track that doesn't exist, sings
+  the first track.
+- Each vocal track becomes a timing track of the same name, with the words in its phrase and word layers and the mouth
+  shapes in its phoneme layer. The mouth shapes come from the letters of each word, using the Python server's rules.
+- Each singing-face model gets a background effect for each section and a Faces effect for the whole song, which
+  follows its track.
+- If no lyrics are found, for example in an instrumental, singing-face models are sequenced like other props.
+- The first time, the model's weights (290 MB) are downloaded from OpenAI's Hugging Face page (`openai/whisper-base`)
+  to `~/.xlights-mcp-net/models/whisper`. They are the same weights the Python server downloads, and the file is used
+  only if its SHA-256 matches the expected one.
+- Transcribing both tracks takes about 30 seconds for a 3-minute song on an Intel Core i7-12650H, and needs about
+  1.3 GB of memory while it runs. As in the Python server, the lyrics aren't cached, so every `create_sequence` for a
+  show with singing-face models transcribes the song again. Shows without them are never transcribed.
+- As in the Python server, the vocals stem is separated and saved in `stems/<song>` even when `enable_stems` is
+  `false`, and there's no setting to turn lyrics off.
+
+When Whisper's text for a 30-second stretch of the song looks wrong (too repetitive, or too unsure), it tries again
+with some randomness, up to five times. The Python server's randomness changes from run to run, so its lyrics for
+those stretches do too; this server uses a fixed seed, so a song always gives the same lyrics. Elsewhere the lyrics
+match: in a test with a 3-minute song, the
+full mix's words and times were identical to the Python server's, and the vocals stem's were identical up to the
+first stretch where both servers fell back on randomness.
+
+OpenAI releases the Whisper weights under the MIT licence.
 
 `remap_sequence` matches the imported sequence's models to yours by manual overrides, then the same name, shared
 words, the same model type with a similar pixel count, and finally the closest pixel count. Singing-face models are
@@ -217,4 +252,4 @@ Still open:
 
 ## License
 
-MIT (see [LICENSE](LICENSE)), except the audio resampler in [XLightsMcp.Soxr](XLightsMcp.Soxr), a port of libsoxr licensed under the GNU LGPL 2.1 or later. It is published as a separate `XLightsMcp.Soxr.dll` beside the executable, together with `COPYING.LGPL`, so it can be replaced. Keep these files together when you copy the server. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the other software it includes.
+MIT (see [LICENSE](LICENSE)), except the two audio resamplers, licensed under the GNU LGPL 2.1 or later: [XLightsMcp.Soxr](XLightsMcp.Soxr), a port of libsoxr, and [XLightsMcp.Swr](XLightsMcp.Swr), a port of part of FFmpeg's libswresample, used for lyrics. They are published as separate `XLightsMcp.Soxr.dll` and `XLightsMcp.Swr.dll` files beside the executable, together with `COPYING.LGPL` and `COPYING.Swr.LGPL`, so they can be replaced. Keep these files together when you copy the server. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the other software it includes.
