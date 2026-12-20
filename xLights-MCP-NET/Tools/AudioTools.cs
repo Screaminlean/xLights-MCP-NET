@@ -1,10 +1,13 @@
 using System.ComponentModel;
 using System.Text.Json.Nodes;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using ModelContextProtocol;
 using ModelContextProtocol.Server;
 using XLightsMcp.Audio;
 using XLightsMcp.Audio.Beats;
 using XLightsMcp.Audio.Caching;
+using XLightsMcp.Audio.Separation;
 using XLightsMcp.Audio.Spectrum;
 using XLightsMcp.Audio.Structure;
 using XLightsMcp.Config;
@@ -15,19 +18,16 @@ namespace XLightsMcp.Tools;
 /// Results are cached on disk per audio file (see <see cref="AnalysisCache"/>). Parameter names are snake_case
 /// because the SDK publishes them as written, and clients expect upstream's argument names.
 /// </remarks>
-internal class AudioTools(AnalysisCache cache, ConfigStore config)
+internal class AudioTools(AnalysisCache cache, ConfigStore config, DemucsModelStore models, ILogger<AudioTools>? logger = null)
 {
     [McpServerTool(Name = "analyze_song", ReadOnly = true, Idempotent = true)]
     [Description(
         "Analyze a music file for light show sequencing. " +
-        "Performs full audio analysis: beat detection, song structure, frequency spectrum and energy profile. " +
-        "Source separation (stems) is not available in this server. Supports MP3 and WAV files.")]
+        "Performs full audio analysis: beat detection, song structure, frequency spectrum, energy profile, and " +
+        "optionally source separation. Supports MP3 and WAV files.")]
     public object AnalyzeSong(
         [Description("Path to the .mp3 or .wav file to analyze")] string mp3_path)
-        => Analyze("Audio analysis", mp3_path, path =>
-        {
-            return SongAnalyzer.ToSongAnalysis(path, Core(path));
-        });
+        => Analyze("Audio analysis", mp3_path, path => FullAnalysis(cache, config, models, path, logger));
 
     [McpServerTool(Name = "get_song_structure", ReadOnly = true, Idempotent = true)]
     [Description(
@@ -70,6 +70,38 @@ internal class AudioTools(AnalysisCache cache, ConfigStore config)
     private CoreAnalysis Core(string path)
     {
         return Core(cache, path, SampleRate);
+    }
+
+    /// <summary>
+    /// Upstream <c>full_analysis</c>: the core analysis (cached), then, when <c>audio.enable_stems</c> is on, the
+    /// song's stems (separated and saved beside it the first time) and their onsets and energy.
+    /// </summary>
+    internal static SongAnalysis FullAnalysis(AnalysisCache cache, ConfigStore config, DemucsModelStore models, string path, ILogger? logger = null)
+    {
+        logger ??= NullLogger.Instance;
+        var audio = config.Current.Audio;
+        var core = Core(cache, path, audio.SampleRate);
+
+        // Upstream always separates with htdemucs; its demucs_model setting is not passed on.
+        var stems = new StemPaths();
+        var stemAnalysis = new StemAnalysis();
+        if (audio.EnableStems)
+        {
+            try
+            {
+                stems = StemSeparator.SeparateStems(path, () => models.LoadHtDemucs(), logger: logger);
+                if (stems.Available)
+                {
+                    stemAnalysis = SongAnalyzer.AnalyzeStems(stems, audio.SampleRate, logger);
+                }
+            }
+            catch (Exception e) when (e is not OperationCanceledException)
+            {
+                logger.LogInformation("Stem analysis unavailable: {Error}", e.Message);
+            }
+        }
+
+        return SongAnalyzer.ToSongAnalysis(path, core, stems, stemAnalysis);
     }
 
     /// <summary>Upstream <c>full_analysis</c> without stems: beats, spectrum and sections, from the cache when it can.</summary>

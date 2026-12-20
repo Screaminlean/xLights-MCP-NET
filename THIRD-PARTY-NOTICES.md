@@ -1,22 +1,17 @@
 # Third-party notices
 
-xLights-MCP-NET is licensed under the MIT License (see `LICENSE`), except for the resampler library
-described below. It includes or derives from the following work.
+xLights-MCP-NET is licensed under the MIT License (see `LICENSE`), except for the resampler library described below. It includes or derives from the following work.
 
 ## XLightsMcp.Soxr (GNU LGPL 2.1 or later)
 
-`XLightsMcp.Soxr.dll` is a C# port of the SoX Resampler Library (libsoxr 0.1.3), used so that resampled
-audio matches librosa's default resampler. Because it is derived from libsoxr, this library alone is
-licensed under the GNU Lesser General Public License, version 2.1 or any later version.
+`XLightsMcp.Soxr.dll` is a C# port of the SoX Resampler Library (libsoxr 0.1.3), used so that resampled audio matches librosa's default resampler. Because it is derived from libsoxr, this library alone is licensed under the GNU Lesser General Public License, version 2.1 or any later version.
 The full licence text is in `COPYING.LGPL`, shipped beside the DLL.
 
     SoX Resampler Library  Copyright (c) 2007-18 robs@users.sourceforge.net
     C# port                Copyright (c) 2026 Screaminlean
 
 The library's complete source code is in the `XLightsMcp.Soxr` folder of this project's source.
-It is shipped as a separate file beside the executable, not bundled into it, so you can replace it with
-your own modified build: build `XLightsMcp.Soxr` with the same assembly name and public API, and put
-your `XLightsMcp.Soxr.dll` in its place.
+It is shipped as a separate file beside the executable, not bundled into it, so you can replace it with your own modified build: build `XLightsMcp.Soxr` with the same assembly name and public API, and put your `XLightsMcp.Soxr.dll` in its place.
 
 libsoxr: https://sourceforge.net/projects/soxr/
 
@@ -45,9 +40,7 @@ This program is a port of the xLights MCP Server, a Python project, and reproduc
 
 ## librosa (ISC)
 
-The audio analysis ports algorithms from librosa 1.0.0 so that its results match the Python server's:
-onset strength, tempo estimation and beat tracking, the mel and chroma filter banks, HPSS, spectral
-features and audio loading.
+The audio analysis ports algorithms from librosa 1.0.0 so that its results match the Python server's: onset strength, tempo estimation and beat tracking, the mel and chroma filter banks, HPSS, spectralfeatures and audio loading.
 
     ISC License
 
@@ -69,8 +62,7 @@ librosa: https://github.com/librosa/librosa
 
 ## Demucs (MIT)
 
-Stem separation ports the inference code of Demucs 4.1.0's hybrid transformer model (htdemucs): the
-model, the spectrogram it works on, and the way songs are split into overlapping segments and blended.
+Stem separation ports the inference code of Demucs 4.1.0's hybrid transformer model (htdemucs): the model, the spectrogram it works on, and the way songs are split into overlapping segments and blended.
 
     MIT License
 
@@ -94,16 +86,13 @@ model, the spectrogram it works on, and the way songs are split into overlapping
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
 
-The trained model weights are not part of this program. They are downloaded on first use from the Demucs
-author's Hugging Face page, as Demucs itself does. The Demucs authors state that the weights' licence is
-unclear, because some of the training data was only licensed for research.
+The trained model weights are not part of this program. They are downloaded on first use from the Demucs author's Hugging Face page, as Demucs itself does. The Demucs authors state that the weights' licence is unclear, because some of the training data was only licensed for research.
 
 Demucs: https://github.com/adefossez/demucs
 
 ## julius (MIT)
 
-Before separating, songs are brought to the model's sample rate with a port of julius 0.2.8's
-`resample_frac`, as Demucs does.
+Before separating, songs are brought to the model's sample rate with a port of julius 0.2.8's `resample_frac`, as Demucs does.
 
     MIT License
 
@@ -128,19 +117,17 @@ julius: https://github.com/adefossez/julius
 
 ## NLayer (MIT)
 
-MP3 frames are decoded with NLayer, Copyright (c) Mark Heath and Andrew Ward, licensed under the MIT
-License. https://github.com/naudio/NLayer
+MP3 frames are decoded with NLayer, Copyright (c) Mark Heath and Andrew Ward, licensed under the MIT License. https://github.com/naudio/NLayer
 
 ## Model Context Protocol C# SDK (Apache 2.0)
 
-The MCP server uses the ModelContextProtocol package, © Model Context Protocol a Series of LF
-Projects, LLC, licensed under the Apache License, Version 2.0.
+The MCP server uses the ModelContextProtocol package, © Model Context Protocol a Series of LF Projects, LLC, licensed under the Apache License, Version 2.0.
 https://www.apache.org/licenses/LICENSE-2.0
 
 ## .NET (MIT)
 
 The published executable includes the .NET runtime and Microsoft.Extensions libraries, © .NET
-Foundation and Contributors, licensed under the MIT License. https://github.com/dotnet/runtime
+Foundation and Contributors, licensed under the MIT License. https://github.com/dotnet runtime
 
 ## Formats and behaviour followed
 

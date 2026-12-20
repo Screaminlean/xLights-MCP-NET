@@ -35,6 +35,11 @@ builder.Services.AddSingleton(sp =>
     return new AnalysisCache(AnalysisCache.ResolveDirectory(configured), logger);
 });
 
+// The stem separation model is downloaded on first use to ~/.xlights-mcp-net/models/htdemucs.
+builder.Services.AddSingleton(sp => new XLightsMcp.Audio.Separation.DemucsModelStore(
+    XLightsMcp.Audio.Separation.DemucsModelStore.DefaultDirectory(),
+    logger: sp.GetRequiredService<ILogger<XLightsMcp.Audio.Separation.DemucsModelStore>>()));
+
 // Add the MCP services: the transport to use (stdio) and the tools to register.
 // The SDK would report the four-part assembly version (1.0.0.0); clients see <Var-Version> instead.
 builder.Services

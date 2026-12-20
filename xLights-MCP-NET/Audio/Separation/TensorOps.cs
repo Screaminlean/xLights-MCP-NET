@@ -65,6 +65,11 @@ internal readonly unsafe struct Im2Col(float* x, int f, int t, int kf, int kt, i
 }
 
 /// <summary>The PyTorch operations htdemucs uses, in float32 like PyTorch (statistics accumulate in double).</summary>
+/// <remarks>
+/// Arrays here live on the pinned heap, so they never move, but the GC still frees one once nothing references it.
+/// A raw pointer is not a reference, so each method keeps the arrays it reads or writes through pointers alive with
+/// <see cref="GC.KeepAlive"/> until it has finished with them.
+/// </remarks>
 internal static unsafe class TensorOps
 {
     public static float* Ptr(float[] a) => (float*)Unsafe.AsPointer(ref MemoryMarshal.GetArrayDataReference(a));
@@ -93,6 +98,8 @@ internal static unsafe class TensorOps
             Gemm.Run(co, n, k, Ptr(w), k, 1, new Im2Col(x.P, x.F, x.T, kf, kt, sf, st, pf, pt, df, dt, to), y.P, n);
         }
 
+        GC.KeepAlive(x);
+        GC.KeepAlive(w);
         return y;
     }
 
@@ -127,6 +134,9 @@ internal static unsafe class TensorOps
                 }
             }
         });
+        GC.KeepAlive(x);
+        GC.KeepAlive(w);
+        GC.KeepAlive(cols);
         return y;
     }
 
@@ -167,6 +177,7 @@ internal static unsafe class TensorOps
                 q[i] = (half * v * (Vector256<float>.One + Erf(v * inv)))[0];
             }
         });
+        GC.KeepAlive(a);
     }
 
     /// <summary>GLU over the channel axis: first half × sigmoid(second half).</summary>
@@ -191,6 +202,7 @@ internal static unsafe class TensorOps
                 o[i] = a[i] / (1f + MathF.Exp(-g[i]));
             }
         });
+        GC.KeepAlive(x);
         return y;
     }
 
@@ -234,6 +246,7 @@ internal static unsafe class TensorOps
                 }
             }
         });
+        GC.KeepAlive(x);
     }
 
     public static void AddInPlace(float[] a, float[] b)
@@ -254,6 +267,8 @@ internal static unsafe class TensorOps
                 x[i] += y[i];
             }
         });
+        GC.KeepAlive(a);
+        GC.KeepAlive(b);
     }
 
     /// <summary>x[c, …] += scale[c] × y[c, …].</summary>
@@ -270,6 +285,8 @@ internal static unsafe class TensorOps
                 xs[i] += s * ys[i];
             }
         });
+        GC.KeepAlive(x);
+        GC.KeepAlive(y);
     }
 
     /// <summary>LayerNorm over the last dimension of a (rows, dim) matrix, into a new array.</summary>
@@ -299,6 +316,7 @@ internal static unsafe class TensorOps
                 o[i] = (p[i] - m) * inv * w[i] + b[i];
             }
         });
+        GC.KeepAlive(x);
         return y;
     }
 
@@ -329,6 +347,7 @@ internal static unsafe class TensorOps
                 p[i] = (p[i] - m) * inv * w[i] + b[i];
             }
         });
+        GC.KeepAlive(x);
     }
 
     /// <summary>y = x·Wᵀ + b for x (rows, din) and rows <paramref name="wRow"/>.. of W (·, din).</summary>
@@ -341,6 +360,8 @@ internal static unsafe class TensorOps
         }
 
         Gemm.Run(rows, dout, din, Ptr(x), din, 1, new DenseB(Ptr(w) + (long)wRow * din, 1, din), Ptr(y), dout);
+        GC.KeepAlive(x);
+        GC.KeepAlive(w);
         return y;
     }
 
@@ -362,6 +383,11 @@ internal static unsafe class TensorOps
             Softmax(scores, sq, sk, scale);
             Gemm.Run(sq, hd, sk, Ptr(scores), sk, 1, new DenseB(Ptr(values) + h * hd, dim, 1), Ptr(output) + h * hd, dim);
         }
+
+        GC.KeepAlive(queries);
+        GC.KeepAlive(keys);
+        GC.KeepAlive(values);
+        GC.KeepAlive(scores);
 
         return Linear(output, sq, dim, outW, outB, dim);
     }
@@ -402,5 +428,6 @@ internal static unsafe class TensorOps
                 x[i] *= inv;
             }
         });
+        GC.KeepAlive(p);
     }
 }

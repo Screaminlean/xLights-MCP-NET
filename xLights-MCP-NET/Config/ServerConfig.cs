@@ -23,7 +23,7 @@ public sealed class AudioConfig
     /// <summary>Where analysis results are cached. <c>XLIGHTS_MCP_NET_CACHE_DIR</c> overrides it.</summary>
     [JsonPropertyName("cache_dir")] public string CacheDir { get; set; } = ConfigStore.DefaultCacheDirectory();
 
-    /// <summary>Kept for upstream compatibility; stem separation is not ported.</summary>
+    /// <summary>Kept for upstream compatibility: upstream's analysis always separates with htdemucs, as this port does.</summary>
     [JsonPropertyName("demucs_model")] public string DemucsModel { get; set; } = "htdemucs";
 
     [JsonPropertyName("sample_rate")] public int SampleRate { get; set; } = 22050;
@@ -34,7 +34,7 @@ public sealed class AudioConfig
     /// <summary>Kept for upstream compatibility; the madmom model is not ported.</summary>
     [JsonPropertyName("use_madmom")] public bool UseMadmom { get; set; }
 
-    /// <summary>Kept for upstream compatibility; stem separation is not ported.</summary>
+    /// <summary>Separate songs into drums, bass, other and vocals stems during analysis, saved beside the song.</summary>
     [JsonPropertyName("enable_stems")] public bool EnableStems { get; set; } = true;
 }
 
