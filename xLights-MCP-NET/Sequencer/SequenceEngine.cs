@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using XLightsMcp.Audio;
+using XLightsMcp.Audio.Lyrics;
 using XLightsMcp.Audio.Structure;
 using XLightsMcp.Show;
 using XLightsMcp.Tools;
@@ -16,15 +17,18 @@ namespace XLightsMcp.Sequencer;
 /// same sequence. When the analysis has stems, the stem with the most energy in each section steers its motion and
 /// accent effects, and the drums, bass and other stems' onsets become timing tracks.
 /// <para>
-/// Lyrics aren't ported, so as in an upstream install without Whisper, singing-face models are sequenced as custom
-/// props.
+/// Models with a face definition sing: the song's vocals are transcribed (from the vocals stem and the full mix),
+/// each becomes a timing track of words and mouth shapes, and each singing model gets a Faces effect on the track
+/// assigned to it over a background bed. When nothing can be transcribed they are sequenced as custom props.
 /// </para>
 /// </remarks>
 internal static class SequenceEngine
 {
     /// <summary>Upstream <c>generate_sequence</c>, after the tool's own checks.</summary>
+    /// <param name="vocalTracks">Transcribes the song's vocal tracks; called only when the show has singing models.</param>
     public static JsonObject Generate(
-        string audioPath, string? showPath, string mode, string? theme, Func<SongAnalysis> analyze)
+        string audioPath, string? showPath, string mode, string? theme, Func<SongAnalysis> analyze,
+        IReadOnlyDictionary<string, string>? vocalAssignments = null, Func<IReadOnlyList<LyricTrack>>? vocalTracks = null)
     {
         if (showPath is null || !(Directory.Exists(showPath) || File.Exists(showPath)))
         {
@@ -40,7 +44,7 @@ internal static class SequenceEngine
         var analysis = analyze();
         return mode switch
         {
-            "auto" => GenerateAuto(analysis, show, audioPath, theme),
+            "auto" => GenerateAuto(analysis, show, audioPath, theme, vocalAssignments, vocalTracks),
             "guided" => GuidedPreview(analysis, show),
             "template" => Error("Template mode not yet implemented. Use 'auto' or 'guided'."),
             _ => Error($"Invalid mode: {mode}"),
@@ -126,7 +130,9 @@ internal static class SequenceEngine
     }
 
     /// <summary>Upstream <c>_generate_auto</c>: places every effect, then writes the .xsq next to the show's other files.</summary>
-    internal static JsonObject GenerateAuto(SongAnalysis analysis, ShowConfig show, string audioPath, string? theme)
+    internal static JsonObject GenerateAuto(
+        SongAnalysis analysis, ShowConfig show, string audioPath, string? theme,
+        IReadOnlyDictionary<string, string>? vocalAssignments = null, Func<IReadOnlyList<LyricTrack>>? vocalTracks = null)
     {
         var stem = PythonPath.Stem(audioPath);
         var palettePool = Palettes.ForTheme(theme);
@@ -137,7 +143,7 @@ internal static class SequenceEngine
 
         var (groups, ungrouped, groupCategories) = DetectModelGroups(show);
 
-        // Models with a face definition sing; without lyrics they're sequenced as custom props at the end.
+        // Models with a face definition sing, and are left out of the groups and models sequenced below.
         var singingModels = new OrderedDictionary<string, string>();
         foreach (var m in show.Models.Where(m => m.FaceDefinitions.Count > 0))
         {
@@ -299,9 +305,97 @@ internal static class SequenceEngine
             }
         }
 
-        foreach (var name in singingModels.Keys)
+        // Singing faces: every vocal track becomes a timing track, and each singing model sings its assigned one.
+        bool hasLyrics = false;
+        var resolvedAssignments = new OrderedDictionary<string, string>();
+        if (singingModels.Count > 0)
         {
-            GenerateFor([name], "custom", name);
+            var tracks = (vocalTracks?.Invoke() ?? []).Where(t => t.Available && t.Phonemes.Count > 0).ToList();
+            if (tracks.Count > 0)
+            {
+                hasLyrics = true;
+                if (vocalAssignments is null)
+                {
+                    return VocalAssignmentNeeded(singingModels, tracks);
+                }
+
+                if (vocalAssignments.TryGetValue("all", out var allTrack))
+                {
+                    foreach (var name in singingModels.Keys)
+                    {
+                        resolvedAssignments[name] = allTrack;
+                    }
+                }
+                else
+                {
+                    foreach (var (name, track) in vocalAssignments)
+                    {
+                        resolvedAssignments[name] = track;
+                    }
+                }
+
+                var trackLookup = new Dictionary<string, LyricTrack>();
+                foreach (var track in tracks)
+                {
+                    trackLookup[track.TrackName] = track;
+                }
+
+                foreach (var track in tracks)
+                {
+                    var words = track.Words.Select(w => new TimingTrackLabel(w.Word, (long)(w.StartTime * 1000), (long)(w.EndTime * 1000))).ToList();
+                    var phonemes = track.Phonemes.Select(p => new TimingTrackLabel(p.Phoneme, p.StartTimeMs, p.EndTimeMs)).ToList();
+                    timingTracks.Add(new TimingTrack(track.TrackName, [words, words, phonemes]));
+                }
+
+                foreach (var (modelName, faceDefinition) in singingModels)
+                {
+                    var assignedName = resolvedAssignments.GetValueOrDefault(modelName);
+                    var assigned = !string.IsNullOrEmpty(assignedName) ? trackLookup.GetValueOrDefault(assignedName) : null;
+                    if (assigned is null)
+                    {
+                        // No (known) assignment: the first track.
+                        assigned = tracks[0];
+                        assignedName = assigned.TrackName;
+                    }
+
+                    var random = new PythonRandom(PythonSeed.Crc32(modelName + stem));
+
+                    // Layer 0: a background that lights the whole model, section by section.
+                    for (int sectionIndex = 0; sectionIndex < sections.Length; sectionIndex++)
+                    {
+                        var section = sections[sectionIndex];
+                        string bedKey = section.EnergyLevel >= HighEnergyThreshold ? "Twinkle_dense"
+                            : section.EnergyLevel < LowEnergyThreshold ? "ColorWash_slow"
+                            : random.Choice(["Twinkle_ambient", "ColorWash_cycling", "Butterfly_gentle"]);
+                        allEffects.Add(new EffectPlacement(
+                            modelName, 0, EffectName(bedKey), (long)(section.StartTime * 1000), (long)(section.EndTime * 1000),
+                            Settings(bedKey), palettePool[sectionIndex % palettePool.Count]));
+                    }
+
+                    // Layer 1: the Faces effect, singing the assigned track for the whole song.
+                    var faces = new OrderedDictionary<string, string>
+                    {
+                        ["E_CHECKBOX_Faces_Outline"] = "1",
+                        ["E_CHOICE_Faces_EyeBlinkDuration"] = "Normal",
+                        ["E_CHOICE_Faces_EyeBlinkFrequency"] = "Normal",
+                        ["E_CHOICE_Faces_Eyes"] = "Auto",
+                        ["E_CHOICE_Faces_FaceDefinition"] = faceDefinition,
+                        ["E_CHOICE_Faces_TimingTrack"] = assignedName!,
+                        ["T_TEXTCTRL_Fadein"] = "0.5",
+                        ["T_TEXTCTRL_Fadeout"] = "0.5",
+                    };
+                    allEffects.Add(new EffectPlacement(
+                        modelName, 1, "Faces", 0, (long)(analysis.DurationSeconds * 1000), faces, palettePool[0]));
+                }
+            }
+            else
+            {
+                // Lyrics unavailable: singing models are sequenced as custom props.
+                foreach (var name in singingModels.Keys)
+                {
+                    GenerateFor([name], "custom", name);
+                }
+            }
         }
 
         var spec = new SequenceSpec(
@@ -329,12 +423,44 @@ internal static class SequenceEngine
             ["layers_used"] = allEffects.Select(e => e.Layer).Distinct().Count(),
             ["unique_palettes"] = palettePool.Count,
             ["model_groups"] = groups.Count,
-            ["has_lyrics"] = false,
+            ["has_lyrics"] = hasLyrics,
             ["timing_tracks"] = new JsonArray([.. timingTracks.Select(t => JsonValue.Create(t.Name))]),
-            ["singing_models"] = new JsonArray(),
-            ["vocal_assignments"] = new JsonObject(),
+            ["singing_models"] = hasLyrics ? new JsonArray([.. singingModels.Keys.Select(n => JsonValue.Create(n))]) : new JsonArray(),
+            ["vocal_assignments"] = hasLyrics ? ToJson(resolvedAssignments) : new JsonObject(),
             ["message"] = $"Sequence created: {Path.GetFileName(outputPath)}. Open in xLights to preview and render.",
         };
+    }
+
+    /// <summary>
+    /// Upstream's answer when the show has singing models and lyrics but no vocal assignments: the models and tracks,
+    /// so the agent can ask the user which track each model sings. No sequence is written.
+    /// </summary>
+    private static JsonObject VocalAssignmentNeeded(OrderedDictionary<string, string> singingModels, List<LyricTrack> tracks) => new()
+    {
+        ["needs_vocal_assignment"] = true,
+        ["singing_models"] = new JsonArray([.. singingModels.Select(m => new JsonObject { ["model_name"] = m.Key, ["face_definition"] = m.Value })]),
+        ["vocal_tracks"] = new JsonArray([.. tracks.Select(t => new JsonObject
+        {
+            ["track_name"] = t.TrackName,
+            ["source"] = t.Source,
+            ["word_count"] = t.Words.Count,
+        })]),
+        ["message"] =
+            "Singing face models and vocal tracks detected. " +
+            "Please assign vocal tracks to models using the vocal_assignments parameter. " +
+            "Pass a dict mapping model names to track names, " +
+            "or use {\"all\": \"<track_name>\"} to assign one track to all singing models.",
+    };
+
+    private static JsonObject ToJson(OrderedDictionary<string, string> map)
+    {
+        var o = new JsonObject();
+        foreach (var (k, v) in map)
+        {
+            o[k] = v;
+        }
+
+        return o;
     }
 
     /// <summary>

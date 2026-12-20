@@ -40,6 +40,11 @@ builder.Services.AddSingleton(sp => new XLightsMcp.Audio.Separation.DemucsModelS
     XLightsMcp.Audio.Separation.DemucsModelStore.DefaultDirectory(),
     logger: sp.GetRequiredService<ILogger<XLightsMcp.Audio.Separation.DemucsModelStore>>()));
 
+// The lyrics model (Whisper base) is downloaded on first use to ~/.xlights-mcp-net/models/whisper.
+builder.Services.AddSingleton(sp => new XLightsMcp.Audio.Lyrics.WhisperModelStore(
+    XLightsMcp.Audio.Lyrics.WhisperModelStore.DefaultDirectory(),
+    logger: sp.GetRequiredService<ILogger<XLightsMcp.Audio.Lyrics.WhisperModelStore>>()));
+
 // Add the MCP services: the transport to use (stdio) and the tools to register.
 // The SDK would report the four-part assembly version (1.0.0.0); clients see <Var-Version> instead.
 builder.Services

@@ -1,3 +1,5 @@
+using XLightsMcp.Tools;
+
 namespace XLightsMcp.Audio.Lyrics;
 
 /// <summary>What decoding one 30-second window gave, as openai-whisper's <c>DecodingResult</c>.</summary>
@@ -87,7 +89,7 @@ internal sealed class WhisperDecoding(WhisperModel model, WhisperTokenizer token
             sampled.Add(tokens[i]);
         }
 
-        var text = Python.Strip(tk.Decode(sampled));
+        var text = PythonText.Strip(tk.Decode(sampled));
         return new WhisperDecodingResult(
             [.. sampled], text, sumLogprobs / (sampled.Count + 1), noSpeechProb, temperature, ZlibDeflate.CompressionRatio(text));
     }

@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json.Nodes;
 using XLightsMcp.Audio.Lyrics;
+using XLightsMcp.Tools;
 
 namespace XLightsMcp.Audio.Tests;
 
@@ -63,15 +64,15 @@ public sealed class WhisperTranscribeTests
         {
             double x = double.Parse((string)c![0]!, CultureInfo.InvariantCulture);
             double expected = double.Parse((string)c[1]!, CultureInfo.InvariantCulture);
-            Assert.True(expected == Python.Round2(x), $"round({x:R}, 2) is {expected:R}, not {Python.Round2(x):R}");
+            Assert.True(expected == PythonText.Round(x, 2), $"round({x:R}, 2) is {expected:R}, not {PythonText.Round(x, 2):R}");
         }
     }
 
     [Fact]
     public void StripsWhatPythonStrips()
     {
-        Assert.Equal("a b", Python.Strip("\x1c\u3000 a b\t\n\x85"));
-        Assert.Equal("\u200bx", Python.Strip("\u200bx "));
+        Assert.Equal("a b", PythonText.Strip("\x1c\u3000 a b\t\n\x85"));
+        Assert.Equal("\u200bx", PythonText.Strip("\u200bx "));
     }
 
     [Fact]

@@ -1,0 +1,16 @@
+<xrgb><models>
+<model name="Arch 1" DisplayAs="Arches" parm1="1" parm2="50"/>
+<model name="Arch 2" DisplayAs="Arches" parm1="1" parm2="50"/>
+<model name="Arch 3" DisplayAs="Arches" parm1="1" parm2="50"/>
+<model name="Cane-1" DisplayAs="Single Line" parm1="1" parm2="30"/>
+<model name="Cane-2" DisplayAs="Custom" PixelCount="30"/>
+<model name="Mega Tree" DisplayAs="Tree 360" parm1="16" parm2="50"/>
+<model name="Window 1" DisplayAs="Window Frame" PixelCount="80"/>
+<model name="Roof" DisplayAs="Poly Line" PolyStrings="1" NodesPerString="200"/>
+<model name="Snowman" DisplayAs="Custom" PixelCount="120"><faceInfo Name="Snowman Face"/></model>
+<model name="Flake &amp; &lt;Star&gt; &quot;1&quot;" DisplayAs="Custom" PixelCount="60"/>
+<model name="Flake &amp; &lt;Star&gt; &quot;2&quot;" DisplayAs="Custom" PixelCount="60"/>
+<model name="Über Spinner" DisplayAs="Spinner" PixelCount="60"/>
+
+<model name="Pumpkin" DisplayAs="Custom" PixelCount="90"><faceInfo Name="Pumpkin Mouth"/><faceInfo Name="Pumpkin Eyes"/></model>
+</models><modelGroups><modelGroup name="Arches" models="Arch 1,Arch 2,Arch 3"/></modelGroups></xrgb>

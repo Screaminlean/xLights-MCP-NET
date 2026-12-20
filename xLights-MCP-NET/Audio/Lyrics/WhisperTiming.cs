@@ -1,3 +1,5 @@
+using XLightsMcp.Tools;
+
 namespace XLightsMcp.Audio.Lyrics;
 
 /// <summary>A word with its timing in seconds, as in a segment's <c>words</c>.</summary>
@@ -105,7 +107,7 @@ internal sealed class WhisperTiming(WhisperTokenizer tokenizer, (int Layer, int 
                 var timing = alignment[wordIndex];
                 if (timing.Word.Length > 0)
                 {
-                    words.Add(new WhisperWord(timing.Word, Python.Round2(timeOffset + timing.Start), Python.Round2(timeOffset + timing.End)));
+                    words.Add(new WhisperWord(timing.Word, PythonText.Round(timeOffset + timing.Start, 2), PythonText.Round(timeOffset + timing.End, 2)));
                 }
 
                 savedTokens += timing.Tokens.Count;
@@ -423,7 +425,7 @@ internal sealed class WhisperTiming(WhisperTokenizer tokenizer, (int Layer, int 
         {
             var previous = alignment[i];
             var following = alignment[j];
-            if (previous.Word.StartsWith(' ') && PrependPunctuations.Contains(Python.Strip(previous.Word), StringComparison.Ordinal))
+            if (previous.Word.StartsWith(' ') && PrependPunctuations.Contains(PythonText.Strip(previous.Word), StringComparison.Ordinal))
             {
                 following.Word = previous.Word + following.Word;
                 following.Tokens = [.. previous.Tokens, .. following.Tokens];
@@ -471,7 +473,7 @@ internal sealed class WhisperTiming(WhisperTokenizer tokenizer, (int Layer, int 
             var subword = subwords[i];
             bool special = subwordTokens[i][0] >= tokenizer.Eot;
             bool withSpace = subword.StartsWith(' ');
-            bool punctuation = AsciiPunctuation.Contains(Python.Strip(subword), StringComparison.Ordinal);
+            bool punctuation = AsciiPunctuation.Contains(PythonText.Strip(subword), StringComparison.Ordinal);
             if (special || withSpace || punctuation || words.Count == 0)
             {
                 words.Add(subword);

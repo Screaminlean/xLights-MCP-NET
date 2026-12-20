@@ -1,6 +1,7 @@
 using System.Text.Json.Nodes;
 using XLightsMcp.Audio.Beats;
 using XLightsMcp.Audio.Caching;
+using XLightsMcp.Audio.Lyrics;
 using XLightsMcp.Audio.Separation;
 using XLightsMcp.Audio.Spectrum;
 using XLightsMcp.Audio.Structure;
@@ -150,7 +151,9 @@ public sealed class SequenceEngineTests : IDisposable
     public void ToolChecksFileModeAndShow()
     {
         var store = new ConfigStore(Path.Combine(_root, "config"), []);
-        var tools = new SequenceTools(new AnalysisCache(Path.Combine(_root, "cache")), store, new DemucsModelStore(Path.Combine(_root, "models")));
+        var tools = new SequenceTools(
+            new AnalysisCache(Path.Combine(_root, "cache")), store, new DemucsModelStore(Path.Combine(_root, "models")),
+            new WhisperModelStore(Path.Combine(_root, "whisper")));
         var song = Path.Combine(_root, "song.mp3");
 
         Assert.Equal($"File not found: {song}", (string?)tools.CreateSequence(song)["error"]);
@@ -175,6 +178,90 @@ public sealed class SequenceEngineTests : IDisposable
         Assert.Equal(["status", "available_shows", "active_show", "action_required"], choose.Select(p => p.Key));
         Assert.Equal("show_selection_required", (string?)choose["status"]);
         Assert.Equal("christmas", (string?)choose["active_show"]);
+    }
+
+    /// <summary>The lyric tracks the oracle gave upstream's engine in place of Whisper's.</summary>
+    private static List<LyricTrack> LyricTracks() =>
+        System.Text.Json.JsonSerializer.Deserialize<List<LyricTrack>>(
+            JsonNode.Parse(File.ReadAllText(Path.Combine(Fixtures, "results.json")))!["lyric_tracks"]!.ToJsonString())!;
+
+    private static Dictionary<string, string>? Assignments(string? json) =>
+        json is null ? null : System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(json);
+
+    [Theory]
+    [InlineData("singers", null, "lyrics-all", "{\"all\": \"Full Mix Vocals\"}")]
+    [InlineData("singers", "stems", "lyrics-some", "{\"Snowman\": \"Full Mix Vocals\", \"Nobody\": \"Vocals\"}")]
+    [InlineData("groups", null, "lyrics-unknown", "{\"Snowman\": \"Missing\", \"all\": \"\"}")]
+    [InlineData("prefix", null, "lyrics-empty", "{}")]
+    public void SingingFacesMatchUpstreamByteForByte(string show, string? stems, string expected, string assignments)
+    {
+        var folder = CopyShow(show);
+
+        var result = SequenceEngine.GenerateAuto(
+            LoadAnalysis(stems), ShowReader.LoadShowConfig(folder), "Jingle Test.mp3", null, Assignments(assignments), LyricTracks);
+
+        var output = (string)result["output_path"]!;
+        Assert.Equal(Text(Path.Combine(Fixtures, expected + ".xsq")), Text(output));
+        result.Remove("output_path");
+        AssertSameJson(Expected(expected), result);
+    }
+
+    [Fact]
+    public void AsksWhichTrackEachSingingModelSingsWithoutWriting()
+    {
+        var folder = CopyShow("singers");
+
+        var result = SequenceEngine.GenerateAuto(LoadAnalysis(), ShowReader.LoadShowConfig(folder), "Jingle Test.mp3", null, null, LyricTracks);
+
+        AssertSameJson(Expected("lyrics-ask"), result);
+        Assert.Empty(Directory.GetFiles(folder, "*.xsq"));
+    }
+
+    [Fact]
+    public void SingingModelsAreCustomPropsWithoutLyrics()
+    {
+        var folder = CopyShow("groups");
+        List<LyricTrack> Unusable() => [.. LyricTracks().Where(t => t.Phonemes.Count == 0)];
+
+        var result = SequenceEngine.GenerateAuto(
+            LoadAnalysis(), ShowReader.LoadShowConfig(folder), "Jingle Test.mp3", null, new Dictionary<string, string> { ["all"] = "Vocals" }, Unusable);
+
+        Assert.Equal(Text(Path.Combine(Fixtures, "groups-default.xsq")), Text((string)result["output_path"]!));
+        result.Remove("output_path");
+        AssertSameJson(Expected("groups-default"), result);
+    }
+
+    [Fact]
+    public void LyricsAreOnlyTranscribedForShowsWithSingingModels()
+    {
+        var folder = CopyShow("groups");
+        var show = ShowReader.LoadShowConfig(folder);
+        var noSingers = show with { Models = [.. show.Models.Where(m => m.FaceDefinitions.Count == 0)] };
+
+        SequenceEngine.GenerateAuto(LoadAnalysis(), noSingers, "Jingle Test.mp3", null, null,
+            () => throw new InvalidOperationException("lyrics shouldn't be transcribed"));
+    }
+
+    [Fact]
+    public void PhonemesMatchUpstream()
+    {
+        var data = JsonNode.Parse(File.ReadAllText(Path.Combine(Fixtures, "phonemes.json")))!;
+        foreach (var (word, expected) in data["sequences"]!.AsObject())
+        {
+            Assert.Equal(expected!.AsArray().Select(p => (string)p!), LyricsExtractor.WordToPhonemeSequence(word));
+        }
+
+        var words = data["words"]!.AsArray().Select(w => new LyricWord((string)w![0]!, (double)w[1]!, (double)w[2]!)).ToList();
+        var events = LyricsExtractor.WordsToPhonemes(words);
+        var expectedEvents = data["events"]!.AsArray();
+        Assert.Equal(expectedEvents.Count, events.Count);
+        for (int i = 0; i < events.Count; i++)
+        {
+            var e = expectedEvents[i]!;
+            Assert.Equal(
+                new PhonemeEvent((string)e["phoneme"]!, (long)e["start_time_ms"]!, (long)e["end_time_ms"]!, (string)e["word"]!),
+                events[i]);
+        }
     }
 
     [Fact]

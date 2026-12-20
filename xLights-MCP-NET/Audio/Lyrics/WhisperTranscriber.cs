@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using XLightsMcp.Tools;
 
 namespace XLightsMcp.Audio.Lyrics;
 
@@ -173,7 +174,7 @@ internal sealed class WhisperTranscriber(WhisperModel model, ILogger? logger = n
 
             foreach (var segment in currentSegments)
             {
-                if (segment.Start == segment.End || Python.Strip(segment.Text).Length == 0)
+                if (segment.Start == segment.End || PythonText.Strip(segment.Text).Length == 0)
                 {
                     segment.Text = "";
                     segment.Tokens = [];
