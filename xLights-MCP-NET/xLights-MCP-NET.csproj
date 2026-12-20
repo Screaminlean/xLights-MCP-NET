@@ -6,6 +6,8 @@
     <OutputType>Exe</OutputType>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- The stem separator's matrix kernels use pointers. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
     <!-- Keep the .pdb out of the publish folder (debug builds still produce it in bin\) -->
     <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>

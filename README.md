@@ -12,7 +12,8 @@
 
 An MCP server that analyzes music for xLights light show sequencing.
 
-Audio is decoded in managed code, so users install nothing extra (no FFmpeg, no Python).
+Audio is decoded, analyzed and separated into stems in managed code, so users install nothing extra (no FFmpeg, no
+Python). The stem separation model (84 MB) is downloaded once, the first time it's needed.
 Supported audio formats: **MP3** and **WAV**.
 
 The server is published as a single self-contained executable, so the target machine doesn't need the .NET runtime either.
@@ -109,12 +110,26 @@ Refer to the VS Code or Visual Studio documentation for more information on conf
 | `fpp_start_playlist` | Starts a playlist on FPP, once or repeating |
 | `fpp_stop` | Stops playback on FPP |
 
-Stem separation (vocals, drums, bass) isn't available, so `analyze_song` reports stems as unavailable.
-Lyrics aren't available either, so `create_sequence` sequences singing-face models like other props.
-
-`create_sequence` builds each sequence in three layers: a background effect for each section, movement that changes
-with the bars, and accents on the beats in loud sections. Models in the same xLights group get the same effects.
+`create_sequence` builds each sequence in three layers: a background effect for each section, movement that changes with the bars, and accents on drum hits in loud sections. Models in the same xLights group get the same effects.
 A song always produces the same sequence for the same show.
+
+### Stems
+
+`analyze_song`, `create_sequence` and `preview_plan` split each song into drums, bass, other and vocals stems with the same model as the Python server, Demucs's htdemucs, ported to .NET.`create_sequence` uses them as the Python server does: the stem with the most energy in each section steers its movement and accent effects, accents land on drum hits, and the drums, bass and other stems' onsets become `Drums`, `Bass` and `Instruments` timing tracks.
+
+- The first time, the model's weights (84 MB) are downloaded from the Demucs author's Hugging Face page to `~/.xlights-mcp-net/models/htdemucs`. The file is used only if its SHA-256 matches the expected one.
+- Separating a song takes about half a minute per minute of audio on a recent laptop CPU (90 seconds for a 3-minute song on an Intel Core i7-12650H), and needs about 1.6 GB of memory while it runs.
+- The stems are saved as WAV files in a `stems/<song>` folder beside the song, as the Python server saves them: about 40 MB per minute of audio. They are reused next time; delete the folder to separate the song again.
+- To turn separation off, set `"enable_stems": false` in the `audio` section of `config.json`. Sequences then put accents on the beats instead.
+- Lyrics aren't available, so `create_sequence` sequences singing-face models like other props.
+
+One deliberate difference: the Python server's Demucs shifts the audio by a random amount before separating, so its
+stems, and the sequences made from them, change a little from run to run (in a test with a 3-minute song, between
+500 and 940 of about 4,500 effects). This server leaves the shift out, so a song gives the same stems and the same
+sequence every time. Its stems match the Python server's, separated without the shift, to within one 16-bit step.
+
+The model's weights are not part of this project and not covered by its licence. The Demucs authors say the weights'
+licence is unclear, because some of the training data was licensed only for research.
 
 `remap_sequence` matches the imported sequence's models to yours by manual overrides, then the same name, shared
 words, the same model type with a similar pixel count, and finally the closest pixel count. Singing-face models are
@@ -158,7 +173,8 @@ private and FPP on a network you trust. On Linux and macOS the server makes the 
 FPP answers start and stop requests with plain text (`Playlist Starting`, `Stopped`) rather than JSON. The FPP tools
 report a reply like that as `{"success": true, "response": "..."}`.
 
-In the `audio` section, `cache_dir` and `sample_rate` are used. The other audio settings are not used yet.
+In the `audio` section, `cache_dir`, `sample_rate` and `enable_stems` are used. The other audio settings are not used
+yet; `demucs_model` isn't used by the Python server either, which always separates with htdemucs.
 
 ## Testing the MCP Server
 
@@ -196,7 +212,8 @@ Still open:
   releasing. Help is wanted to [try the server on Linux and macOS](CONTRIBUTING.md#testing-on-linux-and-macos).
 - [SECURITY.md](SECURITY.md): what an MCP client can ask the server to do, and how to report a vulnerability
   privately.
-- [PRIVACY.md](PRIVACY.md): what the server sends to the MCP client and to FPP, and what it keeps on disk.
+- [PRIVACY.md](PRIVACY.md): what the server sends to the MCP client, to FPP and to Hugging Face, and what it keeps
+  on disk.
 
 ## License
 

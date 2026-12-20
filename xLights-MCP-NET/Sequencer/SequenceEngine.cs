@@ -9,14 +9,15 @@ namespace XLightsMcp.Sequencer;
 
 /// <summary>
 /// Port of upstream's <c>sequencer/engine.py</c>: turns a song analysis and a show's models into a three-layer
-/// sequence: a background bed per section, motion synced to bars, and accents on beats.
+/// sequence: a background bed per section, motion synced to bars, and accents on drum hits (or beats without stems).
 /// </summary>
 /// <remarks>
 /// Effect choices are seeded from the CRC-32 of song and model names, as upstream's are, so a song always gives the
-/// same sequence.
+/// same sequence. When the analysis has stems, the stem with the most energy in each section steers its motion and
+/// accent effects, and the drums, bass and other stems' onsets become timing tracks.
 /// <para>
-/// Stem separation and lyrics aren't ported, so as in an upstream install without those extras: the dominant stem is
-/// always "other", there are no instrument timing tracks, and singing-face models are sequenced as custom props.
+/// Lyrics aren't ported, so as in an upstream install without Whisper, singing-face models are sequenced as custom
+/// props.
 /// </para>
 /// </remarks>
 internal static class SequenceEngine
@@ -158,6 +159,7 @@ internal static class SequenceEngine
         var lastMotionKey = new Dictionary<string, string>();
         long beatMs = (long)(60000 / Math.Max(analysis.Beats.Tempo, 60));
         long accentMs = Math.Min(beatMs, 500);
+        var stemData = analysis.StemAnalysis;
 
         void GenerateFor(IReadOnlyList<string> names, string category, string seed)
         {
@@ -176,6 +178,7 @@ internal static class SequenceEngine
                 bool useAccents = config.UseAccents && high;
                 long sectionStart = (long)(section.StartTime * 1000);
                 long sectionEnd = (long)(section.EndTime * 1000);
+                string dominantStem = stemData.Available ? stemData.DominantStem(section.StartTime, section.EndTime) : "other";
 
                 void Place(int layer, string key, long start, long end, ColorPalette p)
                 {
@@ -195,9 +198,13 @@ internal static class SequenceEngine
                 // Layer 1: motion, changing every 2 bars (high energy) or 4, and not repeating the last section's.
                 if (useMotion)
                 {
+                    // A section type's override first, then the dominant stem's choices for this category.
                     var motionChoices = config.MotionOverride?.GetValueOrDefault(category) is { Length: > 0 } motionOverride
                         ? motionOverride
-                        : MotionEffects.GetValueOrDefault(category, MotionEffects["other"]);
+                        : stemData.Available && StemMotionOverrides.TryGetValue(dominantStem, out var stemMotions)
+                            && stemMotions.GetValueOrDefault(category) is { Length: > 0 } stemChoices
+                            ? stemChoices
+                            : MotionEffects.GetValueOrDefault(category, MotionEffects["other"]);
                     var previous = lastMotionKey.GetValueOrDefault(seed);
                     var available = motionChoices.Where(k => k != previous).ToList();
                     if (available.Count == 0)
@@ -232,15 +239,33 @@ internal static class SequenceEngine
                     }
                 }
 
-                // Layer 2: accents on every beat (very high energy) or every second beat.
+                // Layer 2: accents, none while vocals dominate. They land on every second drum hit (very high energy)
+                // or every fourth; without a drums stem, on every beat or every second beat.
                 if (useAccents)
                 {
-                    var accentKey = random.Choice(StemAccentOverrides["other"]);
-                    int interval = section.EnergyLevel > 0.85 ? 1 : 2;
-                    var beats = sectionBeats[sectionIndex];
-                    for (int j = 0; j * interval < beats.Count; j++)
+                    var accentChoices = StemAccentOverrides.GetValueOrDefault(dominantStem, ["Shockwave_hit"]);
+                    if (accentChoices.Length == 0)
                     {
-                        long t = (long)(beats[j * interval] * 1000);
+                        continue;
+                    }
+
+                    var accentKey = random.Choice(accentChoices);
+                    List<double> times;
+                    int interval;
+                    if (stemData.Available && stemData.Stems.ContainsKey("drums"))
+                    {
+                        times = stemData.OnsetsInRange("drums", section.StartTime, section.EndTime);
+                        interval = section.EnergyLevel > 0.85 ? 2 : 4;
+                    }
+                    else
+                    {
+                        times = sectionBeats[sectionIndex];
+                        interval = section.EnergyLevel > 0.85 ? 1 : 2;
+                    }
+
+                    for (int j = 0; j * interval < times.Count; j++)
+                    {
+                        long t = (long)(times[j * interval] * 1000);
                         Place(2, accentKey, t, t + accentMs, palettePool[(paletteIndex + j) % palettePool.Count]);
                     }
                 }
@@ -257,13 +282,30 @@ internal static class SequenceEngine
             GenerateFor([model.Name], model.ModelCategory, model.Name);
         }
 
+        // Instrument timing tracks: a short "x" label on each onset of the drums, bass and other stems.
+        var timingTracks = new List<TimingTrack>();
+        if (stemData.Available)
+        {
+            long labelMs = Math.Min(beatMs / 2, 200);
+            foreach (var (stemName, trackName) in new[] { ("drums", "Drums"), ("bass", "Bass"), ("other", "Instruments") })
+            {
+                if (!stemData.Stems.TryGetValue(stemName, out var onsets) || onsets.OnsetTimes.Length == 0)
+                {
+                    continue;
+                }
+
+                var labels = onsets.OnsetTimes.Select(t => new TimingTrackLabel("x", (long)(t * 1000), (long)(t * 1000) + labelMs)).ToList();
+                timingTracks.Add(new TimingTrack(trackName, [labels]));
+            }
+        }
+
         foreach (var name in singingModels.Keys)
         {
             GenerateFor([name], "custom", name);
         }
 
         var spec = new SequenceSpec(
-            stem, audioPath, (long)(analysis.DurationSeconds * 1000), palettePool, allEffects, []);
+            stem, audioPath, (long)(analysis.DurationSeconds * 1000), palettePool, allEffects, timingTracks);
 
         // Never overwrite: "Song.xsq", then "Song (generated 1).xsq" and so on.
         var outputPath = PythonPath.Join(show.ShowPath, $"{stem}.xsq");
@@ -288,7 +330,7 @@ internal static class SequenceEngine
             ["unique_palettes"] = palettePool.Count,
             ["model_groups"] = groups.Count,
             ["has_lyrics"] = false,
-            ["timing_tracks"] = new JsonArray(),
+            ["timing_tracks"] = new JsonArray([.. timingTracks.Select(t => JsonValue.Create(t.Name))]),
             ["singing_models"] = new JsonArray(),
             ["vocal_assignments"] = new JsonObject(),
             ["message"] = $"Sequence created: {Path.GetFileName(outputPath)}. Open in xLights to preview and render.",

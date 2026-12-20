@@ -1,14 +1,16 @@
 using System.ComponentModel;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Microsoft.Extensions.Logging;
 using ModelContextProtocol;
 using ModelContextProtocol.Server;
 using XLightsMcp.Audio;
 using XLightsMcp.Audio.Caching;
+using XLightsMcp.Audio.Separation;
 using XLightsMcp.Config;
 using XLightsMcp.Remap;
-using XLightsMcp.Show;
 using XLightsMcp.Sequencer;
+using XLightsMcp.Show;
 
 namespace XLightsMcp.Tools;
 
@@ -17,7 +19,7 @@ namespace XLightsMcp.Tools;
 /// <c>remap_sequence</c>.
 /// Parameter names are snake_case because the SDK publishes them as written, and clients expect upstream's names.
 /// </summary>
-internal class SequenceTools(AnalysisCache cache, ConfigStore store)
+internal class SequenceTools(AnalysisCache cache, ConfigStore store, DemucsModelStore models, ILogger<SequenceTools>? logger = null)
 {
     private static readonly string[] Modes = ["auto", "guided", "template"];
 
@@ -189,8 +191,8 @@ internal class SequenceTools(AnalysisCache cache, ConfigStore store)
     private static JsonObject Remapped(RemapResult result) =>
         JsonNode.Parse(JsonSerializer.Serialize(result, PythonOutput.SerializerOptions))!.AsObject();
 
-    private SongAnalysis Analyze(string path) =>
-        SongAnalyzer.ToSongAnalysis(path, AudioTools.Core(cache, path, store.Current.Audio.SampleRate));
+    /// <summary>Upstream <c>full_analysis</c>, stems included when <c>audio.enable_stems</c> is on.</summary>
+    private SongAnalysis Analyze(string path) => AudioTools.FullAnalysis(cache, store, models, path, logger);
 
     /// <summary>
     /// Upstream <c>_resolve_show</c>: the named show, or the only one configured. Otherwise an error, or a request to

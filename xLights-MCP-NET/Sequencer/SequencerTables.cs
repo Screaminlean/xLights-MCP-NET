@@ -151,7 +151,53 @@ internal static class SequencerTables
         ["other"] = ["Shockwave_hit"],
     };
 
-    /// <summary>Accent effects by dominant stem. Without stems the dominant stem is always "other".</summary>
+    /// <summary>Motion effects to prefer when a stem dominates the section, per model category.</summary>
+    public static readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, string[]>> StemMotionOverrides =
+        new Dictionary<string, IReadOnlyDictionary<string, string[]>>
+    {
+        ["drums"] = new Dictionary<string, string[]>
+        {
+            ["arch"] = ["Chase_left", "Chase_right", "Chase_bounce"],
+            ["tree"] = ["Meteors_rain", "Meteors_explode"],
+            ["single_line"] = ["Chase_left", "Chase_right", "Chase_bounce"],
+            ["poly_line"] = ["Chase_left", "Chase_right"],
+            ["window"] = ["Marquee_default"],
+            ["custom"] = ["Plasma_fast", "Warp_wavy"],
+            ["other"] = ["Chase_from_middle", "ColorWash_fast"],
+        },
+        ["bass"] = new Dictionary<string, string[]>
+        {
+            ["arch"] = ["ColorWash_fast", "Chase_from_middle"],
+            ["tree"] = ["Spirals_slow", "Pinwheel_sweep"],
+            ["single_line"] = ["ColorWash_fast", "Chase_from_middle"],
+            ["poly_line"] = ["ColorWash_fast"],
+            ["window"] = ["ColorWash_fast"],
+            ["custom"] = ["Plasma_slow", "Warp_mirror"],
+            ["other"] = ["ColorWash_fast"],
+        },
+        ["vocals"] = new Dictionary<string, string[]>
+        {
+            ["arch"] = ["ColorWash_slow", "Twinkle_ambient"],
+            ["tree"] = ["Spirals_slow", "Plasma_slow"],
+            ["single_line"] = ["ColorWash_slow"],
+            ["poly_line"] = ["ColorWash_slow"],
+            ["window"] = ["ColorWash_slow"],
+            ["custom"] = ["Butterfly_gentle", "Twinkle_ambient"],
+            ["other"] = ["ColorWash_slow"],
+        },
+        ["other"] = new Dictionary<string, string[]>
+        {
+            ["arch"] = ["Chase_left", "Chase_right", "Chase_from_middle"],
+            ["tree"] = ["Spirals_fast", "Spirals_reverse", "Pinwheel_sweep"],
+            ["single_line"] = ["Chase_left", "Chase_right"],
+            ["poly_line"] = ["Chase_left", "Chase_right"],
+            ["window"] = ["Marquee_default"],
+            ["custom"] = ["Plasma_fast", "Warp_wavy", "Warp_mirror"],
+            ["other"] = ["Chase_from_middle"],
+        },
+    };
+
+    /// <summary>Accent effects to prefer when a stem dominates the section; none while vocals dominate.</summary>
     public static readonly IReadOnlyDictionary<string, string[]> StemAccentOverrides = new Dictionary<string, string[]>
     {
         ["drums"] = ["Shockwave_hit", "Morph_quick"],

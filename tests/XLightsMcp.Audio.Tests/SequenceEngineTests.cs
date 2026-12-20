@@ -1,6 +1,7 @@
 using System.Text.Json.Nodes;
 using XLightsMcp.Audio.Beats;
 using XLightsMcp.Audio.Caching;
+using XLightsMcp.Audio.Separation;
 using XLightsMcp.Audio.Spectrum;
 using XLightsMcp.Audio.Structure;
 using XLightsMcp.Config;
@@ -23,9 +24,12 @@ public sealed class SequenceEngineTests : IDisposable
 
     public void Dispose() => Directory.Delete(_root, recursive: true);
 
-    private static SongAnalysis LoadAnalysis()
+    private static SongAnalysis LoadAnalysis(string? stems = null)
     {
         var data = JsonNode.Parse(File.ReadAllText(Path.Combine(Fixtures, "analysis.json")))!;
+        var stemAnalysis = stems is null
+            ? new StemAnalysis()
+            : System.Text.Json.JsonSerializer.Deserialize<StemAnalysis>(data["stem_analyses"]![stems]!.ToJsonString())!;
         return new SongAnalysis
         {
             FilePath = "Jingle Test.mp3",
@@ -45,6 +49,7 @@ public sealed class SequenceEngineTests : IDisposable
                 EndTime = (double)s["end_time"]!,
                 EnergyLevel = (double)s["energy_level"]!,
             }).ToArray(),
+            StemAnalysis = stemAnalysis,
         };
     }
 
@@ -69,14 +74,16 @@ public sealed class SequenceEngineTests : IDisposable
     }
 
     [Theory]
-    [InlineData("groups", null, "groups-default")]
-    [InlineData("groups", "Spooky Halloween", "groups-spooky_halloween")]
-    [InlineData("prefix", null, "prefix-default")]
-    public void AutoModeMatchesUpstreamByteForByte(string show, string? theme, string expected)
+    [InlineData("groups", null, "groups-default", null)]
+    [InlineData("groups", "Spooky Halloween", "groups-spooky_halloween", null)]
+    [InlineData("prefix", null, "prefix-default", null)]
+    [InlineData("groups", null, "groups-default-stems", "stems")]
+    [InlineData("prefix", "Spooky Halloween", "prefix-spooky_halloween-stems-partial", "stems-partial")]
+    public void AutoModeMatchesUpstreamByteForByte(string show, string? theme, string expected, string? stems)
     {
         var folder = CopyShow(show);
 
-        var result = SequenceEngine.GenerateAuto(LoadAnalysis(), ShowReader.LoadShowConfig(folder), "Jingle Test.mp3", theme);
+        var result = SequenceEngine.GenerateAuto(LoadAnalysis(stems), ShowReader.LoadShowConfig(folder), "Jingle Test.mp3", theme);
 
         var output = (string)result["output_path"]!;
         Assert.Equal(Path.Combine(folder, "Jingle Test.xsq"), output);
@@ -136,14 +143,14 @@ public sealed class SequenceEngineTests : IDisposable
         var folder = CopyShow("groups");
         Assert.Equal(
             "Template mode not yet implemented. Use 'auto' or 'guided'.",
-            (string?)SequenceEngine.Generate("a.mp3", folder, "template", null, LoadAnalysis)["error"]);
+            (string?)SequenceEngine.Generate("a.mp3", folder, "template", null, () => LoadAnalysis())["error"]);
     }
 
     [Fact]
     public void ToolChecksFileModeAndShow()
     {
         var store = new ConfigStore(Path.Combine(_root, "config"), []);
-        var tools = new SequenceTools(new AnalysisCache(Path.Combine(_root, "cache")), store);
+        var tools = new SequenceTools(new AnalysisCache(Path.Combine(_root, "cache")), store, new DemucsModelStore(Path.Combine(_root, "models")));
         var song = Path.Combine(_root, "song.mp3");
 
         Assert.Equal($"File not found: {song}", (string?)tools.CreateSequence(song)["error"]);

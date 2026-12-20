@@ -7,11 +7,17 @@ terms and settings before using personal or confidential data.
 ## Where processing happens
 
 The server runs on the machine where it is launched. It communicates with its MCP client over standard input and
-output, and decodes and analyses audio itself, without other programs or online services. Show folders and audio files
-must be accessible to the server's user account, including any on network or synchronized drives.
+output, and decodes, analyses and separates audio itself, without other programs or online services. Show folders and
+audio files must be accessible to the server's user account, including any on network or synchronized drives.
 
-The only data the server sends over the network goes to the FPP named in its configuration, and only when an FPP tool
-is used: status and playlist requests, start and stop commands, and the files given to `fpp_upload_sequence`.
+The server sends data over the network in two cases:
+
+- To the FPP named in its configuration, only when an FPP tool is used: status and playlist requests, start and stop
+  commands, and the files given to `fpp_upload_sequence`.
+- To Hugging Face (`huggingface.co` and the servers it redirects to), once, to download the stem separation model the
+  first time a song is separated. The request asks for one fixed file and carries nothing about your shows or songs;
+  Hugging Face sees the machine's IP address and the server's name and version. Setting `"enable_stems": false` in
+  `config.json` before the first analysis avoids it.
 
 The project source does not include a telemetry feature or any upload of show or audio data to an online service.
 This is not a guarantee about the behaviour of dependencies, the operating system, the MCP client, or an AI provider.
@@ -41,6 +47,10 @@ Local processing does **not** mean that show information stays on the machine.
 - Audio analysis results are cached in `~/.xlights-mcp-net/audio_cache` (or the folder named by
   `XLIGHTS_MCP_NET_CACHE_DIR`). Each entry holds the analysis of one audio file, keyed by the file's contents; the
   audio itself is not copied. Entries stay until you delete the folder.
+- The stem separation model is saved in `~/.xlights-mcp-net/models/htdemucs` (inside the folder named by
+  `XLIGHTS_MCP_NET_CONFIG_DIR`, when it is set).
+- When stems are on, `analyze_song`, `create_sequence` and `preview_plan` write the song's separated stems, as WAV
+  audio, into a `stems/<song>` folder beside the song, wherever the song is. They stay there until you remove them.
 - `create_sequence` writes new `.xsq` files into the show folder. They stay there until you remove them.
 - The server writes diagnostic logs to standard error. Error messages can include file paths. The MCP client or its
   host may capture and retain these logs and tool results.
@@ -53,6 +63,6 @@ Local processing does **not** mean that show information stays on the machine.
 - Configure only the show folders needed for the task; review tool approvals, especially FPP uploads and playlist
   control, before proceeding. Use copies of show folders you cannot afford to change.
 - Limit the server's account permissions and access to folders, network shares, and synchronized drives as
-  appropriate. Delete the audio cache and generated sequences you no longer need.
+  appropriate. Delete the audio cache, stems folders and generated sequences you no longer need.
 
 For the server's security boundaries and vulnerability reporting instructions, see [SECURITY.md](SECURITY.md).

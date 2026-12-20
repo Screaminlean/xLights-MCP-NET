@@ -50,6 +50,46 @@
   "vocal_assignments": {},
   "message": "Sequence created: Jingle Test.xsq. Open in xLights to preview and render."
  },
+ "groups-default-stems": {
+  "success": true,
+  "song": "Jingle Test",
+  "duration": "30.0s",
+  "tempo": "128 BPM",
+  "sections": 9,
+  "models_with_effects": 12,
+  "total_effects": 385,
+  "layers_used": 3,
+  "unique_palettes": 10,
+  "model_groups": 3,
+  "has_lyrics": false,
+  "timing_tracks": [
+   "Drums",
+   "Bass",
+   "Instruments"
+  ],
+  "singing_models": [],
+  "vocal_assignments": {},
+  "message": "Sequence created: Jingle Test.xsq. Open in xLights to preview and render."
+ },
+ "prefix-spooky_halloween-stems-partial": {
+  "success": true,
+  "song": "Jingle Test",
+  "duration": "30.0s",
+  "tempo": "128 BPM",
+  "sections": 9,
+  "models_with_effects": 12,
+  "total_effects": 276,
+  "layers_used": 3,
+  "unique_palettes": 7,
+  "model_groups": 2,
+  "has_lyrics": false,
+  "timing_tracks": [
+   "Bass"
+  ],
+  "singing_models": [],
+  "vocal_assignments": {},
+  "message": "Sequence created: Jingle Test.xsq. Open in xLights to preview and render."
+ },
  "guided": {
   "mode": "guided",
   "message": "Here's the song analysis. Tell me which effects you want for each section.",

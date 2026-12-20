@@ -10,12 +10,18 @@ namespace XLightsMcp.Audio;
 /// NLayer's <see cref="MpegFile"/> applies a LAME tag's gapless information only for some encoders, and
 /// differently from mpg123 (it skips the encoder delay but not the decoder's own 529 samples). So this
 /// class splits the stream into frames itself, decodes every audio frame with NLayer's
-/// <see cref="MpegFrameDecoder"/>, and trims as mpg123 does.
+/// <see cref="MpegFrameDecoder"/> (with one table fixed, see <see cref="CreateFrameDecoder"/>), and trims as
+/// mpg123 does.
 /// </remarks>
 internal static class Mp3Decoder
 {
     /// <summary>Decodes to interleaved samples.</summary>
-    public static (float[] Interleaved, int Channels, int SampleRate) Decode(string path)
+    /// <param name="path">The MP3 file.</param>
+    /// <param name="trimGapless">
+    /// Trim the encoder delay and padding as mpg123 does (librosa's samples). Demucs reads songs with sphn, whose
+    /// decoder skips the Xing/Info frame too but keeps every decoded sample, so stem separation passes false.
+    /// </param>
+    public static (float[] Interleaved, int Channels, int SampleRate) Decode(string path, bool trimGapless = true)
     {
         var data = File.ReadAllBytes(path);
         int position = SkipId3v2(data);
@@ -30,7 +36,7 @@ internal static class Mp3Decoder
         }
 
         int channels = first.Header.Channels, sampleRate = first.Header.SampleRate;
-        var decoder = new MpegFrameDecoder();
+        var decoder = CreateFrameDecoder(sampleRate);
         var output = new List<float>(EstimateSamples(data.Length - position, first.Header) * channels);
         var buffer = new float[1152 * 2];
         var frame = new Frame(data);
@@ -43,13 +49,74 @@ internal static class Mp3Decoder
         }
 
         var samples = output.ToArray();
-        if (gapless is { } info)
+        if (trimGapless && gapless is { } info)
         {
             var (start, end) = info.TrimRange(samples.Length / channels);
             samples = samples[(int)(start * channels)..(int)(end * channels)];
         }
 
         return (samples, channels, sampleRate);
+    }
+
+    // Short-block scalefactor band edges (ISO 11172-3 / 13818-3), in lines per window.
+    private static readonly Dictionary<int, int[]> ShortBands = new()
+    {
+        [44100] = [0, 4, 8, 12, 16, 22, 30, 40, 52, 66, 84, 106, 136, 192],
+        [48000] = [0, 4, 8, 12, 16, 22, 28, 38, 50, 64, 80, 100, 126, 192],
+        [32000] = [0, 4, 8, 12, 16, 22, 30, 42, 58, 78, 104, 138, 180, 192],
+        [22050] = [0, 4, 8, 12, 18, 24, 32, 42, 56, 74, 100, 132, 174, 192],
+        [24000] = [0, 4, 8, 12, 18, 26, 36, 48, 62, 80, 104, 136, 180, 192],
+        [16000] = [0, 4, 8, 12, 18, 26, 36, 48, 62, 80, 104, 134, 174, 192],
+        [11025] = [0, 4, 8, 12, 18, 26, 36, 48, 62, 80, 104, 134, 174, 192],
+        [12000] = [0, 4, 8, 12, 18, 26, 36, 48, 62, 80, 104, 134, 174, 192],
+        [8000] = [0, 8, 16, 24, 36, 52, 72, 96, 124, 160, 162, 164, 166, 192],
+    };
+
+    /// <summary>
+    /// An NLayer frame decoder with its Layer III short-block table corrected.
+    /// </summary>
+    /// <remarks>
+    /// NLayer 3.0.1's <c>LayerIIIDecoder.PrepTables</c> records which window each short-block line belongs to only
+    /// for scalefactor bands 0–11, so every line of band 12 is treated as window 0 and windows 1 and 2 there get
+    /// window 0's subblock gain. Band 12 starts above 15 kHz, so librosa's 22.05 kHz analysis never hears it, but the
+    /// stem separator reads songs at full rate. The frame decoder creates its Layer III decoder only when it has
+    /// none, so this gives it one whose table is already complete; PrepTables rewrites bands 0–11 with the same
+    /// values and leaves band 12 alone. NLayer is pinned at 3.0.1, and a test checks the fix is in place.
+    /// </remarks>
+    internal static MpegFrameDecoder CreateFrameDecoder(int sampleRate)
+    {
+        const System.Reflection.BindingFlags Private = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+        var decoder = new MpegFrameDecoder();
+        if (!ShortBands.TryGetValue(sampleRate, out var bands))
+        {
+            return decoder;
+        }
+
+        var layerIIIType = typeof(MpegFrameDecoder).Assembly.GetType("NLayer.Decoder.LayerIIIDecoder");
+        var slot = typeof(MpegFrameDecoder).GetField("_layerIIIDecoder", Private);
+        var tableField = layerIIIType?.GetField("_cbwLookupS", Private);
+        if (layerIIIType is null || slot is null || tableField is null)
+        {
+            throw new InvalidOperationException("This NLayer version is not the one the MP3 decoder's short-block fix was written for.");
+        }
+
+        var layerIII = Activator.CreateInstance(layerIIIType, nonPublic: true)!;
+        var table = (byte[])tableField.GetValue(layerIII)!;
+        int line = 0;
+        for (int band = 0; band < bands.Length - 1; band++)
+        {
+            int width = bands[band + 1] - bands[band];
+            for (int window = 0; window < 3; window++)
+            {
+                for (int j = 0; j < width; j++)
+                {
+                    table[line++] = (byte)window;
+                }
+            }
+        }
+
+        slot.SetValue(decoder, layerIII);
+        return decoder;
     }
 
     /// <summary>The gapless trimming mpg123 sets up from the file's first frame, if it is a Xing/Info frame.</summary>
