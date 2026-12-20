@@ -69,8 +69,8 @@ jobs:
       - name: Test
         run: dotnet test xLights-MCP-NET.slnx --configuration Release --no-build
 
-      # The publish folder already holds LICENSE, THIRD-PARTY-NOTICES.md, COPYING.LGPL and the LGPL resampler,
-      # XLightsMcp.Soxr.dll, which stays a separate file so users can replace it.
+      # The publish folder already holds LICENSE, THIRD-PARTY-NOTICES.md, the LGPL licence texts and the LGPL
+      # resamplers, XLightsMcp.Soxr.dll and XLightsMcp.Swr.dll, which stay separate files so users can replace them.
       - name: Publish win-x64
         run: dotnet publish xLights-MCP-NET/xLights-MCP-NET.csproj --configuration Release --runtime win-x64 --output publish/win-x64
 
@@ -94,6 +94,7 @@ jobs:
           subject-path: |
             publish/win-x64/xLights-MCP-NET.exe
             publish/win-x64/XLightsMcp.Soxr.dll
+            publish/win-x64/XLightsMcp.Swr.dll
             dist/${{ steps.package.outputs.name }}.zip
 
       - name: Create draft release
@@ -158,6 +159,7 @@ jobs:
           subject-path: |
             publish/linux-x64/xLights-MCP-NET
             publish/linux-x64/XLightsMcp.Soxr.dll
+            publish/linux-x64/XLightsMcp.Swr.dll
             dist/${{ steps.package.outputs.name }}.zip
 
       - name: Add to the draft release

@@ -55,6 +55,56 @@ internal static unsafe class WhisperAudio
     private static readonly float[] Window = Enumerable.Range(0, FftSize)
         .Select(n => (float)(0.5 - 0.5 * Math.Cos(2 * Math.PI * n / FftSize))).ToArray();
 
+    /// <summary>
+    /// <c>load_audio(file)</c>: the file as mono 16-bit samples at 16 kHz, as FFmpeg converts it for Whisper
+    /// (<c>ffmpeg -i file -ac 1 -ar 16000 -f s16le -</c>), scaled to float by 1/32768.
+    /// </summary>
+    /// <remarks>
+    /// MP3 frames are decoded with the encoder delay and padding trimmed, as FFmpeg does from the LAME tag; WAV
+    /// samples are read as they are. The downmix, resampler and rounding come from <see cref="Swr.FfmpegAudio"/>,
+    /// a port of FFmpeg's libswresample in the separate LGPL library XLightsMcp.Swr.
+    /// </remarks>
+    public static float[] LoadAudio(string path)
+    {
+        if (!File.Exists(path))
+        {
+            throw new FileNotFoundException($"File not found: {path}", path);
+        }
+
+        var extension = Path.GetExtension(path).ToLowerInvariant();
+        var (interleaved, channels, rate) = extension switch
+        {
+            ".mp3" => Mp3Decoder.Decode(path, trimGapless: true),
+            ".wav" => WavReader.Read(path),
+            _ => throw new NotSupportedException($"Unsupported audio format '{extension}'. Supported formats: MP3 and WAV."),
+        };
+
+        if (channels <= 0 || rate <= 0)
+        {
+            throw new InvalidDataException($"Invalid audio header: {channels} channels at {rate} Hz.");
+        }
+
+        var planar = new float[channels][];
+        int length = interleaved.Length / channels;
+        for (int c = 0; c < channels; c++)
+        {
+            planar[c] = new float[length];
+            for (int i = 0; i < length; i++)
+            {
+                planar[c][i] = interleaved[i * channels + c];
+            }
+        }
+
+        var pcm = Swr.FfmpegAudio.ToMono16(planar, rate, SampleRate);
+        var audio = new float[pcm.Length];
+        for (int i = 0; i < pcm.Length; i++)
+        {
+            audio[i] = pcm[i] / 32768f;
+        }
+
+        return audio;
+    }
+
     /// <summary>The mel filter bank, (80, 201) row-major.</summary>
     internal static float[] MelFilters => Filters.Value;
 

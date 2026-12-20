@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A port of FFmpeg's libswresample, so this library is LGPL 2.1 or later (see COPYING.LGPL), unlike the rest
+       of the project (MIT). The app ships it as a separate DLL that users can replace, as the LGPL requires. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>XLightsMcp.Swr</AssemblyName>
+    <RootNamespace>XLightsMcp.Swr</RootNamespace>
+    <Description>Managed port of FFmpeg's libswresample default downmix, resampler and 16-bit conversion.</Description>
+    <Copyright>Copyright © 2004-2026 the FFmpeg developers; C# port Copyright © 2026 Screaminlean</Copyright>
+    <PackageLicenseExpression>LGPL-2.1-or-later</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="XLightsMcp.Audio.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="COPYING.LGPL" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="COPYING.Swr.LGPL" />
+  </ItemGroup>
+
+</Project>

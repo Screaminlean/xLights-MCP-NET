@@ -1,6 +1,6 @@
 # Third-party notices
 
-xLights-MCP-NET is licensed under the MIT License (see `LICENSE`), except for the resampler library described below. It includes or derives from the following work.
+xLights-MCP-NET is licensed under the MIT License (see `LICENSE`), except for the two resampler libraries described below. It includes or derives from the following work.
 
 ## XLightsMcp.Soxr (GNU LGPL 2.1 or later)
 
@@ -14,6 +14,19 @@ The library's complete source code is in the `XLightsMcp.Soxr` folder of this pr
 It is shipped as a separate file beside the executable, not bundled into it, so you can replace it with your own modified build: build `XLightsMcp.Soxr` with the same assembly name and public API, and put your `XLightsMcp.Soxr.dll` in its place.
 
 libsoxr: https://sourceforge.net/projects/soxr/
+
+## XLightsMcp.Swr (GNU LGPL 2.1 or later)
+
+`XLightsMcp.Swr.dll` is a C# port of part of FFmpeg 9.0.2's libswresample: the default downmix to mono, the resampler and the conversion to 16-bit samples. It is used so that audio prepared for lyrics transcription matches what FFmpeg gives Whisper. Because it is derived from libswresample, this library alone is licensed under the GNU Lesser General Public License, version 2.1 or any later version.
+The full licence text is in `COPYING.Swr.LGPL`, shipped beside the DLL.
+
+    libswresample  Copyright (c) 2004-2026 Michael Niedermayer and the FFmpeg developers
+    C# port        Copyright (c) 2026 Screaminlean
+
+The library's complete source code is in the `XLightsMcp.Swr` folder of this project's source.
+It is shipped as a separate file beside the executable, not bundled into it, so you can replace it with your own modified build: build `XLightsMcp.Swr` with the same assembly name and public API, and put your `XLightsMcp.Swr.dll` in its place.
+
+FFmpeg: https://ffmpeg.org/
 
 ## xLights MCP Server (MIT)
 
