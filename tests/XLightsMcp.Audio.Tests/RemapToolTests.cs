@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using System.Xml.Linq;
 using ModelContextProtocol;
 using XLightsMcp.Audio.Caching;
+using XLightsMcp.Audio.Separation;
 using XLightsMcp.Config;
 using XLightsMcp.Remap;
 using XLightsMcp.Show;
@@ -109,7 +110,7 @@ public sealed class RemapToolTests : IDisposable
             new ShowTools(store).AddShowFolder(path, name);
         }
 
-        return new SequenceTools(new AnalysisCache(Folder("cache")), store);
+        return new SequenceTools(new AnalysisCache(Folder("cache")), store, new DemucsModelStore(Folder("models")));
     }
 
     private string Show(string name, string rgbEffects)

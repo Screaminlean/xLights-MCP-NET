@@ -35,6 +35,97 @@ public sealed class StemAnalysis
 {
     [JsonPropertyName("available")] public bool Available { get; init; }
     [JsonPropertyName("stems")] public Dictionary<string, StemOnsets> Stems { get; init; } = [];
+
+    /// <summary>Upstream <c>get_onsets_in_range</c>: a stem's onsets with start &lt;= t &lt; end.</summary>
+    public List<double> OnsetsInRange(string stem, double start, double end) =>
+        Stems.TryGetValue(stem, out var s) ? [.. s.OnsetTimes.Where(t => start <= t && t < end)] : [];
+
+    /// <summary>Upstream <c>get_mean_energy_in_range</c>: numpy's mean of a stem's energy with start &lt;= t &lt; end, or 0.</summary>
+    public double MeanEnergyInRange(string stem, double start, double end)
+    {
+        if (!Stems.TryGetValue(stem, out var s))
+        {
+            return 0.0;
+        }
+
+        // zip stops at the shorter list, as Python's does.
+        var energies = new List<double>();
+        for (int i = 0; i < Math.Min(s.EnergyTimes.Length, s.Energy.Length); i++)
+        {
+            if (start <= s.EnergyTimes[i] && s.EnergyTimes[i] < end)
+            {
+                energies.Add(s.Energy[i]);
+            }
+        }
+
+        return energies.Count > 0 ? NumpyMean(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(energies)) : 0.0;
+    }
+
+    /// <summary>
+    /// Upstream <c>dominant_stem</c>: the stem with the highest mean energy in the range, in the analysis's order,
+    /// the first winning a tie; "other" when none is above zero.
+    /// </summary>
+    public string DominantStem(double start, double end)
+    {
+        string best = "other";
+        double bestEnergy = 0.0;
+        foreach (var name in Stems.Keys)
+        {
+            double e = MeanEnergyInRange(name, start, end);
+            if (e > bestEnergy)
+            {
+                bestEnergy = e;
+                best = name;
+            }
+        }
+
+        return best;
+    }
+
+    /// <summary><c>np.mean</c> of float64 values: numpy's pairwise sum, then one division.</summary>
+    internal static double NumpyMean(ReadOnlySpan<double> a) => PairwiseSum(a) / a.Length;
+
+    /// <summary>numpy's <c>pairwise_sum</c> for float64: eight running sums in blocks of up to 128, halves above.</summary>
+    private static double PairwiseSum(ReadOnlySpan<double> a)
+    {
+        int n = a.Length;
+        if (n < 8)
+        {
+            double res = 0;
+            for (int i = 0; i < n; i++)
+            {
+                res += a[i];
+            }
+
+            return res;
+        }
+
+        if (n <= 128)
+        {
+            Span<double> r = stackalloc double[8];
+            a[..8].CopyTo(r);
+            int i = 8;
+            for (; i < n - (n % 8); i += 8)
+            {
+                for (int j = 0; j < 8; j++)
+                {
+                    r[j] += a[i + j];
+                }
+            }
+
+            double res = ((r[0] + r[1]) + (r[2] + r[3])) + ((r[4] + r[5]) + (r[6] + r[7]));
+            for (; i < n; i++)
+            {
+                res += a[i];
+            }
+
+            return res;
+        }
+
+        int n2 = n / 2;
+        n2 -= n2 % 8;
+        return PairwiseSum(a[..n2]) + PairwiseSum(a[n2..]);
+    }
 }
 
 /// <summary>Complete analysis of a music file (upstream <c>SongAnalysis</c>).</summary>
