@@ -2,7 +2,7 @@
 
 Run from the repo root:
 
-    uv run --no-project --python 3.13 --with "demucs==4.1.0" --with "torch==2.15.0" --with numpy python tools/demucs_oracle.py
+    uv run --no-project --python 3.13 --with "demucs==4.1.0" --with "torch==2.15.0" --with numpy --with soundfile python tools/demucs_oracle.py
 
 Builds a small randomly initialised HTDemucs with the same architecture settings as the released htdemucs model
 (fewer channels and transformer layers, a half-second segment), saves it as a safetensors file in the format
@@ -11,6 +11,10 @@ Demucs's own loader, and records its output for a few inputs.
 
 Writes tests/XLightsMcp.Audio.Tests/Fixtures/separation/: tiny.safetensors, and for each case <case>.input.bin and
 <case>.output.bin (float32, little-endian), listed in cases.json with their shapes.
+
+It also records the steps around the model, in Fixtures/separation/pipeline/: how sphn decodes gapless.mp3, julius's
+resampling at a few rates, and upstream's separate_stems (Separator.separate_audio_file, then soundfile's 16-bit WAVs)
+with the small model on two songs.
 """
 
 from __future__ import annotations
@@ -21,15 +25,22 @@ from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
+import soundfile as sf
+import sphn
 import torch
+from julius import resample_frac
 from safetensors.torch import save_file
 
+from demucs.api import Separator
 from demucs.apply import apply_model
 from demucs.hf import load_safetensors_model
 from demucs.htdemucs import HTDemucs
 
 REPO = Path(__file__).resolve().parent.parent
-OUT = REPO / "tests" / "XLightsMcp.Audio.Tests" / "Fixtures" / "separation"
+FIXTURES = REPO / "tests" / "XLightsMcp.Audio.Tests" / "Fixtures"
+OUT = FIXTURES / "separation"
+PIPELINE = OUT / "pipeline"
+RESAMPLE_RATES = ((48000, 44100), (22050, 44100), (32000, 44100), (44100, 22050))
 
 KWARGS = {
     "sources": ["drums", "bass", "other", "vocals"], "audio_channels": 2, "samplerate": 44100,
@@ -108,7 +119,58 @@ def main():
         save("split.input", mix, cases)
         save("split.output", apply_model(model, mix[None], shifts=0, split=True, overlap=0.25)[0], cases)
     (OUT / "cases.json").write_text(json.dumps(cases, indent=1) + "\n", newline="")
+    pipeline(model)
     print(f"Wrote {OUT}")
+
+
+class TinySeparator(Separator):
+    """demucs.api.Separator with the small model in place of a downloaded one, and no random shift."""
+
+    def __init__(self, model):
+        self._tiny = model
+        super().__init__(model="tiny", shifts=0, device="cpu")
+
+    def _load_model(self):
+        self._model = self._tiny
+        self._audio_channels = self._model.audio_channels
+        self._samplerate = self._model.samplerate
+
+
+def pipeline(model):
+    PIPELINE.mkdir(parents=True, exist_ok=True)
+    cases: dict = {}
+
+    # sphn keeps every decoded sample of an MP3: no gapless trimming.
+    data, sr = sphn.read(str(FIXTURES / "gapless.mp3"))
+    save_to(PIPELINE, "gapless.sphn", torch.from_numpy(data), cases)
+    cases["gapless.sphn.rate"] = int(sr)
+
+    x = signal(4801, 11)[0]
+    save_to(PIPELINE, "resample.input", x, cases)
+    for old, new in RESAMPLE_RATES:
+        save_to(PIPELINE, f"resample.{old}.{new}", resample_frac(x, old, new), cases)
+
+    # A short 48 kHz mono song, so the separation resamples and repeats the channel.
+    tone = signal(38400, 13)[0].numpy() * 0.6
+    sf.write(str(PIPELINE / "tone48k.wav"), tone, 48000)
+
+    separator = TinySeparator(model)
+    for song in (FIXTURES / "gapless.mp3", PIPELINE / "tone48k.wav"):
+        with torch.no_grad():
+            _, outputs = separator.separate_audio_file(str(song))
+        # Saved as upstream's separate_stems saves them.
+        for stem_name, tensor in outputs.items():
+            audio_np = tensor.cpu().numpy()
+            if audio_np.ndim > 1:
+                audio_np = audio_np.T
+            sf.write(str(PIPELINE / f"{song.stem}.{stem_name}.wav"), audio_np, separator.samplerate)
+    (PIPELINE / "cases.json").write_text(json.dumps(cases, indent=1) + "\n", newline="")
+
+
+def save_to(folder: Path, name: str, tensor: torch.Tensor, cases: dict):
+    array = tensor.detach().float().contiguous().numpy()
+    array.tofile(folder / f"{name}.bin")
+    cases[name] = list(array.shape)
 
 
 if __name__ == "__main__":

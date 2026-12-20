@@ -1,0 +1,22 @@
+{
+ "gapless.sphn": [
+  2,
+  27648
+ ],
+ "gapless.sphn.rate": 44100,
+ "resample.input": [
+  4801
+ ],
+ "resample.48000.44100": [
+  4410
+ ],
+ "resample.22050.44100": [
+  9602
+ ],
+ "resample.32000.44100": [
+  6616
+ ],
+ "resample.44100.22050": [
+  2400
+ ]
+}
