@@ -20,13 +20,14 @@ Please allow reasonable time for a fix and coordinated disclosure before public 
 
 The MCP server is a local desktop integration, not an authenticated network service. It talks to its MCP client over
 standard input and output and opens no network ports of its own. Its network traffic is to the Falcon Pi Player
-(FPP) named in its configuration, over plain HTTP, and a one-time HTTPS download of the stem separation model from a
-fixed Hugging Face address. The model file is used only if its size and SHA-256 match the values built into the
-server, so a changed or tampered download is rejected. An MCP client with access to this server can ask it to:
+(FPP) named in its configuration, over plain HTTP, and one-time HTTPS downloads of the stem separation and lyrics
+models from fixed Hugging Face addresses. A model file is used only if its size and SHA-256 match the values built
+into the server, so a changed or tampered download is rejected. An MCP client with access to this server can ask it to:
 
 - Read audio files at any path the account can reach, not only inside show folders.
-- Write a `stems/<song>` folder of WAV files beside any audio file it analyzes, when stems are on (the default).
-  Existing stems there are reused, not replaced.
+- Write a `stems/<song>` folder of WAV files beside any audio file it analyzes, when stems are on (the default), and
+  beside any song it sequences for a show with singing-face models, even when stems are off. Existing stems there are
+  reused, not replaced.
 - Add any folder containing `xlights_rgbeffects.xml` as a show folder, switch the active show, and read the show's
   layout, controllers and sequences.
 - Write new `.xsq` sequences into a configured show folder. Existing files are never overwritten: a new name is chosen

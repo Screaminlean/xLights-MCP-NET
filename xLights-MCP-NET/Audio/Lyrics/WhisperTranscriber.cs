@@ -56,6 +56,10 @@ internal sealed class WhisperTranscriber(WhisperModel model, ILogger? logger = n
         while (seek < contentFrames)
         {
             cancellationToken.ThrowIfCancellationRequested();
+
+            // Each window's encoder and decoder temporaries are large arrays the GC frees only in full collections,
+            // which its heuristics run rarely: without this a song leaves several hundred megabytes waiting.
+            GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: false);
             double timeOffset = seek * WhisperAudio.Hop / (double)WhisperAudio.SampleRate;
             int segmentSize = Math.Min(WhisperModel.Frames, contentFrames - seek);
             double segmentDuration = segmentSize * WhisperAudio.Hop / (double)WhisperAudio.SampleRate;

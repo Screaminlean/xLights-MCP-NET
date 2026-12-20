@@ -27,8 +27,15 @@ internal sealed class WhisperModelStore(string directory, HttpMessageHandler? ha
     public static string DefaultDirectory() => Path.Combine(Config.ConfigStore.DefaultDirectory(), "models", "whisper");
 
     /// <summary>Loads Whisper base, downloading it first if it is not here yet.</summary>
-    public WhisperModel LoadBase(CancellationToken cancellationToken = default) =>
-        WhisperModel.Load(GetPath(Base, cancellationToken), WhisperDims.Base);
+    public WhisperModel LoadBase(CancellationToken cancellationToken = default)
+    {
+        var model = WhisperModel.Load(GetPath(Base, cancellationToken), WhisperDims.Base);
+
+        // Loading reads each tensor's bytes into a temporary array, 290 MB in all, which would otherwise wait for
+        // the GC's next full collection while the song is transcribed.
+        GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: false);
+        return model;
+    }
 
     /// <summary>The path of <paramref name="file"/>, checked, downloading it if it is missing or does not match.</summary>
     public string GetPath(ModelFile file, CancellationToken cancellationToken = default) =>
