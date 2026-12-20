@@ -126,7 +126,8 @@ model types and pixel counts used for matching. Media paths in the copy are poin
 show folder, and the report lists any that aren't there.
 As in the Python server, a song title containing `[`, `]`, `:` or `/` names the copy badly: brackets make each run
 overwrite the earlier `(remapped 1)`, a colon hides the copy in an NTFS stream of a file named after the part before
-it, and a slash puts it in a subfolder. Rename such a sequence's song in xLights before remapping it.
+it, and a slash puts it in a subfolder. Rename such a sequence's song in xLights before remapping it. (Reported
+upstream as [#35](https://github.com/JohnBreault/xlights-mcp-server/issues/35).)
 
 Results are cached in `~/.xlights-mcp-net/audio_cache`, so asking about the same song again is instant.
 The cache is keyed by the audio file's contents, so an edited file is analyzed again.
@@ -166,8 +167,9 @@ Once configured, ask your AI client for the energy profile of a song, for exampl
 ## Notes for the Python server's author
 
 This server reproduces the Python xLights MCP Server's results, so porting it meant checking that server's behaviour
-closely. The problems found on the way were reported upstream as issues [#23](https://github.com/JohnBreault/xlights-mcp-server/issues/23)–[#28](https://github.com/JohnBreault/xlights-mcp-server/issues/28). All six are
-fixed upstream, and the fixes are followed here:
+closely. The problems found on the way were reported upstream as issues [#23](https://github.com/JohnBreault/xlights-mcp-server/issues/23)–[#28](https://github.com/JohnBreault/xlights-mcp-server/issues/28) and [#35](https://github.com/JohnBreault/xlights-mcp-server/issues/35).
+
+Fixed upstream, and followed here:
 
 - **Start and stop were reported as failures** ([#23](https://github.com/JohnBreault/xlights-mcp-server/issues/23), fixed in [#34](https://github.com/JohnBreault/xlights-mcp-server/pull/34)). FPP 10 answers them with plain
   text, not JSON.
@@ -179,6 +181,14 @@ fixed upstream, and the fixes are followed here:
   seeded with `hash()`, which Python randomises in each process; they now use `zlib.crc32`.
 - **Arches and Window Frame models had 0 pixels** ([#27](https://github.com/JohnBreault/xlights-mcp-server/issues/27), fixed in [#30](https://github.com/JohnBreault/xlights-mcp-server/pull/30)).
 - **Sub-models weren't listed** ([#28](https://github.com/JohnBreault/xlights-mcp-server/issues/28), fixed in [#29](https://github.com/JohnBreault/xlights-mcp-server/pull/29)).
+
+Still open:
+
+- **Some song titles give a wrong or missing remap file** ([#35](https://github.com/JohnBreault/xlights-mcp-server/issues/35)). `next_remapped_path` in
+  `remapper/generator.py` uses the song title unescaped, in a glob pattern and as a file name. A title with `[ ]`
+  overwrites `(remapped 1)` on every run, `:` hides the copy in an NTFS alternate data stream, `/` writes into a
+  subfolder, and `? * " < > |` fail with `[Errno 22]`. Replacing those characters with `_` and passing the name
+  through `glob.escape` fixes all of them. This server reproduces the current behaviour until upstream changes it.
 
 ## Contributing, security and privacy
 
