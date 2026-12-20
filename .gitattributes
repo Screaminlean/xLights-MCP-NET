@@ -1,3 +1,6 @@
 # The remap reference inputs are read byte for byte.
 tests/XLightsMcp.Audio.Tests/Fixtures/remap/importer/inputs/** binary
 tests/XLightsMcp.Audio.Tests/Fixtures/remap/generator/inputs/** binary
+
+# The stem separation model and reference audio are raw floats.
+tests/XLightsMcp.Audio.Tests/Fixtures/separation/** binary

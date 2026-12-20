@@ -1,0 +1,30 @@
+{
+ "segment_length": 22050,
+ "full.input": [
+  2,
+  22050
+ ],
+ "full.output": [
+  4,
+  2,
+  22050
+ ],
+ "short.input": [
+  2,
+  20816
+ ],
+ "short.output": [
+  4,
+  2,
+  20816
+ ],
+ "split.input": [
+  2,
+  66927
+ ],
+ "split.output": [
+  4,
+  2,
+  66927
+ ]
+}
