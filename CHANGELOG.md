@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-20
+
 ### Changed
 
 - `create_sequence` seeds its effect and color choices from the CRC-32 of the song and model names, as the Python
@@ -53,6 +55,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Falcon Pi Player (FPP) tools: `fpp_status`, `fpp_upload_sequence`, `fpp_list_playlists`,
   `fpp_start_playlist` and `fpp_stop`, with optional login for an FPP whose UI password is on.
 
-[Unreleased]: https://github.com/Screaminlean/xLights-MCP-NET/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Screaminlean/xLights-MCP-NET/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Screaminlean/xLights-MCP-NET/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Screaminlean/xLights-MCP-NET/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Screaminlean/xLights-MCP-NET/releases/tag/v1.0.0
