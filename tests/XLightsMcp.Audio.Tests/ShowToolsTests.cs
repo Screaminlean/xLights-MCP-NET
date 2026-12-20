@@ -70,7 +70,7 @@ public sealed class ShowToolsTests : IDisposable
         var json = ReadConfigFile();
 
         Assert.Equal(["show_folders", "active_show", "detected_folders", "fpp", "audio"], json.Select(p => p.Key));
-        Assert.Equal(["host", "port", "timeout"], json["fpp"]!.AsObject().Select(p => p.Key));
+        Assert.Equal(["host", "port", "timeout", "username", "password"], json["fpp"]!.AsObject().Select(p => p.Key));
         Assert.Equal(
             ["cache_dir", "demucs_model", "sample_rate", "frame_rate_ms", "use_madmom", "enable_stems"],
             json["audio"]!.AsObject().Select(p => p.Key));

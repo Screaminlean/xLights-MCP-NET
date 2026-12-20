@@ -127,183 +127,53 @@ internal sealed class PythonRandom
 }
 
 /// <summary>
-/// Python's <c>hash()</c> of a string with hash randomisation off (<c>PYTHONHASHSEED=0</c>): SipHash-1-3 with a zero
-/// key over the string's internal 1, 2 or 4 bytes per character. Upstream seeds its effect choices from
-/// <c>hash()</c>, which normally changes with every Python process; this fixes it to one reproducible value.
+/// The stable seeds upstream derives from strings: <c>zlib.crc32(value.encode("utf-8"))</c>.
 /// </summary>
-internal static class PythonHash
+internal static class PythonSeed
 {
-    public static long Hash(string s)
+    private static readonly uint[] Table = BuildTable();
+
+    /// <summary>Upstream's <c>_seed</c>: the CRC-32 (zlib's polynomial) of the string's UTF-8 bytes.</summary>
+    public static uint Crc32(string value)
     {
-        if (s.Length == 0)
+        uint crc = 0xFFFFFFFFu;
+        foreach (byte b in System.Text.Encoding.UTF8.GetBytes(value))
         {
-            return 0;
+            crc = Table[(crc ^ b) & 0xFF] ^ (crc >> 8);
         }
 
-        var runes = s.EnumerateRunes().Select(r => r.Value).ToList();
-        int max = runes.Max();
-        int width = max < 0x100 ? 1 : max < 0x10000 ? 2 : 4;
-        var bytes = new byte[runes.Count * width];
-        for (int i = 0; i < runes.Count; i++)
-        {
-            for (int b = 0; b < width; b++)
-            {
-                bytes[i * width + b] = (byte)(runes[i] >> (8 * b));
-            }
-        }
-
-        long h = unchecked((long)SipHash13(bytes));
-        return h == -1 ? -2 : h;
+        return ~crc;
     }
 
-    private static ulong SipHash13(ReadOnlySpan<byte> data)
+    private static uint[] BuildTable()
     {
-        ulong v0 = 0x736f6d6570736575UL, v1 = 0x646f72616e646f6dUL, v2 = 0x6c7967656e657261UL, v3 = 0x7465646279746573UL;
-        ulong b = (ulong)data.Length << 56;
-        int i = 0;
-        for (; i + 8 <= data.Length; i += 8)
+        var table = new uint[256];
+        for (uint n = 0; n < 256; n++)
         {
-            ulong m = BitConverter.ToUInt64(data.Slice(i, 8));
-            v3 ^= m;
-            Round(ref v0, ref v1, ref v2, ref v3);
-            v0 ^= m;
+            uint c = n;
+            for (int k = 0; k < 8; k++)
+            {
+                c = (c & 1) != 0 ? 0xEDB88320u ^ (c >> 1) : c >> 1;
+            }
+
+            table[n] = c;
         }
 
-        ulong t = 0;
-        for (int j = data.Length - i - 1; j >= 0; j--)
-        {
-            t = (t << 8) | data[i + j];
-        }
-
-        b |= t;
-        v3 ^= b;
-        Round(ref v0, ref v1, ref v2, ref v3);
-        v0 ^= b;
-        v2 ^= 0xff;
-        Round(ref v0, ref v1, ref v2, ref v3);
-        Round(ref v0, ref v1, ref v2, ref v3);
-        Round(ref v0, ref v1, ref v2, ref v3);
-        return (v0 ^ v1) ^ (v2 ^ v3);
+        return table;
     }
 
-    private static void Round(ref ulong v0, ref ulong v1, ref ulong v2, ref ulong v3)
-    {
-        v0 += v1; v2 += v3; v1 = BitOperations.RotateLeft(v1, 13) ^ v0; v3 = BitOperations.RotateLeft(v3, 16) ^ v2; v0 = BitOperations.RotateLeft(v0, 32);
-        v2 += v1; v0 += v3; v1 = BitOperations.RotateLeft(v1, 17) ^ v2; v3 = BitOperations.RotateLeft(v3, 21) ^ v0; v2 = BitOperations.RotateLeft(v2, 32);
-    }
-
-    /// <summary>Python's <c>a % n</c> for a positive n: the result takes n's sign, so it is never negative.</summary>
-    public static int FloorMod(long a, int n) => (int)(((a % n) + n) % n);
-
-    /// <summary>
-    /// The order CPython iterates <c>set(items)</c> of strings in (with the hashes above): open addressing in a table
-    /// of 8 slots, probing 10 slots at a time when they fit and perturbing otherwise, growing ×4 at 60% full.
-    /// </summary>
-    public static List<string> SetOrder(IEnumerable<string> items)
-    {
-        const int linearProbes = 9;
-        var table = new (string? Key, long Hash)[8];
-        int fill = 0;
-
-        static void InsertClean((string? Key, long Hash)[] t, string key, long hash)
-        {
-            ulong mask = (ulong)t.Length - 1;
-            ulong perturb = unchecked((ulong)hash);
-            ulong i = unchecked((ulong)hash) & mask;
-            while (true)
-            {
-                if (t[i].Key is null)
-                {
-                    t[i] = (key, hash);
-                    return;
-                }
-
-                if (i + linearProbes <= mask)
-                {
-                    for (ulong j = 1; j <= linearProbes; j++)
-                    {
-                        if (t[i + j].Key is null)
-                        {
-                            t[i + j] = (key, hash);
-                            return;
-                        }
-                    }
-                }
-
-                perturb >>= 5;
-                i = (i * 5 + 1 + perturb) & mask;
-            }
-        }
-
-        foreach (var item in items)
-        {
-            long hash = Hash(item);
-            ulong mask = (ulong)table.Length - 1;
-            ulong perturb = unchecked((ulong)hash);
-            ulong i = unchecked((ulong)hash) & mask;
-            bool present = false;
-            int slot = -1;
-            while (slot < 0 && !present)
-            {
-                int probes = i + linearProbes <= mask ? linearProbes : 0;
-                for (int p = 0; p <= probes; p++)
-                {
-                    var entry = table[i + (ulong)p];
-                    if (entry.Key is null)
-                    {
-                        slot = (int)(i + (ulong)p);
-                        break;
-                    }
-
-                    if (entry.Hash == hash && entry.Key == item)
-                    {
-                        present = true;
-                        break;
-                    }
-                }
-
-                perturb >>= 5;
-                i = (i * 5 + 1 + perturb) & mask;
-            }
-
-            if (present)
-            {
-                continue;
-            }
-
-            table[slot] = (item, hash);
-            fill++;
-            if ((ulong)fill * 5 >= mask * 3)
-            {
-                int size = 8;
-                while (size <= fill * 4)
-                {
-                    size <<= 1;
-                }
-
-                var grown = new (string? Key, long Hash)[size];
-                foreach (var e in table)
-                {
-                    if (e.Key is not null)
-                    {
-                        InsertClean(grown, e.Key, e.Hash);
-                    }
-                }
-
-                table = grown;
-            }
-        }
-
-        return [.. table.Where(e => e.Key is not null).Select(e => e.Key!)];
-    }
-
-    /// <summary><c>max(set(items), key=items.count)</c>: the most common item, ties going to the first in set order.</summary>
+    /// <summary><c>max(dict.fromkeys(items), key=items.count)</c>: the most common item, ties going to the first seen.</summary>
     public static string MostCommon(IReadOnlyList<string> items)
     {
-        var counts = items.GroupBy(x => x).ToDictionary(g => g.Key, g => g.Count());
+        var counts = new Dictionary<string, int>();
+        foreach (var item in items)
+        {
+            counts[item] = counts.GetValueOrDefault(item) + 1;
+        }
+
         string best = null!;
         int bestCount = -1;
-        foreach (var item in SetOrder(items))
+        foreach (var item in items)
         {
             if (counts[item] > bestCount)
             {

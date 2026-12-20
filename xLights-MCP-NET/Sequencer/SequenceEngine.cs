@@ -12,10 +12,8 @@ namespace XLightsMcp.Sequencer;
 /// sequence: a background bed per section, motion synced to bars, and accents on beats.
 /// </summary>
 /// <remarks>
-/// Effect choices are seeded from Python's <c>hash()</c> of song and model names. Upstream's hash changes with every
-/// Python process, so its output varies from run to run; this port uses the value Python gives with hash
-/// randomisation off (<c>PYTHONHASHSEED=0</c>), so a song always gives the same sequence, identical to upstream run
-/// with that setting.
+/// Effect choices are seeded from the CRC-32 of song and model names, as upstream's are, so a song always gives the
+/// same sequence.
 /// <para>
 /// Stem separation and lyrics aren't ported, so as in an upstream install without those extras: the dominant stem is
 /// always "other", there are no instrument timing tracks, and singing-face models are sequenced as custom props.
@@ -163,14 +161,14 @@ internal static class SequenceEngine
 
         void GenerateFor(IReadOnlyList<string> names, string category, string seed)
         {
-            var random = new PythonRandom(PythonHash.Hash(seed + stem));
-            long seedHash = PythonHash.Hash(seed);
+            var random = new PythonRandom(PythonSeed.Crc32(seed + stem));
+            long seedHash = PythonSeed.Crc32(seed);
             for (int sectionIndex = 0; sectionIndex < sections.Length; sectionIndex++)
             {
                 var section = sections[sectionIndex];
                 bool high = section.EnergyLevel >= HighEnergyThreshold;
                 bool low = section.EnergyLevel < LowEnergyThreshold;
-                int paletteIndex = PythonHash.FloorMod(PythonHash.FloorMod(seedHash, palettePool.Count) + sectionIndex / 2, palettePool.Count);
+                int paletteIndex = (int)((sectionIndex / 2 + seedHash) % palettePool.Count);
                 var palette = palettePool[paletteIndex];
                 var downbeats = sectionDownbeats[sectionIndex];
                 var config = SectionTypes.GetValueOrDefault(section.Label, SectionTypes["unknown"]);
@@ -319,7 +317,7 @@ internal static class SequenceEngine
         {
             groups[name] = members;
             grouped.UnionWith(members.Select(m => m.Name));
-            categories[name] = PythonHash.MostCommon([.. members.Select(m => m.ModelCategory)]);
+            categories[name] = PythonSeed.MostCommon([.. members.Select(m => m.ModelCategory)]);
         }
 
         if (show.ModelGroups.Count > 0)

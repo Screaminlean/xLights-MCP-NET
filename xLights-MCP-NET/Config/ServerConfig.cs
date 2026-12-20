@@ -11,13 +11,10 @@ public sealed class FppConfig
     [JsonPropertyName("port")] public int Port { get; set; } = 80;
     [JsonPropertyName("timeout")] public double Timeout { get; set; } = 10.0;
 
-    // Not in upstream: for a player with its UI password turned on, which also guards the API. Sent as HTTP Basic
-    // authentication when a username is set; left out of config.json when unset, so the file keeps upstream's shape.
-    [JsonPropertyName("username"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Username { get; set; }
-
-    [JsonPropertyName("password"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Password { get; set; }
+    // For a player with its UI password turned on, which also guards the API: sent as HTTP Basic authentication when
+    // a username is set, with an unset password sent as empty.
+    [JsonPropertyName("username")] public string? Username { get; set; }
+    [JsonPropertyName("password")] public string? Password { get; set; }
 }
 
 /// <summary>Audio analysis settings (upstream <c>AudioConfig</c>).</summary>

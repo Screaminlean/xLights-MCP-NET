@@ -149,13 +149,13 @@ The `fpp` section sets where to find your Falcon Pi Player: `host` (default `fpp
 }
 ```
 
-If your FPP has its UI password turned on (which also protects its API), add `username` and `password` to the `fpp`
-section; they are sent with each request. FPP's default username is `admin`. The password is stored as plain text in
-`config.json`, so keep that file private.
+If your FPP has its UI password turned on (which also protects its API), set `username` and `password` in the `fpp`
+section; they are sent with each request. FPP's default username is `admin`. Leave `username` as `null` when FPP
+needs no password. The password is stored as plain text in `config.json` and sent over plain HTTP, so keep the file
+private and FPP on a network you trust. On Linux and macOS the server makes the file readable only by you.
 
-FPP answers start and stop requests with plain text (`Playlist Starting`, `Stopped`) rather than JSON.
-`fpp_start_playlist` and `fpp_stop` report that as `{"success": true, "response": "..."}`. The Python server reports
-those replies as errors.
+FPP answers start and stop requests with plain text (`Playlist Starting`, `Stopped`) rather than JSON. The FPP tools
+report a reply like that as `{"success": true, "response": "..."}`.
 
 In the `audio` section, `cache_dir` and `sample_rate` are used. The other audio settings are not used yet.
 
@@ -166,32 +166,19 @@ Once configured, ask your AI client for the energy profile of a song, for exampl
 ## Notes for the Python server's author
 
 This server reproduces the Python xLights MCP Server's results, so porting it meant checking that server's behaviour
-closely. The problems found on the way were reported upstream as issues [#23](https://github.com/JohnBreault/xlights-mcp-server/issues/23)–[#28](https://github.com/JohnBreault/xlights-mcp-server/issues/28).
+closely. The problems found on the way were reported upstream as issues [#23](https://github.com/JohnBreault/xlights-mcp-server/issues/23)–[#28](https://github.com/JohnBreault/xlights-mcp-server/issues/28). All six are
+fixed upstream, and the fixes are followed here:
 
-Fixed upstream, and followed here:
-
-- **Sub-models weren't listed** ([#28](https://github.com/JohnBreault/xlights-mcp-server/issues/28), fixed in [#29](https://github.com/JohnBreault/xlights-mcp-server/pull/29)). `<subModel>` elements were skipped, so `list_models` always
-  reported `submodels: []`.
-- **Arches and Window Frame models had 0 pixels** ([#27](https://github.com/JohnBreault/xlights-mcp-server/issues/27), fixed in [#30](https://github.com/JohnBreault/xlights-mcp-server/pull/30)). xLights 2026 layouts store their size as
-  `NumArches` × `NodesPerArch` and `TopNodes` + `BottomNodes` + 2 × `SideNodes`, which weren't read.
-
-Still open:
-
-- **Sequences change from run to run** ([#26](https://github.com/JohnBreault/xlights-mcp-server/issues/26), fix in review as [#31](https://github.com/JohnBreault/xlights-mcp-server/pull/31)). `sequencer/engine.py` seeds its random
-  choices with `hash(mp3_path.stem)` and similar, commented "deterministic per song". Python randomises string hashes in each process unless
-  `PYTHONHASHSEED` is set, so the same song gives a different sequence every time the server starts. A stable hash,
-  such as one from `hashlib` or `zlib.crc32` of the encoded string, would make it deterministic. (This server
-  reproduces the Python output with `PYTHONHASHSEED=0`.)
-- **Start and stop are reported as failures** ([#23](https://github.com/JohnBreault/xlights-mcp-server/issues/23)). FPP 10 answers `/api/playlist/{name}/start/...` and
-  `/api/playlists/stop` with plain text (`Playlist Starting`, `Stopped`), not JSON. `resp.json()` in `fpp/client.py`
-  then raises, and the tools return `{"error": "Expecting value: line 1 column 1 (char 0)"}` although the playlist did
-  start or stop. Falling back to `resp.text` when the reply isn't JSON avoids this.
-- **A password-protected FPP can't be used** ([#25](https://github.com/JohnBreault/xlights-mcp-server/issues/25)). With FPP's UI password turned on, its API also requires HTTP Basic
-  authentication, and every call returns 401. Optional username and password settings, passed as httpx's `auth=`,
-  would cover it. This server adds them (see [Configuration](#configuration)).
-- **Some playlist names reach the wrong URL** ([#24](https://github.com/JohnBreault/xlights-mcp-server/issues/24)). The playlist name is put into the URL path unescaped, so a name
-  containing `?`, `#` or `/` is cut short or changes the path (`a/../b` becomes `b`). Quoting it with
-  `urllib.parse.quote(name, safe="")` keeps it in one path segment.
+- **Start and stop were reported as failures** ([#23](https://github.com/JohnBreault/xlights-mcp-server/issues/23), fixed in [#34](https://github.com/JohnBreault/xlights-mcp-server/pull/34)). FPP 10 answers them with plain
+  text, not JSON.
+- **Some playlist names reached the wrong URL** ([#24](https://github.com/JohnBreault/xlights-mcp-server/issues/24), fixed in [#33](https://github.com/JohnBreault/xlights-mcp-server/pull/33)). The name now stays in one
+  path segment.
+- **A password-protected FPP couldn't be used** ([#25](https://github.com/JohnBreault/xlights-mcp-server/issues/25), fixed in [#32](https://github.com/JohnBreault/xlights-mcp-server/pull/32)). Requests now send
+  HTTP Basic authentication when a username is set.
+- **Sequences changed from run to run** ([#26](https://github.com/JohnBreault/xlights-mcp-server/issues/26), fixed in [#31](https://github.com/JohnBreault/xlights-mcp-server/pull/31)). Effect choices were
+  seeded with `hash()`, which Python randomises in each process; they now use `zlib.crc32`.
+- **Arches and Window Frame models had 0 pixels** ([#27](https://github.com/JohnBreault/xlights-mcp-server/issues/27), fixed in [#30](https://github.com/JohnBreault/xlights-mcp-server/pull/30)).
+- **Sub-models weren't listed** ([#28](https://github.com/JohnBreault/xlights-mcp-server/issues/28), fixed in [#29](https://github.com/JohnBreault/xlights-mcp-server/pull/29)).
 
 ## Contributing, security and privacy
 

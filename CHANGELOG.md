@@ -7,6 +7,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- `create_sequence` seeds its effect and color choices from the CRC-32 of the song and model names, as the Python
+  server now does. A song still always gives the same sequence, but not the one 1.1.0 made for it.
+- `fpp_status` and `fpp_list_playlists` report a reply from FPP that isn't JSON as
+  `{"success": true, "response": "..."}`, as `fpp_start_playlist` and `fpp_stop` already did.
+- `config.json` always lists the FPP `username` and `password`, as `null` when they aren't set.
+
+### Fixed
+
+- `fpp_start_playlist` percent-encodes the playlist name, so a name containing `/`, `?`, `#` or `%` starts
+  the right playlist.
+
+### Security
+
+- On Linux and macOS, the config folder and `config.json`, which may hold the FPP password, are made readable only
+  by their owner.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added

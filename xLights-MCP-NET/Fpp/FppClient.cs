@@ -56,43 +56,38 @@ internal sealed partial class FppClient(FppConfig config, HttpMessageHandler? ha
         return ContainsError(result) ? result : new JsonObject { ["playlists"] = result };
     }
 
-    /// <summary>Upstream <c>start_playlist</c>.</summary>
-    /// <remarks>
-    /// Unlike upstream, a successful reply that isn't JSON counts as success (see <see cref="GetAsync"/>): FPP 10
-    /// answers this request without JSON, so upstream reports an error for a playlist that did start.
-    /// </remarks>
-    public Task<JsonNode?> StartPlaylistAsync(string name, bool repeat) =>
-        GetAsync($"/playlist/{name}/start/{(repeat ? "1" : "0")}", acceptText: true);
+    /// <summary>
+    /// Upstream <c>start_playlist</c>. The name is percent-encoded into one path segment
+    /// (<c>quote(name, safe="")</c>), and a name of <c>.</c> or <c>..</c> becomes <c>%2E</c> or <c>%2E%2E</c> so the
+    /// URL's path isn't normalised.
+    /// </summary>
+    public Task<JsonNode?> StartPlaylistAsync(string name, bool repeat)
+    {
+        var encoded = name is "." or ".." ? string.Concat(Enumerable.Repeat("%2E", name.Length)) : Quote(name, "");
+        return GetAsync($"/playlist/{encoded}/start/{(repeat ? "1" : "0")}");
+    }
 
     /// <summary>Upstream <c>stop_playback</c>.</summary>
-    /// <remarks>Like <see cref="StartPlaylistAsync"/>, a successful reply that isn't JSON counts as success.</remarks>
-    public Task<JsonNode?> StopAsync() => GetAsync("/playlists/stop", acceptText: true);
+    public Task<JsonNode?> StopAsync() => GetAsync("/playlists/stop");
 
     /// <summary>
-    /// Upstream <c>_get</c>: the response's JSON, or <c>{"error": ...}</c> when FPP can't be reached or answers with
-    /// an error status or something that isn't JSON.
+    /// Upstream <c>_get</c>: the response's JSON, <c>{"success": true, "response": text}</c> for a reply that isn't
+    /// JSON (FPP answers start and stop with plain text), or <c>{"error": ...}</c> when FPP can't be reached or answers
+    /// with an error status.
     /// </summary>
-    /// <param name="acceptText">
-    /// Report a 2xx reply that isn't JSON as <c>{"success": true, "response": text}</c> rather than as an error.
-    /// </param>
-    private async Task<JsonNode?> GetAsync(string path, bool acceptText = false)
+    private async Task<JsonNode?> GetAsync(string path)
     {
         try
         {
             var body = await SendAsync(HttpMethod.Get, $"/api{path}", null, config.Timeout);
-            if (acceptText)
+            try
             {
-                try
-                {
-                    return PythonJson.Loads(body);
-                }
-                catch (PythonJson.DecodeException)
-                {
-                    return new JsonObject { ["success"] = true, ["response"] = Encoding.UTF8.GetString(body) };
-                }
+                return PythonJson.Loads(body);
             }
-
-            return ParseJson(body);
+            catch (PythonJson.DecodeException)
+            {
+                return new JsonObject { ["success"] = true, ["response"] = Encoding.UTF8.GetString(body) };
+            }
         }
         catch (FppException ex) when (ex.Kind == FailureKind.Connect)
         {
@@ -346,7 +341,10 @@ internal sealed partial class FppClient(FppConfig config, HttpMessageHandler? ha
     private const string PathSafe = "!$%&'()*+,-./0123456789:;=@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_abcdefghijklmnopqrstuvwxyz|~";
     private const string QuerySafe = "!$%&'()*+,-./0123456789:;=?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
 
-    /// <summary>httpx's <c>quote</c>: percent-encodes each character outside the safe set as UTF-8.</summary>
+    /// <summary>
+    /// httpx's <c>quote</c>, and with an empty safe set <c>urllib.parse.quote(s, safe="")</c>: percent-encodes each
+    /// character outside the safe set as UTF-8.
+    /// </summary>
     private static string Quote(string s, string safe)
     {
         var sb = new StringBuilder();
@@ -427,19 +425,6 @@ internal sealed partial class FppClient(FppConfig config, HttpMessageHandler? ha
 
         var message = ex.Message.TrimEnd('.', ' ', '\r', '\n');
         return OperatingSystem.IsWindows() ? $"[WinError {ex.NativeErrorCode}] {message}" : $"[Errno {ex.NativeErrorCode}] {message}";
-    }
-
-    /// <summary><c>resp.json()</c>: Python's json.loads, with its error messages.</summary>
-    internal static JsonNode? ParseJson(byte[] body)
-    {
-        try
-        {
-            return PythonJson.Loads(body);
-        }
-        catch (PythonJson.DecodeException ex)
-        {
-            throw new FppException(FailureKind.Other, ex.Message, ex);
-        }
     }
 
     /// <summary>

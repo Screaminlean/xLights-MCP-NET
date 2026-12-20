@@ -5,7 +5,7 @@ Run from the repo root (uv fetches the same librosa the upstream server locks on
     uv run --no-project --with "librosa==1.0.0" --with pydantic --with pydantic-settings python tools/sequence_oracle.py
 
 Runs upstream's own sequencer (reference_material/xlights-mcp-server) on a synthetic song analysis and two
-synthetic shows, with hash randomisation off (PYTHONHASHSEED=0) so its effect choices are reproducible.
+synthetic shows. Its effect choices are seeded from the CRC-32 of song and model names, so they are reproducible.
 
 Writes tests/XLightsMcp.Audio.Tests/Fixtures/sequence/: analysis.json, a show folder per show, and for each case
 the .xsq upstream wrote and the tool result (without its temporary output_path).
@@ -14,16 +14,10 @@ the .xsq upstream wrote and the tool result (without its temporary output_path).
 from __future__ import annotations
 
 import json
-import os
 import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
-
-if os.environ.get("PYTHONHASHSEED") != "0":
-    # Upstream seeds its choices from hash(), which is only reproducible with hash randomisation off.
-    sys.exit(subprocess.run([sys.executable, *sys.argv], env={**os.environ, "PYTHONHASHSEED": "0"}).returncode)
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "reference_material" / "xlights-mcp-server" / "src"))

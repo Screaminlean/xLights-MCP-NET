@@ -3,22 +3,21 @@ using XLightsMcp.Tools;
 
 namespace XLightsMcp.Audio.Tests;
 
-/// <summary>Expected values come from CPython 3.13 run with PYTHONHASHSEED=0.</summary>
+/// <summary>Expected values come from CPython 3.13.</summary>
 public sealed class PythonEmulationTests
 {
     [Theory]
-    [InlineData("", 0L)]
-    [InlineData("a", 4644417185603328019L)]
-    [InlineData("abc", -4594863902769663758L)]
-    [InlineData("Stop The Cavalry", -3939448019643825139L)]
-    [InlineData("Arch-1", 4600407833640496943L)]
-    [InlineData("arches", 8261475827331652229L)]
-    [InlineData("\u00dcn\u00efc\u00f8d\u00e9", -1210998401977412913L)]
-    [InlineData("\u20acuro sign", -8776218950367324126L)]
-    [InlineData("\U0001F600 emoji", 4221181318066111017L)]
-    [InlineData("12345678", 3785724242978802311L)]
-    [InlineData("exactly8", -7020876967557843569L)]
-    public void StringHash(string s, long expected) => Assert.Equal(expected, PythonHash.Hash(s));
+    [InlineData("", 0u)]
+    [InlineData("a", 3904355907u)]
+    [InlineData("abc", 891568578u)]
+    [InlineData("Stop The Cavalry", 705531530u)]
+    [InlineData("Arch-1", 3900134245u)]
+    [InlineData("arches", 1336521698u)]
+    [InlineData("\u00dcn\u00efc\u00f8d\u00e9", 2703253288u)]
+    [InlineData("\u20acuro sign", 3986719185u)]
+    [InlineData("\U0001F600 emoji", 3848022191u)]
+    [InlineData("exactly8", 1291534646u)]
+    public void Crc32Seed(string s, uint expected) => Assert.Equal(expected, PythonSeed.Crc32(s));
 
     [Theory]
     [InlineData("0", new[] { 0, 1, 0, 2, 4, 3, 0, 1 })]
@@ -35,18 +34,12 @@ public sealed class PythonEmulationTests
     }
 
     [Theory]
-    [InlineData(new[] { "arch", "tree" }, new[] { "arch", "tree" }, "arch")]
-    [InlineData(new[] { "tree", "arch" }, new[] { "arch", "tree" }, "arch")]
-    [InlineData(new[] { "custom", "single_line", "custom", "single_line" }, new[] { "single_line", "custom" }, "single_line")]
-    [InlineData(
-        new[] { "other", "window", "custom", "tree", "arch", "poly_line", "single_line" },
-        new[] { "custom", "window", "other", "tree", "single_line", "poly_line", "arch" },
-        "custom")]
-    public void SetOrderAndMostCommon(string[] items, string[] order, string mostCommon)
-    {
-        Assert.Equal(order, PythonHash.SetOrder(items));
-        Assert.Equal(mostCommon, PythonHash.MostCommon(items));
-    }
+    [InlineData(new[] { "arch", "tree" }, "arch")]
+    [InlineData(new[] { "tree", "arch" }, "tree")]
+    [InlineData(new[] { "custom", "single_line", "custom", "single_line" }, "custom")]
+    [InlineData(new[] { "single_line", "custom", "custom" }, "custom")]
+    [InlineData(new[] { "other", "window", "custom", "tree", "arch", "poly_line", "single_line" }, "other")]
+    public void MostCommon(string[] items, string expected) => Assert.Equal(expected, PythonSeed.MostCommon(items));
 
     [Theory]
     [InlineData(0.25, 1, "0.2")]
@@ -64,12 +57,6 @@ public sealed class PythonEmulationTests
     [InlineData(266.1234, 1, "266.1")]
     [InlineData(0.05, 1, "0.1")]
     public void FixedFormat(double x, int digits, string expected) => Assert.Equal(expected, PythonText.FormatFixed(x, digits));
-
-    [Theory]
-    [InlineData(-7L, 3, 2)]
-    [InlineData(7L, 3, 1)]
-    [InlineData(long.MinValue, 7, 6)]
-    public void FloorMod(long a, int n, int expected) => Assert.Equal(expected, PythonHash.FloorMod(a, n));
 
     [Theory]
     [InlineData("\t", "'\\t'")]

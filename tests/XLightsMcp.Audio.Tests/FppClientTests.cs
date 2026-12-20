@@ -93,27 +93,39 @@ public sealed class FppClientTests
             result!["error"]!.GetValue<string>());
     }
 
-    [Fact]
-    public async Task MalformedJsonGivesPythonsMessage()
-    {
-        var handler = new FakeHandler(_ => Reply(HttpStatusCode.OK, "<html>"));
-        var result = await new FppClient(Config(), handler).StatusAsync();
-        Assert.Equal("Expecting value: line 1 column 1 (char 0)", result!["error"]!.GetValue<string>());
-    }
-
     [Theory]
     [InlineData("")]
     [InlineData("Playlist started")]
-    public async Task StartAndStopAcceptAReplyThatIsNotJson(string body)
+    [InlineData("<html>")]
+    public async Task AReplyThatIsNotJsonIsReportedAsText(string body)
     {
         var handler = new FakeHandler(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(body) });
         var client = new FppClient(Config(), handler);
         var expected = new JsonObject { ["success"] = true, ["response"] = body }.ToJsonString();
         Assert.Equal(expected, (await client.StartPlaylistAsync("Xmas26", false))!.ToJsonString());
         Assert.Equal(expected, (await client.StopAsync())!.ToJsonString());
+        Assert.Equal(new JsonObject { ["playlists"] = JsonNode.Parse(expected) }.ToJsonString(),
+            (await client.PlaylistsAsync())!.ToJsonString());
+        Assert.Equal(
+            new JsonObject { ["connected"] = true, ["host"] = "fpp.local", ["status"] = JsonNode.Parse(expected) }.ToJsonString(),
+            (await client.StatusAsync())!.ToJsonString());
+    }
 
-        // Status and playlists still need JSON, as upstream's do.
-        Assert.StartsWith("Expecting value", (string?)(await client.StatusAsync())!["error"]);
+    [Theory]
+    [InlineData("Xmas26", "/api/playlist/Xmas26/start/0")]
+    [InlineData("Main Show", "/api/playlist/Main%20Show/start/0")]
+    [InlineData("a/../b", "/api/playlist/a%2F..%2Fb/start/0")]
+    [InlineData("x?y#z", "/api/playlist/x%3Fy%23z/start/0")]
+    [InlineData("100%", "/api/playlist/100%25/start/0")]
+    [InlineData("\u00e9t\u00e9~_-.", "/api/playlist/%C3%A9t%C3%A9~_-./start/0")]
+    [InlineData(".", "/api/playlist/%2E/start/0")]
+    [InlineData("..", "/api/playlist/%2E%2E/start/0")]
+    [InlineData("...", "/api/playlist/.../start/0")]
+    public async Task PlaylistNameStaysInOnePathSegment(string name, string expected)
+    {
+        var handler = new FakeHandler(_ => Reply(HttpStatusCode.OK, "{}"));
+        await new FppClient(Config(), handler).StartPlaylistAsync(name, false);
+        Assert.Equal([$"GET http://fpp.local:80{expected}"], handler.Requests);
     }
 
     [Fact]
@@ -153,11 +165,11 @@ public sealed class FppClientTests
     }
 
     [Fact]
-    public void UnsetCredentialsAreLeftOutOfConfigJson()
+    public void UnsetCredentialsAreWrittenAsNull()
     {
-        var json = JsonSerializer.Serialize(new ServerConfig(), ConfigJsonContext.Default.ServerConfig);
-        Assert.DoesNotContain("username", json);
-        Assert.DoesNotContain("password", json);
+        var json = JsonSerializer.Serialize(new ServerConfig().Fpp, ConfigJsonContext.Default.FppConfig);
+        Assert.Contains("\"username\": null", json);
+        Assert.Contains("\"password\": null", json);
     }
 
     [Theory]

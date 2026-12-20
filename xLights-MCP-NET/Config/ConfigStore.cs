@@ -174,14 +174,45 @@ public sealed class ConfigStore
         return roots;
     }
 
-    /// <summary>Writes to a temporary file, then renames it, so a crash never leaves half a config.json.</summary>
+    /// <summary>
+    /// Writes to a temporary file, then renames it, so a crash never leaves half a config.json. As upstream does, on
+    /// Linux and macOS the folder is made private to the user (0700) and the file readable only by them (0600), since
+    /// it may hold the FPP password.
+    /// </summary>
     private void Save(ServerConfig config)
     {
-        System.IO.Directory.CreateDirectory(Directory);
+        const UnixFileMode privateFolder = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute;
+        const UnixFileMode privateFile = UnixFileMode.UserRead | UnixFileMode.UserWrite;
+        bool unix = !OperatingSystem.IsWindows();
+        if (unix)
+        {
+            System.IO.Directory.CreateDirectory(Directory, privateFolder);
+            File.SetUnixFileMode(Directory, privateFolder);
+        }
+        else
+        {
+            System.IO.Directory.CreateDirectory(Directory);
+        }
+
         var temporary = Path.Combine(Directory, $".config-{Guid.NewGuid():N}.tmp");
         try
         {
-            File.WriteAllText(temporary, JsonSerializer.Serialize(config, ConfigJsonContext.Default.ServerConfig));
+            var options = new FileStreamOptions { Mode = FileMode.CreateNew, Access = FileAccess.Write };
+            if (unix)
+            {
+                options.UnixCreateMode = privateFile;
+            }
+
+            using (var writer = new StreamWriter(new FileStream(temporary, options), new System.Text.UTF8Encoding(false)))
+            {
+                writer.Write(JsonSerializer.Serialize(config, ConfigJsonContext.Default.ServerConfig));
+            }
+
+            if (unix)
+            {
+                File.SetUnixFileMode(temporary, privateFile);
+            }
+
             File.Move(temporary, ConfigPath, overwrite: true);
         }
         finally

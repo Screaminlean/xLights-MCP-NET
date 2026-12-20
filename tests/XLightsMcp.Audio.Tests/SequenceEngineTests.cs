@@ -12,7 +12,7 @@ namespace XLightsMcp.Audio.Tests;
 
 /// <summary>
 /// The sequencer against upstream's own output: Fixtures/sequence comes from tools/sequence_oracle.py, which runs
-/// upstream's engine on a synthetic analysis with PYTHONHASHSEED=0.
+/// upstream's engine on a synthetic analysis.
 /// </summary>
 public sealed class SequenceEngineTests : IDisposable
 {

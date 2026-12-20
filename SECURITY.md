@@ -36,7 +36,9 @@ stored in `config.json` as plain text and sent with every request using HTTP Bas
 encrypted. Use a password you do not use elsewhere, and keep the FPP on a network you trust.
 
 Only expose this server to MCP clients you trust, and review tool calls before approving them, especially uploads and
-playlist control. Protect `config.json` like any file that holds a password.
+playlist control. Protect `config.json` like any file that holds a password. On Linux and macOS the server makes
+its config folder and `config.json` readable only by their owner whenever it saves them; on Windows they keep the
+permissions of your user profile.
 
 For details on data sent to MCP clients, possible AI-provider access, and local files and logs, see
 [PRIVACY.md](PRIVACY.md).
