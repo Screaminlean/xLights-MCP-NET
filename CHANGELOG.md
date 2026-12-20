@@ -7,6 +7,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Stem separation, as in the Python server: `analyze_song`, `create_sequence` and `preview_plan` split each song into
+  drums, bass, other and vocals stems with Demucs's htdemucs model, ported to .NET, and save them in `stems/<song>`
+  beside the song. `analyze_song` reports each stem's onsets and energy. The model (84 MB) is downloaded from Hugging
+  Face on first use to `~/.xlights-mcp-net/models/htdemucs` and checked against a fixed SHA-256. Set
+  `"enable_stems": false` in `config.json` to turn it off.
+- `create_sequence` adds `Drums`, `Bass` and `Instruments` timing tracks from the stems' onsets.
+
+### Changed
+
+- `create_sequence` uses the stems as the Python server does: the stem with the most energy in each section steers
+  its movement and accent effects, and accents land on drum hits instead of beats. Unlike the Python server, the
+  stems are separated without a random shift, so a song still always gives the same sequence.
+- The first `analyze_song`, `create_sequence` or `preview_plan` for a song takes longer (about 90 seconds for a
+  3-minute song) while its stems are separated.
+
 ## [1.2.0] - 2026-12-20
 
 ### Changed

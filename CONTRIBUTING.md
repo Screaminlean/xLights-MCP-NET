@@ -71,8 +71,9 @@ a notice to `THIRD-PARTY-NOTICES.md` for any code ported from another project.
 ### Unit tests
 
 `tests/XLightsMcp.Audio.Tests` holds unit tests that need no xLights, FPP or Python installation. They cover the
-audio analysis against librosa reference output, the show and sequence readers, sequence generation and remapping
-against the Python server's own output, the FPP client against fake servers, and the result formatting. CI runs them on
+audio analysis against librosa reference output, stem separation against Demucs (on a small random model in the
+released model's format), the show and sequence readers, sequence generation and remapping against the Python server's
+own output, the FPP client against fake servers, and the result formatting. CI runs them on
 Windows and Linux for every push and pull request.
 
 ```powershell
@@ -81,6 +82,9 @@ dotnet test xLights-MCP-NET.slnx
 
 - Add or update tests for any change. A change to analysis or sequence output should come with reference output from
   the Python server, written by a script in `tools/`.
+- The stem separator's matrix code uses raw pointers into pinned arrays. A pinned array doesn't move, but the GC
+  frees it once nothing references it, so keep every array alive (`GC.KeepAlive`) until the last pointer into it is
+  used. Debug builds hide mistakes here; check separation output from a Release build.
 - Tests must pass on Windows and Linux. Where Python itself behaves differently by platform (path separators, sort
   order), the test should expect what Python does on each.
 - Test files go in `tests/XLightsMcp.Audio.Tests/Fixtures/`. Write them for the tests and keep them small: audio

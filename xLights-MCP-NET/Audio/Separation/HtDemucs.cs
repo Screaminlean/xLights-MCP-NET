@@ -39,6 +39,14 @@ internal sealed class HtDemucs
         return new HtDemucs(HtDemucsConfig.Parse(klass, kwargs), file.Tensors);
     }
 
+    /// <summary>
+    /// Frees the large temporaries the last layer made. Every operation allocates its output as a new pinned array,
+    /// and the GC collects those only in full collections, which its own heuristics run rarely, so without this
+    /// a forward pass leaves around a gigabyte of finished temporaries waiting. The arrays hold no references, so a
+    /// full collection here costs little.
+    /// </summary>
+    private static void ReleaseTemporaries() => GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: false);
+
     private float[] W(string name) =>
         _w.TryGetValue(name, out var v) ? v : throw new InvalidDataException($"The model has no weight '{name}'.");
 
@@ -287,6 +295,8 @@ internal sealed class HtDemucs
                 tokensT = CrossLayer(tokensT, t2, tokens, rows, dim, $"crosstransformer.layers_t.{idx}");
                 tokens = next;
             }
+
+            ReleaseTemporaries();
         }
 
         return (FromTokens(tokens, dim, freqs, t1), FromTokens(tokensT, dim, 1, t2));
@@ -400,6 +410,7 @@ internal sealed class HtDemucs
             }
 
             saved.Add(x);
+            ReleaseTemporaries();
         }
 
         int bottom = channels[^1];
@@ -433,6 +444,7 @@ internal sealed class HtDemucs
             savedT.RemoveAt(savedT.Count - 1);
             lengthsT.RemoveAt(lengthsT.Count - 1);
             _probe?.Invoke($"tdecoder{i}", xt);
+            ReleaseTemporaries();
         }
 
         // _mask (complex as channels) and _ispec, then add the time branch.

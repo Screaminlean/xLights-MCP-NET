@@ -66,13 +66,13 @@ internal static class StemSeparator
         {
             var model = loadModel();
             var config = model.Config;
-            var wav = LoadMix(audioPath, config.SampleRate, config.AudioChannels);
-            var separated = Separate(model, wav, progress, cancellationToken);
+            int channels = config.AudioChannels;
+            var separated = Separate(model, LoadMix(audioPath, config.SampleRate, channels), progress, cancellationToken);
             for (int s = 0; s < config.Sources.Length; s++)
             {
                 string name = config.Sources[s];
                 string path = Expected(name);
-                WriteWav(path, separated.AsSpan(s * wav.Length, wav.Length), config.SampleRate);
+                WriteWav(path, separated.AsSpan(s * channels, channels), config.SampleRate);
 
                 // Upstream stores each path on its StemPaths model, which has no field for any other source.
                 if (!StemNames.Contains(name))
@@ -195,6 +195,7 @@ internal static class StemSeparator
     /// <summary>
     /// <c>Separator.separate_tensor</c> on audio already at the model's rate: normalizes by the mean and standard
     /// deviation of the channel average, separates, and scales back. Returns sources × channels arrays.
+    /// <paramref name="wav"/> is normalized in place, to save holding a second copy of the song.
     /// </summary>
     internal static float[][] Separate(HtDemucs model, float[][] wav, IProgress<double>? progress = null, CancellationToken cancellationToken = default)
     {
@@ -229,17 +230,15 @@ internal static class StemSeparator
 
         float std = (float)Math.Sqrt(squares / (length - 1)) + 1e-8f;
 
-        var normalized = new float[channels][];
-        for (int c = 0; c < channels; c++)
+        foreach (var channel in wav)
         {
-            normalized[c] = new float[length];
             for (int i = 0; i < length; i++)
             {
-                normalized[c][i] = (wav[c][i] - mean) / std;
+                channel[i] = (channel[i] - mean) / std;
             }
         }
 
-        var output = SegmentBlender.Apply(model, normalized, progress, cancellationToken);
+        var output = SegmentBlender.Apply(model, wav, progress, cancellationToken);
         foreach (var o in output)
         {
             for (int i = 0; i < length; i++)
