@@ -372,6 +372,15 @@ internal static unsafe class TensorOps
         var queries = Linear(q, sq, dim, inW, inB, dim, 0);
         var keys = Linear(kv, sk, dim, inW, inB, dim, dim);
         var values = Linear(kv, sk, dim, inW, inB, dim, 2 * dim);
+        return Linear(AttentionHeads(queries, sq, keys, values, sk, dim, heads), sq, dim, outW, outB, dim);
+    }
+
+    /// <summary>
+    /// Scaled dot-product attention of projected queries (sq, dim) over keys and values (sk, dim), head by head,
+    /// without a mask; the heads' outputs are concatenated into (sq, dim).
+    /// </summary>
+    public static float[] AttentionHeads(float[] queries, int sq, float[] keys, float[] values, int sk, int dim, int heads)
+    {
         int hd = dim / heads;
         float scale = 1f / MathF.Sqrt(hd);
         var output = Pinned((long)sq * dim);
@@ -388,8 +397,7 @@ internal static unsafe class TensorOps
         GC.KeepAlive(keys);
         GC.KeepAlive(values);
         GC.KeepAlive(scores);
-
-        return Linear(output, sq, dim, outW, outB, dim);
+        return output;
     }
 
     private static void Softmax(float[] p, int rows, int cols, float scale)

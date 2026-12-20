@@ -115,6 +115,41 @@ Before separating, songs are brought to the model's sample rate with a port of j
 
 julius: https://github.com/adefossez/julius
 
+## OpenAI Whisper and tiktoken (MIT)
+
+Lyrics port the inference code of openai-whisper 20250625: the model, its log-mel spectrogram and its tokenizer. The tokenizer's vocabulary, `multilingual.tiktoken`, is included in the program unchanged, and its byte-pair encoding follows tiktoken's.
+
+openai-whisper:
+
+    MIT License
+
+    Copyright (c) 2022 OpenAI
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+tiktoken: the same licence, Copyright (c) 2022 OpenAI, Shantanu Jain.
+
+The trained model weights are not part of this program. They are downloaded on first use from OpenAI's Hugging Face page (openai/whisper-base), which holds the same weights openai-whisper downloads. OpenAI releases the Whisper weights under the MIT licence.
+
+openai-whisper: https://github.com/openai/whisper
+tiktoken: https://github.com/openai/tiktoken
+
 ## NLayer (MIT)
 
 MP3 frames are decoded with NLayer, Copyright (c) Mark Heath and Andrew Ward, licensed under the MIT License. https://github.com/naudio/NLayer

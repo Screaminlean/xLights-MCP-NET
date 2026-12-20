@@ -56,6 +56,11 @@
     <InternalsVisibleTo Include="XLightsMcp.Audio.Tests" />
   </ItemGroup>
 
+  <!-- Whisper's tokenizer vocabulary (MIT, from openai-whisper), read by WhisperTokenizer. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Audio\Lyrics\multilingual.tiktoken" LogicalName="XLightsMcp.Audio.Lyrics.multilingual.tiktoken" />
+  </ItemGroup>
+
   <!-- The resampler is LGPL (a libsoxr port); everything else is MIT. -->
   <ItemGroup>
     <ProjectReference Include="..\XLightsMcp.Soxr\XLightsMcp.Soxr.csproj" />
